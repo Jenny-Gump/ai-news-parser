@@ -1,0 +1,14 @@
+{
+  "source_id": "pytorch_blog",
+  "description": "PyTorch Blog - allows technical diagrams, filters logos and GitHub marks",
+  "max_per_article": 12,
+  "min_file_size": 5000,
+  "exclude_patterns": [
+    "/favicon",
+    "/logo",
+    "github-mark",
+    "pytorch-logo"
+  ],
+  "allow_technical_diagrams": true,
+  "priority": "high"
+}

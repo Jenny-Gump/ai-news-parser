@@ -1,0 +1,16 @@
+{
+  "source_id": "amazon_ai",
+  "description": "Amazon AI Blog - filters corporate logos and profile images",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "amazon-logo",
+    "aws-logo"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

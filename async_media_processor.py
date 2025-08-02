@@ -17,6 +17,7 @@ from urllib.parse import urljoin, urlparse
 from dotenv import load_dotenv
 from database import Database
 from centralized_logging import get_logger, LogContext
+from media_config_loader import MediaConfigLoader
 import time
 import uuid
 
@@ -57,20 +58,54 @@ class AsyncMediaProcessor:
         self.media_base_dir = Path("media")
         self.media_base_dir.mkdir(exist_ok=True)
         
+        # Загрузчик конфигураций медиа-фильтров
+        try:
+            self.config_loader = MediaConfigLoader()
+            self.global_config = self.config_loader.load_global_config()
+            
+            # Получаем статистику конфигураций
+            config_summary = self.config_loader.get_config_summary()
+            self.logger.info(
+                "MediaConfigLoader initialized successfully",
+                global_patterns=config_summary.get('global_patterns_count', 0),
+                available_sources=config_summary.get('sources_count', 0),
+                config_sources=config_summary.get('available_sources', [])
+            )
+            
+        except Exception as e:
+            self.logger.error(f"Failed to load media configurations: {e}")
+            # Fallback на базовые настройки
+            self.config_loader = None
+            self.global_config = {
+                'exclude_patterns': [
+                    r'author_profile_images', r'logo\.', r'icon\.', r'favicon',
+                    r'/social/', r'/share/', r'banner', r'advertisement', 
+                    r'avatar', r'profile_pic', r'profile-image', r'author-avatar'
+                ],
+                'exclude_sizes': ['w=96', 'w=48', 'w=32', 'h=96', 'h=48', 'h=32'],
+                'min_width': 200,
+                'max_per_article': 20,
+                'max_failures_per_domain': 5
+            }
+            self.logger.warning("Using fallback media filter configuration")
+        
         # Circuit breaker для проблемных URL
         self.failed_urls = set()
-        self.max_failures_per_domain = 5
+        self.max_failures_per_domain = self.global_config.get('max_failures_per_domain', 5)
         self.domain_failures = {}
         
         self.logger.info(
             "AsyncMediaProcessor initialized",
             max_concurrent=self.max_concurrent,
             max_file_size=self.max_file_size,
-            media_dir=str(self.media_base_dir)
+            media_dir=str(self.media_base_dir),
+            config_loader_enabled=self.config_loader is not None,
+            max_failures_per_domain=self.max_failures_per_domain
         )
     
     async def process_article_media(self, article_id: str, content: str, html: str = "", 
-                                  base_url: str = "", source_id: str = "") -> Dict:
+                                  base_url: str = "", source_id: str = "", 
+                                  enhanced_media: List[Dict] = None) -> Dict:
         """
         Обрабатывает медиа-контент для статьи
         
@@ -80,6 +115,7 @@ class AsyncMediaProcessor:
             html: HTML контент (если доступен)
             base_url: Базовый URL для resolve относительных ссылок
             source_id: ID источника для организации файлов
+            enhanced_media: Расширенные медиа данные из Firecrawl (если доступны)
             
         Returns:
             Статистика обработки медиа
@@ -95,8 +131,37 @@ class AsyncMediaProcessor:
                 html_length=len(html)
             )
             
-            # Извлекаем медиа URL из контента
-            media_urls = self._extract_media_urls(content, html, base_url)
+            # Используем enhanced_media если доступно, иначе извлекаем из контента
+            if enhanced_media:
+                raw_media_urls = enhanced_media
+                self.logger.info(
+                    "Using enhanced media data from Firecrawl",
+                    article_id=article_id,
+                    enhanced_media_count=len(enhanced_media)
+                )
+            else:
+                raw_media_urls = self._extract_media_urls(content, html, base_url)
+            
+            initial_count = len(raw_media_urls)
+            
+            # Дедупликация медиа URL
+            media_urls = self._deduplicate_media_urls(raw_media_urls, source_id)
+            deduped_count = len(media_urls)
+            
+            # Фильтрация нежелательных медиа
+            media_urls = self._filter_unwanted_media(media_urls, source_id)
+            final_count = len(media_urls)
+            
+            self.logger.info(
+                "Media filtering statistics",
+                article_id=article_id,
+                source_id=source_id,
+                raw_count=initial_count,
+                after_dedup=deduped_count,
+                after_filter=final_count,
+                duplicates_removed=initial_count - deduped_count,
+                unwanted_removed=deduped_count - final_count
+            )
             
             if not media_urls:
                 self.logger.info(
@@ -304,6 +369,164 @@ class AsyncMediaProcessor:
             
         except Exception:
             return False
+    
+    def _deduplicate_media_urls(self, media_urls: List[Dict], source_id: str) -> List[Dict]:
+        """
+        Удаляет дубликаты медиа URL с использованием конфигураций из MediaConfigLoader
+        """
+        unique_media = {}
+        
+        # Получаем конфигурацию для источника
+        if self.config_loader:
+            try:
+                source_config = self.config_loader.get_config_for_source(source_id)
+            except Exception as e:
+                self.logger.warning(f"Failed to load config for source {source_id}: {e}")
+                source_config = self.global_config
+        else:
+            # Fallback - используем legacy rules для известных источников
+            legacy_rules = {
+                'theverge': {'remove_crop_params': True, 'dedupe_base_url': True},
+                'the_verge_ai': {'remove_crop_params': True, 'dedupe_base_url': True},
+                'techcrunch': {},
+                'arstechnica': {}
+            }
+            source_config = legacy_rules.get(source_id, {})
+        
+        for media in media_urls:
+            url = media['url']
+            base_url = url.split('?')[0]  # Убираем query параметры
+            
+            # Обработка crop параметров для The Verge и похожих источников
+            if (source_config.get('remove_crop_params') or 
+                source_config.get('normalize_crop_urls') or 
+                'cdn.vox-cdn.com' in url):
+                
+                # Убираем версии из имени файла (IMG_3296.0.jpeg -> IMG_3296.jpeg)
+                parts = base_url.split('/')
+                if len(parts) > 1 and parts[-1].count('.') > 1:
+                    filename = parts[-1]
+                    name_parts = filename.split('.')
+                    if len(name_parts) > 2 and name_parts[-2].isdigit():
+                        # Восстанавливаем оригинальное имя без версии
+                        parts[-1] = f"{'.'.join(name_parts[:-2])}.{name_parts[-1]}"
+                        base_url = '/'.join(parts)
+                
+                # Убираем размеры из пути (например, /300x200/image.jpg -> /image.jpg)
+                base_url = re.sub(r'/\d+x\d+/', '/', base_url)
+                base_url = re.sub(r'_\d+x\d+', '', base_url)
+            
+            # Применяем dedupe_base_url логику
+            if source_config.get('dedupe_base_url', True):
+                # Сохраняем только первый вариант каждого изображения
+                if base_url not in unique_media:
+                    unique_media[base_url] = media
+            else:
+                # Без дедупликации по base_url
+                unique_media[url] = media
+        
+        result = list(unique_media.values())
+        
+        # Ограничиваем количество вариантов если указано в конфиге
+        max_variants = source_config.get('max_variants_per_base', None)
+        if max_variants and len(result) > max_variants:
+            self.logger.debug(f"Limiting variants from {len(result)} to {max_variants} for source {source_id}")
+            result = result[:max_variants]
+                
+        return result
+    
+    def _filter_unwanted_media(self, media_urls: List[Dict], source_id: str) -> List[Dict]:
+        """
+        Фильтрует нежелательные медиафайлы с использованием конфигураций из MediaConfigLoader
+        """
+        filtered_media = []
+        
+        # Получаем конфигурацию для источника
+        if self.config_loader:
+            try:
+                source_config = self.config_loader.get_config_for_source(source_id)
+            except Exception as e:
+                self.logger.warning(f"Failed to load config for source {source_id}: {e}")
+                source_config = self.global_config
+        else:
+            # Fallback на глобальную конфигурацию
+            source_config = self.global_config
+        
+        # Получаем паттерны исключения
+        exclude_patterns = source_config.get('exclude_patterns', [])
+        exclude_sizes = source_config.get('exclude_sizes', [])
+        exclude_domains = source_config.get('exclude_domains', [])
+        exclude_extensions = source_config.get('exclude_extensions', [])
+        exclude_mime_types = source_config.get('exclude_mime_types', [])
+        
+        for media in media_urls:
+            url = media['url'].lower()
+            alt_text = media.get('alt_text', '').lower()
+            
+            # Проверяем паттерны исключения в URL
+            skip = False
+            for pattern in exclude_patterns:
+                if re.search(pattern, url, re.IGNORECASE):
+                    self.logger.debug(f"Skipping media due to pattern {pattern}: {url[:100]}")
+                    skip = True
+                    break
+            
+            if skip:
+                continue
+            
+            # Проверяем размеры в URL
+            for size_param in exclude_sizes:
+                if size_param in url:
+                    self.logger.debug(f"Skipping small media: {url[:100]}")
+                    skip = True
+                    break
+            
+            if skip:
+                continue
+            
+            # Проверяем домены исключения
+            for domain in exclude_domains:
+                if domain in url:
+                    self.logger.debug(f"Skipping media from excluded domain {domain}: {url[:100]}")
+                    skip = True
+                    break
+            
+            if skip:
+                continue
+            
+            # Проверяем расширения исключения
+            for ext in exclude_extensions:
+                if url.endswith(ext):
+                    self.logger.debug(f"Skipping media with excluded extension {ext}: {url[:100]}")
+                    skip = True
+                    break
+            
+            if skip:
+                continue
+            
+            # Проверяем alt text на нежелательные паттерны
+            unwanted_alt_patterns = ['logo', 'avatar', 'profile', 'author', 'icon', 'banner']
+            for pattern in unwanted_alt_patterns:
+                if pattern in alt_text:
+                    self.logger.debug(f"Skipping media due to alt text: {alt_text}")
+                    skip = True
+                    break
+            
+            if not skip:
+                filtered_media.append(media)
+        
+        # Ограничиваем количество медиа на статью
+        max_media = source_config.get('max_per_article', 20)
+        if len(filtered_media) > max_media:
+            self.logger.info(f"Limiting media from {len(filtered_media)} to {max_media} items for source {source_id}")
+            # Приоритизируем медиа с alt text
+            filtered_media.sort(key=lambda x: (
+                0 if x.get('alt_text') else 1,  # Сначала с alt text
+                0 if x.get('source') == 'markdown' else 1  # Потом из markdown
+            ))
+            filtered_media = filtered_media[:max_media]
+        
+        return filtered_media
     
     def _count_media_types(self, media_urls: List[Dict]) -> Dict:
         """

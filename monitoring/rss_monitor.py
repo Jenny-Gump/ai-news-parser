@@ -281,7 +281,12 @@ class RSSMonitor:
         """Get detailed status for each feed"""
         try:
             query = """
-                SELECT DISTINCT
+                WITH latest_rss AS (
+                    SELECT source_id, MAX(timestamp) as max_timestamp
+                    FROM rss_feed_metrics
+                    GROUP BY source_id
+                )
+                SELECT 
                     r.source_id,
                     r.feed_url,
                     r.feed_status,
@@ -289,18 +294,9 @@ class RSSMonitor:
                     r.fetch_time_ms,
                     r.last_updated,
                     r.timestamp as last_check,
-                    s.name as source_name
+                    NULL as source_name
                 FROM rss_feed_metrics r
-                LEFT JOIN (
-                    SELECT source_id, name 
-                    FROM source_metrics 
-                    GROUP BY source_id
-                ) s ON r.source_id = s.source_id
-                WHERE r.timestamp = (
-                    SELECT MAX(timestamp) 
-                    FROM rss_feed_metrics r2 
-                    WHERE r2.source_id = r.source_id
-                )
+                INNER JOIN latest_rss lr ON r.source_id = lr.source_id AND r.timestamp = lr.max_timestamp
                 ORDER BY r.source_id
             """
             
@@ -397,6 +393,11 @@ class RSSIntegration:
         """Get RSS to scraping integration status"""
         try:
             query = """
+                WITH latest_rss AS (
+                    SELECT source_id, MAX(timestamp) as max_timestamp
+                    FROM rss_feed_metrics
+                    GROUP BY source_id
+                )
                 SELECT 
                     r.source_id,
                     r.feed_status,
@@ -406,12 +407,8 @@ class RSSIntegration:
                     r.scrape_successes,
                     s.scrape_success_rate
                 FROM rss_feed_metrics r
+                INNER JOIN latest_rss lr ON r.source_id = lr.source_id AND r.timestamp = lr.max_timestamp
                 LEFT JOIN source_metrics s ON r.source_id = s.source_id
-                WHERE r.timestamp = (
-                    SELECT MAX(timestamp) 
-                    FROM rss_feed_metrics r2 
-                    WHERE r2.source_id = r.source_id
-                )
                 ORDER BY r.source_id
             """
             

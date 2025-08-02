@@ -396,14 +396,16 @@ class AsyncContentParser:
             # Запускаем медиа-обработку если доступна
             if self.media_processor:
                 try:
-                    # Извлекаем HTML из результата парсинга
+                    # Извлекаем HTML и медиа из результата парсинга
                     html_content = parse_result.get('html', '')
+                    enhanced_media = parse_result.get('media', [])
                     
                     self.logger.debug(
                         f"Starting media processing for article",
                         article_id=article_id,
                         content_length=len(content),
-                        html_length=len(html_content)
+                        html_length=len(html_content),
+                        enhanced_media_count=len(enhanced_media)
                     )
                     
                     # Запускаем медиа-обработку асинхронно (не блокируем основной поток)
@@ -412,7 +414,8 @@ class AsyncContentParser:
                         content=content,
                         html=html_content,
                         base_url=url,
-                        source_id=source_id
+                        source_id=source_id,
+                        enhanced_media=enhanced_media
                     )
                     
                     if media_stats.get('success'):

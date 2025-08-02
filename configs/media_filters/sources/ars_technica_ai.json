@@ -1,0 +1,15 @@
+{
+  "source_id": "ars_technica_ai",
+  "description": "Ars Technica AI - allows large galleries, filters author photos",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "listing-image",
+    "author-photo",
+    "/logo",
+    "/icon",
+    "ars-logo"
+  ],
+  "allow_large_galleries": true,
+  "priority": "medium"
+}

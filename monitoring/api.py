@@ -113,6 +113,70 @@ async def get_dashboard_data():
 # REMOVED: Performance timeline endpoint - causes crashes and not needed
 
 
+# Create a separate logs router for simplified logs endpoint
+logs_router = APIRouter(prefix="/api/logs", tags=["logs"])
+
+@logs_router.get("/recent")
+async def get_logs_recent(limit: int = Query(100, ge=1, le=500)):
+    """Get recent logs for dashboard - simplified version"""
+    try:
+        logs = []
+        
+        # Try to get logs from the main log file
+        log_file_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'logs', 'ai_news_parser.log')
+        
+        if os.path.exists(log_file_path):
+            with open(log_file_path, 'r') as f:
+                lines = f.readlines()
+                # Get last N lines
+                recent_lines = lines[-limit:] if len(lines) > limit else lines
+                
+                for line in reversed(recent_lines):  # Most recent first
+                    try:
+                        # Try to parse JSON log
+                        log_data = json.loads(line.strip())
+                        logs.append({
+                            "timestamp": log_data.get("timestamp", ""),
+                            "level": log_data.get("level", "INFO"),
+                            "message": log_data.get("message", line.strip())
+                        })
+                    except json.JSONDecodeError:
+                        # If not JSON, treat as plain text log
+                        logs.append({
+                            "timestamp": datetime.now().isoformat(),
+                            "level": "INFO",
+                            "message": line.strip()
+                        })
+                    
+                    if len(logs) >= limit:
+                        break
+        
+        # If no file logs, get from monitoring database error_logs
+        if not logs and monitoring_db:
+            db_path = str(PathLib(monitoring_db.db_path))
+            with sqlite3.connect(db_path) as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    SELECT timestamp, error_type as level, error_message as message
+                    FROM error_logs
+                    ORDER BY timestamp DESC
+                    LIMIT ?
+                """, (limit,))
+                
+                for row in cursor.fetchall():
+                    logs.append({
+                        "timestamp": row[0],
+                        "level": row[1] or "ERROR",
+                        "message": row[2]
+                    })
+        
+        return {"logs": logs[:limit]}
+        
+    except Exception as e:
+        # Return empty logs on error
+        return {"logs": [], "error": str(e)}
+
+
 @router.get("/logs/recent")
 async def get_recent_logs(
     level: Optional[str] = Query(None, description="Filter by log level"),
@@ -2032,6 +2096,47 @@ import signal
 import os
 
 
+@memory_router.get("/current")
+async def get_memory_current():
+    """Get current memory and system metrics for dashboard"""
+    try:
+        # CPU usage
+        cpu_percent = psutil.cpu_percent(interval=1)
+        
+        # Memory usage
+        memory = psutil.virtual_memory()
+        memory_percent = memory.percent
+        
+        # Disk usage
+        disk = psutil.disk_usage('/')
+        disk_percent = disk.percent
+        
+        # Process counts
+        total_processes = len(psutil.pids())
+        
+        # Count AI News processes
+        ainews_processes = 0
+        for proc in psutil.process_iter(['name', 'cmdline']):
+            try:
+                name = proc.info['name']
+                cmdline = ' '.join(proc.info['cmdline'] or [])
+                if any(keyword in cmdline.lower() or keyword in name.lower() 
+                      for keyword in ['unified_crawl_parser', 'monitoring', 'crawl', 'ainews', 'main.py']):
+                    ainews_processes += 1
+            except:
+                continue
+        
+        return {
+            "cpu_percent": round(cpu_percent, 1),
+            "memory_percent": round(memory_percent, 1),
+            "total_processes": total_processes,
+            "ainews_processes": ainews_processes,
+            "disk_percent": round(disk_percent, 1)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error getting memory status: {str(e)}")
+
+
 @memory_router.get("/status")
 async def get_memory_status():
     """Simple memory status - главный endpoint для мониторинга памяти"""
@@ -2093,6 +2198,43 @@ async def get_memory_status():
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to get memory status: {str(e)}")
+
+
+@memory_router.get("/processes")
+async def get_memory_processes():
+    """Get list of AI News processes for dashboard"""
+    try:
+        processes = []
+        
+        for proc in psutil.process_iter(['pid', 'name', 'memory_info', 'cpu_percent', 'cmdline']):
+            try:
+                proc_info = proc.info
+                name = proc_info['name']
+                cmdline = ' '.join(proc_info['cmdline'] or [])
+                
+                # Check if it's an AI News process
+                is_ainews = any(keyword in cmdline.lower() or keyword in name.lower() 
+                              for keyword in ['unified_crawl_parser', 'monitoring', 'crawl', 'ainews', 'main.py'])
+                
+                if is_ainews:
+                    memory_mb = proc_info['memory_info'].rss / 1024 / 1024
+                    
+                    processes.append({
+                        "pid": proc_info['pid'],
+                        "name": name,
+                        "memory_mb": round(memory_mb, 2),
+                        "cpu_percent": proc_info['cpu_percent'] or 0
+                    })
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+        
+        # Sort by memory usage
+        processes.sort(key=lambda x: x['memory_mb'], reverse=True)
+        
+        return {"processes": processes}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error getting processes: {str(e)}")
 
 
 @memory_router.post("/kill-process/{pid}")
@@ -2202,7 +2344,7 @@ async def kill_all_ainews_processes():
 
 @errors_router.get("/recent")
 async def get_recent_errors(limit: int = Query(50, ge=1, le=200, description="Number of errors to return")):
-    """Get recent errors - простой список для быстрого просмотра"""
+    """Get recent errors with aggregated statistics for dashboard"""
     try:
         # Connect to monitoring database
         db_path = str(PathLib(monitoring_db.db_path))
@@ -2211,18 +2353,42 @@ async def get_recent_errors(limit: int = Query(50, ge=1, le=200, description="Nu
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
             
-            # Get recent errors (ERROR and CRITICAL only)
+            # Get total errors count (last 24h)
+            cursor.execute("""
+                SELECT COUNT(*) as total
+                FROM error_logs 
+                WHERE timestamp >= datetime('now', '-24 hours')
+            """)
+            total_errors = cursor.fetchone()['total']
+            
+            # Get sources with errors count (last 24h)
+            cursor.execute("""
+                SELECT COUNT(DISTINCT source_id) as count
+                FROM error_logs 
+                WHERE timestamp >= datetime('now', '-24 hours')
+                AND source_id IS NOT NULL
+            """)
+            sources_with_errors = cursor.fetchone()['count']
+            
+            # Get last error time
+            cursor.execute("""
+                SELECT MAX(timestamp) as last_error
+                FROM error_logs
+            """)
+            last_error_result = cursor.fetchone()
+            last_error_time = last_error_result['last_error'] if last_error_result else None
+            
+            # Get recent errors with additional fields
             query = """
                 SELECT 
                     id,
                     timestamp,
-                    error_type as level,
-                    error_message as message,
+                    error_type,
+                    error_message,
                     source_id,
                     stack_trace,
-                    context as component
+                    context
                 FROM error_logs 
-                WHERE error_type IN ('ERROR', 'CRITICAL')
                 ORDER BY timestamp DESC 
                 LIMIT ?
             """
@@ -2232,21 +2398,29 @@ async def get_recent_errors(limit: int = Query(50, ge=1, le=200, description="Nu
             
             errors = []
             for row in rows:
+                # Parse context if it's JSON
+                context = None
+                if row["context"]:
+                    try:
+                        context = json.loads(row["context"])
+                    except:
+                        context = {"raw": row["context"]}
+                
                 error = {
                     "id": row["id"],
                     "timestamp": row["timestamp"],
-                    "level": row["level"],
-                    "message": row["message"],
+                    "level": row["error_type"] or "ERROR",
+                    "error_message": row["error_message"],
                     "source_id": row["source_id"],
-                    "stack_trace": row["stack_trace"],
-                    "component": row["component"]
+                    "error_type": row["error_type"],
+                    "context": context
                 }
                 errors.append(error)
             
             return {
-                "total_returned": len(errors),
-                "limit": limit,
-                "timestamp": datetime.now().isoformat(),
+                "total_errors": total_errors,
+                "sources_with_errors": sources_with_errors,
+                "last_error_time": last_error_time,
                 "errors": errors
             }
             
@@ -2441,6 +2615,11 @@ async def get_rss_feeds():
     """Get detailed status for all RSS feeds"""
     try:
         query = """
+            WITH latest_rss AS (
+                SELECT source_id, MAX(timestamp) as max_timestamp
+                FROM rss_feed_metrics
+                GROUP BY source_id
+            )
             SELECT DISTINCT
                 r.source_id,
                 r.feed_url,
@@ -2452,16 +2631,16 @@ async def get_rss_feeds():
                 r.timestamp as last_check,
                 r.scrape_attempts,
                 r.scrape_successes,
-                s.name as source_name,
-                s.rss_status,
-                s.scrape_success_rate
+                NULL as source_name,
+                COALESCE(s.rss_status, 'unknown') as rss_status,
+                COALESCE(s.scrape_success_rate, 0.0) as scrape_success_rate
             FROM rss_feed_metrics r
-            LEFT JOIN source_metrics s ON r.source_id = s.source_id
-            WHERE r.timestamp = (
-                SELECT MAX(timestamp) 
-                FROM rss_feed_metrics r2 
-                WHERE r2.source_id = r.source_id
-            )
+            INNER JOIN latest_rss lr ON r.source_id = lr.source_id AND r.timestamp = lr.max_timestamp
+            LEFT JOIN (
+                SELECT DISTINCT source_id, rss_status, scrape_success_rate
+                FROM source_metrics
+                WHERE timestamp = (SELECT MAX(timestamp) FROM source_metrics sm WHERE sm.source_id = source_metrics.source_id)
+            ) s ON r.source_id = s.source_id
             ORDER BY r.source_id
         """
         
@@ -2469,7 +2648,12 @@ async def get_rss_feeds():
         
         feeds = []
         for row in results:
-            source_id, feed_url, feed_status, articles_in_feed, new_articles, fetch_time_ms, last_updated, last_check, scrape_attempts, scrape_successes, source_name, rss_status, scrape_success_rate = row
+            # Safely unpack row with correct number of values
+            if len(row) >= 13:
+                source_id, feed_url, feed_status, articles_in_feed, new_articles, fetch_time_ms, last_updated, last_check, scrape_attempts, scrape_successes, source_name, rss_status, scrape_success_rate = row[:13]
+            else:
+                # Skip malformed rows
+                continue
             
             feeds.append({
                 "source_id": source_id,
@@ -2484,7 +2668,7 @@ async def get_rss_feeds():
                 "scrape_attempts": scrape_attempts or 0,
                 "scrape_successes": scrape_successes or 0,
                 "scrape_success_rate": scrape_success_rate or 0,
-                "pipeline_efficiency": (scrape_successes / articles_in_feed * 100) if articles_in_feed and scrape_successes else 0
+                "pipeline_efficiency": (scrape_successes / articles_in_feed * 100) if articles_in_feed and articles_in_feed > 0 and scrape_successes else 0
             })
         
         return {

@@ -1,0 +1,17 @@
+{
+  "source_id": "mit_news_ai",
+  "description": "MIT News AI - limits repetitive images and prioritizes unique content",
+  "max_per_article": 8,
+  "prioritize_unique": true,
+  "exclude_dimensions": ["96x96", "48x48", "64x64"],
+  "dedupe_cross_articles": true,
+  "exclude_patterns": [
+    "mit-logo",
+    "news-thumb-small",
+    "author-headshot"
+  ],
+  "min_file_size": 6000,
+  "smart_deduplication": true,
+  "content_similarity_threshold": 0.8,
+  "priority": "low"
+}

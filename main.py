@@ -266,27 +266,50 @@ def run_rss_full_cycle(days_back=7, content_limit=50):
         discovery_service = RssDiscoveryService()
         discovery_stats = asyncio.run(discovery_service.discover_from_sources())
         
-        logger.info(f"✅ Phase 1 завершена: найдено {discovery_stats['total_articles']} статей")
+        logger.info(f"✅ Phase 1 завершена: найдено {discovery_stats.get('articles_discovered', 0)} статей")
         
         # Phase 2: Content Parsing
         logger.info("⚡ Запуск Phase 2: Content Parsing")
         from async_content_parser import AsyncContentParser
         
-        async def run_content_parsing():
+        async def run_content_parsing_batch():
             parser = AsyncContentParser()
             return await parser.parse_pending_articles(limit=content_limit)
         
-        content_stats = asyncio.run(run_content_parsing())
+        # Обрабатываем ВСЕ pending статьи порциями
+        total_processed = 0
+        total_completed = 0
+        total_failed = 0
+        batch_num = 0
         
-        logger.info(f"✅ Phase 2 завершена: обработано {content_stats['articles_completed']} статей")
+        while True:
+            batch_num += 1
+            logger.info(f"📦 Обработка порции #{batch_num} (до {content_limit} статей)")
+            
+            content_stats = asyncio.run(run_content_parsing_batch())
+            
+            if content_stats['articles_processed'] == 0:
+                logger.info("✅ Все pending статьи обработаны")
+                break
+            
+            total_processed += content_stats['articles_processed']
+            total_completed += content_stats['articles_completed']
+            total_failed += content_stats['articles_failed']
+            
+            logger.info(f"  • Обработано в порции: {content_stats['articles_processed']}")
+            logger.info(f"  • Успешно: {content_stats['articles_completed']}")
+            logger.info(f"  • Неудачно: {content_stats['articles_failed']}")
+            logger.info(f"  • Всего обработано: {total_processed}")
+        
+        logger.info(f"✅ Phase 2 завершена: обработано {total_completed} статей из {total_processed}")
         
         # Combined results
         total_stats = {
-            'phase1_articles': discovery_stats['total_articles'],
-            'phase2_processed': content_stats['articles_processed'],
-            'phase2_completed': content_stats['articles_completed'],
-            'phase2_failed': content_stats['articles_failed'],
-            'success_rate': (content_stats['articles_completed'] / content_stats['articles_processed'] * 100) if content_stats['articles_processed'] > 0 else 0
+            'phase1_articles': discovery_stats.get('articles_discovered', 0),
+            'phase2_processed': total_processed,
+            'phase2_completed': total_completed,
+            'phase2_failed': total_failed,
+            'success_rate': (total_completed / total_processed * 100) if total_processed > 0 else 0
         }
         
         return total_stats
@@ -333,7 +356,7 @@ def main():
         if args.list_sources:
             from database import Database
             db = Database()
-            sources = db.get_all_sources()
+            sources = db.get_sources(active_only=False)
             
             print("\n📰 Список источников RSS:")
             print("-" * 60)
@@ -636,9 +659,7 @@ def main():
             except Exception as e:
                 logger.warning(f"Failed to record system metrics: {e}")
         
-        logger.info("AI News Parser shutdown", 
-                   metrics=monitoring.get_session_summary() if monitoring else {},
-                   system=monitoring.get_system_metrics() if monitoring else {})
+        logger.info("AI News Parser shutdown")
 
 
 if __name__ == '__main__':

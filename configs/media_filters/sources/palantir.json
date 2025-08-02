@@ -1,0 +1,20 @@
+{
+  "source_id": "palantir",
+  "description": "Palantir - removes Medium profile images and resize artifacts", 
+  "exclude_patterns": [
+    "resize:fill:20:20",
+    "resize:fill:32:32", 
+    "/v2/resize:fill:",
+    "miro.medium.com/v2/resize",
+    "medium.com/fit/",
+    "medium-avatar",
+    "writer-avatar"
+  ],
+  "exclude_alt_text_patterns": ["Blog$", "author", "profile", "avatar"],
+  "exclude_medium_resizes": true,
+  "max_per_article": 8,
+  "min_file_size": 5000,
+  "dedupe_medium_urls": true,
+  "filter_author_images": true,
+  "priority": "medium"
+}

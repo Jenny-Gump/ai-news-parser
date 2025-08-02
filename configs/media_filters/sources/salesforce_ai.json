@@ -1,0 +1,19 @@
+{
+  "source_id": "salesforce_ai",
+  "description": "Salesforce AI Research - removes social media icons and Salesforce static assets",
+  "exclude_domains": ["sfdcstatic.com"],
+  "exclude_patterns": [
+    "facebook-day.svg",
+    "linkedin-day.svg", 
+    "twitter-day.svg",
+    "youtube-day.svg",
+    "instagram-day.svg",
+    "/svg-icons/",
+    "salesforce-logo",
+    "social-icon"
+  ],
+  "max_per_article": 5,
+  "min_file_size": 10000,
+  "exclude_svg_icons": true,
+  "priority": "high"
+}

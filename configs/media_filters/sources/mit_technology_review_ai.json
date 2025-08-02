@@ -1,0 +1,15 @@
+{
+  "source_id": "mit_technology_review_ai",
+  "description": "MIT Technology Review AI - prioritizes charts for scientific articles",
+  "max_per_article": 15,
+  "min_file_size": 6000,
+  "exclude_patterns": [
+    "/logo",
+    "university_seal",
+    "author_headshot",
+    "mit-logo",
+    "tech-review-logo"
+  ],
+  "prioritize_charts": true,
+  "priority": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "databricks",
+  "description": "Databricks Blog - filters corporate branding and author profiles",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "databricks-logo"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

@@ -1,0 +1,18 @@
+{
+  "source_id": "forbes_ai",
+  "description": "Forbes AI - strict filters for author profiles and sponsored content",
+  "max_per_article": 6,
+  "min_file_size": 10000,
+  "exclude_patterns": [
+    "/author/",
+    "/profile/",
+    "getty_images",
+    "sponsored",
+    "/ads/",
+    "newsletter",
+    "subscription",
+    "forbes-logo"
+  ],
+  "exclude_small_images": true,
+  "priority": "medium"
+}

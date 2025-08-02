@@ -1,0 +1,16 @@
+{
+  "source_id": "ibm_ai",
+  "description": "IBM Newsroom - filters IBM branding and corporate assets",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "ibm-logo",
+    "watson-logo"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

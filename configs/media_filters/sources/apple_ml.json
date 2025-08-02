@@ -1,0 +1,16 @@
+{
+  "source_id": "apple_ml",
+  "description": "Apple Machine Learning - filters Apple branding and small icons",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "apple-logo",
+    "apple-icon"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

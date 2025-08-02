@@ -1,0 +1,20 @@
+{
+  "source_id": "nvidia_edge_ai", 
+  "description": "NVIDIA Edge AI - removes technical UI elements and tiny images",
+  "exclude_patterns": [
+    "1x1-00000000.png",
+    "/emoji/v2/svg/",
+    "country_code",
+    "abs-0.twimg.com",
+    "twitter-placeholder",
+    "loading-spinner",
+    "pixel-tracker"
+  ],
+  "exclude_tiny_images": true,
+  "exclude_dimensions": ["1x1", "2x2", "16x16", "20x20"],
+  "max_per_article": 6,
+  "min_file_size": 8000,
+  "min_width": 300,
+  "filter_twitter_assets": true,
+  "priority": "high"
+}

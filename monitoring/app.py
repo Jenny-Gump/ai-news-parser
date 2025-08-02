@@ -30,7 +30,7 @@ class DateTimeEncoder(json.JSONEncoder):
 # Add parent directory to path for imports
 sys.path.append(str(Path(__file__).parent.parent))
 
-from monitoring.api import router as monitoring_router, articles_router, memory_router, errors_router, rss_router, profiling_router
+from monitoring.api import router as monitoring_router, articles_router, memory_router, errors_router, rss_router, profiling_router, logs_router
 from monitoring.database import MonitoringDatabase
 from monitoring.collectors import SystemMetricsCollector, SourceHealthCollector, SystemResourceCollector
 from monitoring.log_processor import LogDataExtractor, ErrorContextCollector
@@ -686,6 +686,9 @@ app.include_router(rss_router)
 
 # Include Profiling API routes
 app.include_router(profiling_router)
+
+# Include Logs API routes
+app.include_router(logs_router)
 
 
 @app.websocket("/ws")

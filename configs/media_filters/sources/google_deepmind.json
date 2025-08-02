@@ -1,0 +1,16 @@
+{
+  "source_id": "google_deepmind",
+  "description": "Google DeepMind Blog - filters DeepMind and Google branding",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "deepmind-logo",
+    "google-logo"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

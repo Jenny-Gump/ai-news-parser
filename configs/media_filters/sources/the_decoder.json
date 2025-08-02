@@ -1,0 +1,13 @@
+{
+  "source_id": "the_decoder",
+  "description": "The Decoder - simple rules, filters SVG icons and logos",
+  "max_per_article": 8,
+  "min_file_size": 6000,
+  "exclude_patterns": [
+    "summary.svg",
+    "/icons/",
+    "/logo",
+    "decoder-logo"
+  ],
+  "priority": "medium"
+}

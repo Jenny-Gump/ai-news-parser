@@ -902,20 +902,164 @@
             refreshLastParsed();
         }
 
-        function loadArticlesData() {
+        async function loadArticlesData() {
             console.log('Loading articles data...');
+            try {
+                const response = await fetch('/api/articles?limit=50');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                const tbody = document.querySelector('#articles-tab tbody');
+                
+                if (data.articles && data.articles.length > 0) {
+                    tbody.innerHTML = data.articles.map(article => `
+                        <tr class="border-b cursor-pointer hover:bg-slate-50" onclick="showArticleModal('${article.article_id}')">
+                            <td class="py-3 px-4">
+                                <div class="font-medium text-blue-600 hover:text-blue-800">${article.title}</div>
+                            </td>
+                            <td class="py-3 px-4 text-sm">${article.source_name}</td>
+                            <td class="py-3 px-4 text-sm">${new Date(article.published_date).toLocaleDateString()}</td>
+                            <td class="py-3 px-4">
+                                <span class="px-2 py-1 text-xs rounded-full ${
+                                    article.content_status === 'completed' ? 'bg-green-100 text-green-800' : 
+                                    article.content_status === 'pending' ? 'bg-yellow-100 text-yellow-800' : 
+                                    'bg-gray-100 text-gray-800'
+                                }">${article.content_status}</span>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-gray-500">No articles found</td></tr>';
+                }
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                const tbody = document.querySelector('#articles-tab tbody');
+                if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-red-500">Error loading articles</td></tr>';
+                }
+            }
         }
 
-        function loadMemoryData() {
+        async function loadMemoryData() {
             console.log('Loading memory data...');
+            try {
+                const response = await fetch('/api/memory/current');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                // Update CPU usage
+                const cpuElement = document.querySelector('#memory-tab .text-3xl');
+                if (cpuElement) cpuElement.textContent = `${data.cpu_percent || 0}%`;
+                
+                // Update Memory usage
+                const memElements = document.querySelectorAll('#memory-tab .text-3xl');
+                if (memElements[1]) memElements[1].textContent = `${data.memory_percent || 0}%`;
+                
+                // Update Total processes
+                if (memElements[2]) {
+                    memElements[2].textContent = data.total_processes || '-';
+                    const aiNewsCount = memElements[2].nextElementSibling;
+                    if (aiNewsCount) aiNewsCount.textContent = `${data.ainews_processes || 0} AI News`;
+                }
+                
+                // Update Disk usage
+                if (memElements[3]) memElements[3].textContent = `${data.disk_percent || 0}%`;
+                
+                // Load process list
+                const processesResponse = await fetch('/api/memory/processes');
+                if (processesResponse.ok) {
+                    const processes = await processesResponse.json();
+                    const tbody = document.querySelector('#memory-tab tbody');
+                    if (tbody && processes.processes) {
+                        tbody.innerHTML = processes.processes.map(proc => `
+                            <tr class="border-b">
+                                <td class="py-3 px-4">${proc.pid}</td>
+                                <td class="py-3 px-4">${proc.name}</td>
+                                <td class="py-3 px-4">${formatBytes(proc.memory_mb * 1024 * 1024)}</td>
+                                <td class="py-3 px-4">${proc.cpu_percent}%</td>
+                                <td class="py-3 px-4">
+                                    <button onclick="killProcess(${proc.pid})" class="btn-destructive px-2 py-1 text-xs">
+                                        <i class="ri-close-circle-line"></i> Kill
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading memory data:', error);
+            }
         }
 
-        function loadErrorsData() {
+        async function loadErrorsData() {
             console.log('Loading errors data...');
+            try {
+                const response = await fetch('/api/errors/recent?limit=50');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                // Update stats
+                const stats = document.querySelectorAll('#errors-tab .text-3xl');
+                if (stats[0]) stats[0].textContent = data.total_errors || '0';
+                if (stats[1]) stats[1].textContent = data.sources_with_errors || '0';
+                if (stats[2]) stats[2].textContent = data.last_error_time ? new Date(data.last_error_time).toLocaleTimeString() : '-';
+                
+                // Update errors list
+                const errorContainer = document.querySelector('#errors-tab .overflow-y-auto');
+                if (errorContainer && data.errors) {
+                    errorContainer.innerHTML = data.errors.map(error => `
+                        <div class="border rounded p-4 mb-4 ${error.level === 'CRITICAL' ? 'border-red-500' : 'border-gray-300'}">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <span class="px-2 py-1 text-xs rounded ${getErrorLevelClass(error.level)}">
+                                        ${error.level}
+                                    </span>
+                                    <span class="ml-2 text-sm text-gray-600">${error.source_id || 'Unknown'}</span>
+                                </div>
+                                <span class="text-xs text-gray-500">${new Date(error.timestamp).toLocaleString()}</span>
+                            </div>
+                            <div class="font-mono text-sm">${error.error_message}</div>
+                            ${error.error_type ? `<div class="text-xs text-gray-500 mt-1">Type: ${error.error_type}</div>` : ''}
+                            ${error.context ? `<details class="mt-2"><summary class="cursor-pointer text-xs text-blue-600">Context</summary><pre class="text-xs mt-1 p-2 bg-gray-100 rounded overflow-x-auto">${JSON.stringify(error.context, null, 2)}</pre></details>` : ''}
+                        </div>
+                    `).join('');
+                } else if (errorContainer) {
+                    errorContainer.innerHTML = '<div class="text-center py-8 text-gray-500">No errors found</div>';
+                }
+            } catch (error) {
+                console.error('Error loading errors data:', error);
+            }
         }
 
-        function loadLogsData() {
+        async function loadLogsData() {
             console.log('Loading logs data...');
+            try {
+                const response = await fetch('/api/logs/recent?limit=100');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                // Update logs container
+                const logsContainer = document.querySelector('#logs-tab .font-mono');
+                if (logsContainer && data.logs) {
+                    logsContainer.innerHTML = data.logs.map(log => `
+                        <div class="flex items-start space-x-2 mb-1 hover:bg-gray-50 px-2 py-1 rounded">
+                            <span class="text-xs text-gray-500 whitespace-nowrap">${new Date(log.timestamp).toLocaleTimeString()}</span>
+                            <span class="px-1 py-0.5 text-xs rounded ${getLogLevelClass(log.level)}">${log.level}</span>
+                            <span class="text-sm flex-1">${log.message}</span>
+                        </div>
+                    `).join('');
+                    
+                    // Auto-scroll to bottom
+                    logsContainer.scrollTop = logsContainer.scrollHeight;
+                } else if (logsContainer) {
+                    logsContainer.innerHTML = '<div class="text-center py-8 text-gray-500">No logs available</div>';
+                }
+            } catch (error) {
+                console.error('Error loading logs data:', error);
+            }
         }
 
         // Control functions
@@ -944,6 +1088,57 @@
         function copyErrorsForDebug() {
             // Implementation for copying errors to clipboard
             showNotification('Errors copied to clipboard for debugging', 'success');
+        }
+        
+        async function showArticleModal(articleId) {
+            try {
+                const response = await fetch(`/api/articles/${articleId}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const article = await response.json();
+                
+                // Create modal content
+                const modalContent = `
+                    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onclick="if(event.target === this) this.remove()">
+                        <div class="bg-white rounded-lg max-w-4xl max-h-[90vh] overflow-auto p-6" onclick="event.stopPropagation()">
+                            <div class="flex justify-between items-start mb-4">
+                                <h2 class="text-2xl font-bold">${article.title}</h2>
+                                <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700">
+                                    <i class="ri-close-line text-2xl"></i>
+                                </button>
+                            </div>
+                            <div class="mb-4 text-sm text-gray-600">
+                                <span class="mr-4"><i class="ri-newspaper-line"></i> ${article.source_name}</span>
+                                <span class="mr-4"><i class="ri-calendar-line"></i> ${new Date(article.published_date).toLocaleString()}</span>
+                                <a href="${article.url}" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="ri-external-link-line"></i> Original Article
+                                </a>
+                            </div>
+                            ${article.description ? `<div class="mb-4 text-gray-700 italic">${article.description}</div>` : ''}
+                            <div class="prose max-w-none">
+                                ${article.content || '<p class="text-gray-500">No content available</p>'}
+                            </div>
+                            ${article.media_files && article.media_files.length > 0 ? `
+                                <div class="mt-6 border-t pt-4">
+                                    <h3 class="font-semibold mb-2">Media Files</h3>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        ${article.media_files.map(media => `
+                                            <div class="text-sm text-gray-600">
+                                                <i class="ri-image-line"></i> ${media.type} - ${media.status}
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalContent);
+            } catch (error) {
+                console.error('Error loading article:', error);
+                showNotification('Failed to load article details', 'error');
+            }
         }
         
         // Last Parsed Management Functions
@@ -1095,48 +1290,50 @@
 
         // RSS Functions
         async function loadRSSData() {
+            console.log('Loading RSS data...');
             try {
-                const response = await axios.get('/api/rss/feeds');
-                const data = response.data;
+                // Get RSS feeds data
+                const response = await fetch('/api/rss/feeds');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
                 
-                // Update summary
-                document.getElementById('total-rss-feeds').textContent = data.total_feeds || 0;
-                document.getElementById('healthy-rss-feeds').textContent = data.healthy_feeds || 0;
-                document.getElementById('error-rss-feeds').textContent = data.error_feeds || 0;
+                // Update summary statistics  
+                const summaryElements = document.querySelectorAll('#rss-tab .text-3xl');
+                if (summaryElements[0]) summaryElements[0].textContent = data.total_feeds || '0';
+                if (summaryElements[1]) summaryElements[1].textContent = data.healthy_feeds || '0';
+                if (summaryElements[2]) summaryElements[2].textContent = data.error_feeds || '0';
                 
                 // Get status for fetch time
-                const statusResponse = await axios.get('/api/rss/status');
-                const statusData = statusResponse.data;
-                document.getElementById('avg-fetch-time').textContent = Math.round(statusData.avg_fetch_time_ms || 0);
+                const statusResponse = await fetch('/api/rss/status');
+                if (statusResponse.ok) {
+                    const statusData = await statusResponse.json();
+                    if (summaryElements[3]) summaryElements[3].textContent = Math.round(statusData.avg_fetch_time_ms || 0);
+                }
                 
                 // Update table
-                const tbody = document.getElementById('rss-feeds-table');
-                if (data.feeds && data.feeds.length > 0) {
+                const tbody = document.querySelector('#rss-tab tbody');
+                if (tbody && data.feeds && data.feeds.length > 0) {
                     tbody.innerHTML = data.feeds.map(feed => `
-                        <tr class="border-b" style="border-color: oklch(var(--border));">
+                        <tr class="border-b">
                             <td class="py-3 px-4">
                                 <div class="font-medium">${feed.source_name}</div>
-                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">${feed.source_id}</div>
+                                <div class="text-sm text-gray-500">${feed.source_id}</div>
                             </td>
                             <td class="py-3 px-4">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusBadgeClass(feed.status)}">
+                                <span class="px-2 py-1 text-xs rounded-full ${getStatusBadgeClass(feed.status)}">
                                     ${feed.status}
                                 </span>
                             </td>
                             <td class="py-3 px-4">
-                                <div class="text-sm">${feed.articles_in_feed} total</div>
-                                <div class="text-xs" style="color: oklch(var(--muted-foreground));">${feed.new_articles_found} new</div>
+                                <div class="text-sm">${feed.articles_in_feed || 0} total</div>
+                                <div class="text-xs text-gray-500">${feed.new_articles_found || 0} new</div>
                             </td>
+                            <td class="py-3 px-4 text-sm">${Math.round(feed.fetch_time_ms || 0)}ms</td>
                             <td class="py-3 px-4">
-                                <div class="text-sm">${Math.round(feed.fetch_time_ms)}ms</div>
+                                <div class="text-sm">${Math.round(feed.pipeline_efficiency || 0)}%</div>
+                                <div class="text-xs text-gray-500">${feed.scrape_successes || 0}/${feed.scrape_attempts || 0}</div>
                             </td>
-                            <td class="py-3 px-4">
-                                <div class="text-sm">${Math.round(feed.pipeline_efficiency)}%</div>
-                                <div class="text-xs" style="color: oklch(var(--muted-foreground));">${feed.scrape_successes}/${feed.scrape_attempts}</div>
-                            </td>
-                            <td class="py-3 px-4">
-                                <div class="text-sm">${formatTimestamp(feed.last_check)}</div>
-                            </td>
+                            <td class="py-3 px-4 text-sm">${formatTimestamp(feed.last_check)}</td>
                             <td class="py-3 px-4">
                                 <button onclick="checkRSSFeed('${feed.source_id}')" class="btn-secondary px-2 py-1 text-xs">
                                     <i class="ri-refresh-line"></i> Check
@@ -1144,19 +1341,16 @@
                             </td>
                         </tr>
                     `).join('');
-                } else {
-                    tbody.innerHTML = `
-                        <tr>
-                            <td colspan="7" class="text-center py-8" style="color: oklch(var(--muted-foreground));">
-                                No RSS feeds found
-                            </td>
-                        </tr>
-                    `;
+                } else if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-500">No RSS feeds found</td></tr>';
                 }
                 
             } catch (error) {
                 console.error('Error loading RSS data:', error);
-                showNotification('Failed to load RSS data', 'error');
+                const tbody = document.querySelector('#rss-tab tbody');
+                if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-red-500">Error loading RSS feeds</td></tr>';
+                }
             }
         }
         
@@ -1260,6 +1454,50 @@
                     loadTabData(currentTab);
                 }
             }, 5000);
+        }
+
+        // Helper functions
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        function getErrorLevelClass(level) {
+            switch(level) {
+                case 'CRITICAL': return 'bg-red-100 text-red-800';
+                case 'ERROR': return 'bg-orange-100 text-orange-800';
+                case 'WARNING': return 'bg-yellow-100 text-yellow-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+        
+        function getLogLevelClass(level) {
+            switch(level) {
+                case 'ERROR': return 'bg-red-100 text-red-800';
+                case 'WARNING': return 'bg-yellow-100 text-yellow-800';
+                case 'INFO': return 'bg-blue-100 text-blue-800';
+                case 'DEBUG': return 'bg-gray-100 text-gray-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+        
+        async function killProcess(pid) {
+            if (confirm(`Are you sure you want to kill process ${pid}?`)) {
+                try {
+                    const response = await fetch(`/api/memory/processes/${pid}/kill`, { method: 'POST' });
+                    if (response.ok) {
+                        showNotification(`Process ${pid} killed successfully`, 'success');
+                        loadMemoryData();
+                    } else {
+                        throw new Error('Failed to kill process');
+                    }
+                } catch (error) {
+                    showNotification(`Failed to kill process: ${error.message}`, 'error');
+                }
+            }
         }
 
         // Initialize when page loads

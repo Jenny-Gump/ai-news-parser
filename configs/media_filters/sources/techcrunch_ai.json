@@ -1,0 +1,19 @@
+{
+  "source_id": "techcrunch_ai",
+  "description": "TechCrunch AI - strict filters to remove TechCrunch branding and ads",
+  "max_per_article": 6,
+  "min_file_size": 15000,
+  "exclude_patterns": [
+    "tc-logo",
+    "techcrunch-logo",
+    "/author/",
+    "/profile/",
+    "getty_images",
+    "sponsored",
+    "/ads/",
+    "newsletter"
+  ],
+  "exclude_domains": ["secure.gravatar.com"],
+  "prioritize_article_images": true,
+  "priority": "medium"
+}

@@ -1,11 +1,11 @@
 # 🤖 AI News Parser
 
-Comprehensive AI news collection and processing system using RSS feeds from **26 high-quality AI-focused sources**. Features RSS+Scrape architecture with Firecrawl API, real-time monitoring dashboard, and streamlined processing pipeline.
+Comprehensive AI news collection and processing system using RSS feeds from **25 high-quality AI-focused sources**. Features RSS+Scrape architecture with Firecrawl API, real-time monitoring dashboard, and streamlined processing pipeline.
 
 ## 🌟 Key Features
 
 - **RSS+Scrape Architecture**: RSS feed monitoring with Firecrawl Scrape API for content extraction
-- **26 Quality Sources**: Curated selection of AI companies, tech giants, and specialized media - all with RSS
+- **25 Quality Sources**: Curated selection of AI companies, tech giants, and specialized media - all with RSS
 - **100% RSS Coverage**: All sources provide RSS feeds for efficient real-time updates
 - **Smart Content Extraction**: Firecrawl Scrape API for high-quality article content
 - **Real-time Monitoring**: Web dashboard for system health and performance tracking
@@ -16,7 +16,7 @@ Comprehensive AI news collection and processing system using RSS feeds from **26
 
 ### Processing Architecture
 
-1. **RSS Discovery**: Monitor RSS feeds from 26 quality AI sources for new articles
+1. **RSS Discovery**: Monitor RSS feeds from 25 quality AI sources for new articles
 2. **Content Extraction**: Use Firecrawl Scrape API to extract full article content and metadata
 3. **Unified Storage**: All articles stored directly with 'completed' status after validation
 
@@ -220,6 +220,36 @@ FIRECRAWL_REQUESTS_PER_MINUTE=100
 ```
 
 See `.env.example` for full configuration options.
+
+### Media Filtering System
+
+The system implements intelligent media filtering to ensure only relevant, high-quality images are preserved:
+
+#### Configuration Structure
+```
+configs/
+└── media_filters/
+    ├── global_filters.json      # Base filtering rules for all sources
+    └── sources/                 # Source-specific configurations
+        ├── openai.json
+        ├── microsoft_ai.json
+        └── ... (25 source configs)
+```
+
+#### Filtering Rules
+- **Pattern-based filtering**: Blocks social media icons, logos, and branding elements
+- **Dimension filtering**: Removes small author avatars and UI elements  
+- **Alt-text filtering**: Identifies and blocks navigation/decorative images
+- **File size limits**: Minimum thresholds to prevent tiny tracking pixels
+- **Smart deduplication**: Handles image variants and duplicates across articles
+
+#### Source-Specific Examples
+- **MIT Technology Review**: Blocks algorithm icons and newsletter banners
+- **Apple ML**: Filters "bottom banner" promotional images
+- **Salesforce**: Removes corporate logos and social media icons
+- **The Verge**: Enhanced deduplication for image crop variants
+
+This ensures media collections contain only content-relevant images while filtering out UI elements, branding, and promotional content.
 
 ### Source Management
 

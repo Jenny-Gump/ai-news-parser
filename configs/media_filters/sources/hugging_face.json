@@ -1,0 +1,15 @@
+{
+  "source_id": "hugging_face",
+  "description": "Hugging Face Blog - allows technical diagrams, filters social icons",
+  "max_per_article": 12,
+  "min_file_size": 5000,
+  "exclude_patterns": [
+    "/favicon",
+    "/logo",
+    "github-mark",
+    "huggingface-logo",
+    "hf-logo"
+  ],
+  "allow_technical_diagrams": true,
+  "priority": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "datarobot",
+  "description": "DataRobot Blog - filters corporate branding and profile images",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "datarobot-logo"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

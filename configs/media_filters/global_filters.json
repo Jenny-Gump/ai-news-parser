@@ -1,0 +1,29 @@
+{
+  "exclude_patterns": [
+    "author_profile_images",
+    "logo\\.",
+    "icon\\.",
+    "favicon",
+    "/social/",
+    "/share/",
+    "banner",
+    "advertisement",
+    "avatar",
+    "profile_pic",
+    "profile-image",
+    "author-avatar",
+    "tc-logo",
+    "site-logo",
+    "newsletter-signup",
+    "subscribe-button"
+  ],
+  "exclude_sizes": ["w=96", "w=48", "w=32", "h=96", "h=48", "h=32"],
+  "min_width": 200,
+  "max_per_article": 20,
+  "min_file_size": 5000,
+  "exclude_extensions": [".ico", ".cur"],
+  "exclude_mime_types": ["image/x-icon"],
+  "dedupe_enabled": true,
+  "circuit_breaker_enabled": true,
+  "max_failures_per_domain": 5
+}

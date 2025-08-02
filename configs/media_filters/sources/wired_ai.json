@@ -1,0 +1,18 @@
+{
+  "source_id": "wired_ai",
+  "description": "Wired AI - filters author profiles and subscription prompts",
+  "max_per_article": 6,
+  "min_file_size": 10000,
+  "exclude_patterns": [
+    "/author/",
+    "/profile/",
+    "getty_images",
+    "sponsored",
+    "/ads/",
+    "newsletter",
+    "subscription",
+    "wired-logo"
+  ],
+  "exclude_small_images": true,
+  "priority": "medium"
+}

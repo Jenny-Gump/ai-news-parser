@@ -1,0 +1,14 @@
+{
+  "source_id": "stanford_ai_lab",
+  "description": "Stanford AI Lab - prioritizes charts and research diagrams",
+  "max_per_article": 15,
+  "min_file_size": 6000,
+  "exclude_patterns": [
+    "/logo",
+    "university_seal",
+    "author_headshot",
+    "stanford-logo"
+  ],
+  "prioritize_charts": true,
+  "priority": "high"
+}

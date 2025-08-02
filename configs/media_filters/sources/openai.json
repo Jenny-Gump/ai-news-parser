@@ -1,0 +1,14 @@
+{
+  "source_id": "openai",
+  "description": "OpenAI - minimalistic approach, prioritizes demos over branding",
+  "max_per_article": 5,
+  "min_file_size": 10000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "openai_logo",
+    "openai-logo"
+  ],
+  "prioritize_demos": true,
+  "priority": "high"
+}

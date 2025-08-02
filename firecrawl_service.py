@@ -497,8 +497,8 @@ class FirecrawlService:
                 metadata = data.get('metadata', {})
                 links = data.get('links', [])
                 
-                # Extract media URLs
-                media_urls = self._extract_media_urls(data, html)
+                # Extract media URLs with enhanced method
+                media_urls = self.extract_enhanced_media(data, html, content, url)
                 
                 # Clean and process content
                 clean_content = self._clean_content(content)
@@ -572,35 +572,38 @@ class FirecrawlService:
                     'timestamp': datetime.now().isoformat()
                 }
     
-    def _process_media_for_parser(self, media_urls: List[str], base_url: str) -> List[Dict]:
+    def _process_media_for_parser(self, media_urls: List[Dict], base_url: str) -> List[Dict]:
         """Process media URLs into structured format for parser"""
+        # Now media_urls is already a list of dicts from extract_enhanced_media
         media_items = []
         seen_urls = set()
         
-        for url in media_urls:
+        for media in media_urls:
+            url = media.get('url', '')
+            
             if url in seen_urls:
                 continue
             seen_urls.add(url)
             
-            # Make relative URLs absolute
-            if url.startswith('/'):
-                url = urljoin(base_url, url)
-            elif not url.startswith(('http://', 'https://')):
+            # URL should already be absolute from extract_enhanced_media
+            if not url.startswith(('http://', 'https://')):
                 continue
                 
-            # Determine media type
-            lower_url = url.lower()
-            if any(ext in lower_url for ext in ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg']):
-                media_type = 'image'
-            elif any(ext in lower_url for ext in ['.mp4', '.webm', '.avi', '.mov']):
-                media_type = 'video'
-            else:
-                media_type = 'unknown'
+            # Use the type from extract_enhanced_media or determine it
+            media_type = media.get('type', 'unknown')
+            if media_type == 'unknown':
+                lower_url = url.lower()
+                if any(ext in lower_url for ext in ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg']):
+                    media_type = 'image'
+                elif any(ext in lower_url for ext in ['.mp4', '.webm', '.avi', '.mov']):
+                    media_type = 'video'
                 
             media_items.append({
                 'url': url,
                 'type': media_type,
-                'alt_text': None  # Would need to extract from HTML
+                'alt_text': media.get('alt_text'),
+                'source': media.get('source', 'unknown'),
+                'metadata': media.get('metadata', {})
             })
             
         return media_items

@@ -1,0 +1,15 @@
+{
+  "source_id": "tensorflow_blog",
+  "description": "TensorFlow Blog - allows technical diagrams, filters TensorFlow branding",
+  "max_per_article": 12,
+  "min_file_size": 5000,
+  "exclude_patterns": [
+    "/favicon",
+    "/logo",
+    "github-mark",
+    "tensorflow-logo",
+    "tf-logo"
+  ],
+  "allow_technical_diagrams": true,
+  "priority": "high"
+}

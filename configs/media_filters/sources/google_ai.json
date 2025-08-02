@@ -1,0 +1,16 @@
+{
+  "source_id": "google_ai",
+  "description": "Google AI Blog - filters Google branding and profile images",
+  "max_per_article": 8,
+  "min_file_size": 8000,
+  "exclude_patterns": [
+    "/logo",
+    "/icon",
+    "author_profile",
+    "corporate_logo",
+    "google-logo",
+    "gmail-avatar"
+  ],
+  "exclude_dimensions": ["48x48", "96x96"],
+  "priority": "medium"
+}

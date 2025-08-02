@@ -1,0 +1,18 @@
+{
+  "source_id": "the_verge_ai",
+  "description": "The Verge AI - improved deduplication for image variants",
+  "remove_crop_params": true,
+  "dedupe_base_url": true,
+  "exclude_patterns": [
+    "platform.theverge.com/wp-content",
+    "verge-logo",
+    "author-thumb",
+    "social-share"
+  ],
+  "max_per_article": 10,
+  "dedupe_variants": true,
+  "normalize_crop_urls": true,
+  "max_variants_per_base": 1,
+  "exclude_wp_thumbnails": true,
+  "priority": "medium"
+}

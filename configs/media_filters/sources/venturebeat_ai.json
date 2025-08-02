@@ -1,0 +1,15 @@
+{
+  "source_id": "venturebeat_ai",
+  "description": "VentureBeat AI - removes VB branding and author profiles",
+  "max_per_article": 5,
+  "min_file_size": 12000,
+  "exclude_patterns": [
+    "vb-daily-phone.png",
+    "Mask.png",
+    "/logo",
+    "/author/",
+    "venturebeat-logo"
+  ],
+  "exclude_vb_branding": true,
+  "priority": "medium"
+}
