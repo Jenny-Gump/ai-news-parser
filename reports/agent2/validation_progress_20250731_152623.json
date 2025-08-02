@@ -1,0 +1,70 @@
+{
+  "validation_info": {
+    "timestamp": "20250731_152623",
+    "range": "163-165",
+    "completed": 3,
+    "total": 3
+  },
+  "results": [
+    {
+      "source_id": "lyft_engineering",
+      "source_number": 163,
+      "name": "Lyft Engineering Blog",
+      "url": "https://eng.lyft.com/tagged/machine-learning",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none"
+      },
+      "issues_found": [
+        "parsing_error"
+      ],
+      "fixes_applied": [],
+      "notes": "Failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/test_s...",
+      "test_output": ""
+    },
+    {
+      "source_id": "fedex_ai",
+      "source_number": 164,
+      "name": "FedEx AI Blog",
+      "url": "https://www.fedex.com/en-us/innovation/ai.html",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none"
+      },
+      "issues_found": [
+        "parsing_error"
+      ],
+      "fixes_applied": [],
+      "notes": "Failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/test_s...",
+      "test_output": ""
+    },
+    {
+      "source_id": "ups_ai",
+      "source_number": 165,
+      "name": "UPS AI Blog",
+      "url": "https://www.ups.com/us/en/services/technology/artificial-intelligence.page",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none"
+      },
+      "issues_found": [
+        "parsing_error"
+      ],
+      "fixes_applied": [],
+      "notes": "Failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/test_s...",
+      "test_output": ""
+    }
+  ]
+}

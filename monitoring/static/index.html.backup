@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Monitoring Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
+    <style>
+        .health-excellent { background-color: #10b981; }
+        .health-good { background-color: #3b82f6; }
+        .health-warning { background-color: #f59e0b; }
+        .health-critical { background-color: #ef4444; }
+        
+        .health-gauge {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+        
+        .metric-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .status-active { color: #10b981; }
+        .status-error { color: #ef4444; }
+        .status-empty { color: #6b7280; }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="ri-dashboard-3-line text-2xl text-blue-600 mr-3"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">AI News Monitoring</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-500">Status:</span>
+                        <span id="connection-status" class="text-sm font-medium status-empty">Connecting...</span>
+                    </div>
+                    <span id="last-update" class="text-sm text-gray-500"></span>
+                    <button onclick="refreshDashboard()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        <i class="ri-refresh-line mr-2"></i>Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Alert Banner -->
+        <div id="alert-banner" class="hidden mb-6"></div>
+
+        <!-- System Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- System Health Score Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-medium text-gray-500">System Health</h3>
+                    <i class="ri-heart-pulse-line text-gray-400"></i>
+                </div>
+                <div class="flex items-center mb-2">
+                    <p id="system-health-score" class="text-3xl font-bold text-gray-900">-</p>
+                    <span class="text-lg text-gray-500 ml-1">%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                    <div id="system-health-bar" class="bg-green-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500">
+                    <span id="health-excellent">-</span>
+                    <span id="health-warning">-</span>
+                    <span id="health-critical">-</span>
+                </div>
+            </div>
+
+            <!-- Success Rate Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-medium text-gray-500">Success Rate (24h)</h3>
+                    <i class="ri-check-line text-gray-400"></i>
+                </div>
+                <div class="flex items-center mb-2">
+                    <p id="success-rate" class="text-3xl font-bold text-gray-900">-</p>
+                    <span class="text-lg text-gray-500 ml-1">%</span>
+                </div>
+                <div class="mt-2">
+                    <span class="text-sm text-green-600">
+                        <span id="articles-24h">-</span> articles parsed
+                    </span>
+                </div>
+            </div>
+
+            <!-- Parse Activity Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-medium text-gray-500">Parse Activity</h3>
+                    <i class="ri-pulse-line text-gray-400"></i>
+                </div>
+                <p id="parse-activity" class="text-3xl font-bold text-gray-900">-</p>
+                <div class="mt-2">
+                    <span class="text-sm text-gray-600">
+                        <span id="current-source">-</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Average Response Time Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-medium text-gray-500">Avg Response</h3>
+                    <i class="ri-time-line text-gray-400"></i>
+                </div>
+                <p id="avg-response-time" class="text-3xl font-bold text-gray-900">-</p>
+                <div class="mt-2">
+                    <span class="text-sm text-gray-600">
+                        <span id="error-sources">-</span> errors (24h)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Metrics Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Total Sources</span>
+                    <span id="total-sources" class="font-semibold text-gray-900">-</span>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Active Sources</span>
+                    <span id="active-sources" class="font-semibold text-green-600">-</span>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Database Size</span>
+                    <span id="db-size" class="font-semibold text-gray-900">-</span>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Total Articles</span>
+                    <span id="total-articles" class="font-semibold text-gray-900">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-lg shadow mb-8">
+            <div class="border-b">
+                <nav class="flex -mb-px">
+                    <button onclick="switchTab('dashboard')" class="tab-button active px-6 py-3 border-b-2 font-medium text-sm border-blue-500 text-blue-600">
+                        Dashboard
+                    </button>
+                    <button onclick="switchTab('articles')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Articles
+                    </button>
+                    <button onclick="switchTab('sources')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Sources Monitor
+                    </button>
+                    <button onclick="switchTab('alerts')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Alerts
+                    </button>
+                    <button onclick="switchTab('errors')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Error Analysis
+                    </button>
+                    <!-- DISABLED: Performance causes crashes
+                    <button onclick="switchTab('performance')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Performance
+                    </button>
+                    -->
+                    <button onclick="switchTab('system-health')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        System Health
+                    </button>
+                    <button onclick="switchTab('logging')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Logging
+                    </button>
+                    <button onclick="switchTab('memory-details')" class="tab-button px-6 py-3 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Memory Details
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-6">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <!-- System Overview Cards -->
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <i class="ri-dashboard-line text-blue-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">System Status</p>
+                                    <p id="dashboard-system-status" class="text-lg font-semibold text-gray-900">Healthy</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <i class="ri-heart-pulse-line text-green-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Avg Health Score</p>
+                                    <p id="dashboard-avg-health" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-yellow-100 rounded-lg">
+                                    <i class="ri-newspaper-line text-yellow-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Active Sources</p>
+                                    <p id="dashboard-active-sources" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-red-100 rounded-lg">
+                                    <i class="ri-alert-line text-red-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Active Alerts</p>
+                                    <p id="dashboard-active-alerts" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Performance Overview -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4">Performance Metrics</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">CPU Usage</span>
+                                    <div class="flex items-center">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div id="dashboard-cpu-bar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <span id="dashboard-cpu-text" class="text-sm font-medium">0%</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">AI News Memory</span>
+                                    <div class="flex items-center">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div id="dashboard-memory-bar" class="bg-green-600 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <span id="dashboard-memory-text" class="text-sm font-medium">0 GB</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Parse Rate</span>
+                                    <span id="dashboard-parse-rate" class="text-sm font-medium">-- per min</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+                            <div id="dashboard-recent-activity" class="text-sm text-gray-600">
+                                Loading recent activity...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Health Distribution -->
+                    <div class="bg-white p-6 rounded-lg border shadow-sm">
+                        <h3 class="text-lg font-semibold mb-4">Source Health Distribution</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600" id="dashboard-healthy-count">--</div>
+                                <div class="text-sm text-gray-600">Healthy (80+)</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-yellow-600" id="dashboard-warning-count">--</div>
+                                <div class="text-sm text-gray-600">Warning (50-79)</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-600" id="dashboard-critical-count">--</div>
+                                <div class="text-sm text-gray-600">Critical (0-49)</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-600" id="dashboard-total-count">--</div>
+                                <div class="text-sm text-gray-600">Total Sources</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Articles Tab -->
+                <div id="articles-tab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <!-- Article Stats Cards -->
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <i class="ri-article-line text-blue-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Articles (24h)</p>
+                                    <p id="articles-total-24h" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <i class="ri-check-line text-green-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">With Full Content</p>
+                                    <p id="articles-full-content" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-purple-100 rounded-lg">
+                                    <i class="ri-image-line text-purple-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">With Media</p>
+                                    <p id="articles-with-media" class="text-lg font-semibold text-gray-900">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Quality Metrics -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4">Content Quality</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Avg Content Length</span>
+                                    <span id="articles-avg-length" class="text-sm font-medium">-- chars</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Full Content Rate</span>
+                                    <span id="articles-full-content-rate" class="text-sm font-medium">--%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Media Success Rate</span>
+                                    <span id="articles-media-success-rate" class="text-sm font-medium">--%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Duplicate Rate</span>
+                                    <span id="articles-duplicate-rate" class="text-sm font-medium">--%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Last Hour</span>
+                                    <span id="articles-last-hour" class="text-sm font-medium">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Last 6 Hours</span>
+                                    <span id="articles-last-6h" class="text-sm font-medium">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Last 24 Hours</span>
+                                    <span id="articles-last-24h" class="text-sm font-medium">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Top Sources by Articles -->
+                    <div class="bg-white p-6 rounded-lg border shadow-sm">
+                        <h3 class="text-lg font-semibold mb-4">Top Sources (24h)</h3>
+                        <div class="overflow-hidden">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Source</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Articles</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Percentage</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Health</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="articles-top-sources" class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sources Tab -->
+                <div id="sources-tab" class="tab-content hidden">
+                    <!-- Filters -->
+                    <div class="mb-4 flex flex-wrap gap-3">
+                        <select id="status-filter" onchange="filterSources()" class="px-3 py-2 border rounded-lg">
+                            <option value="">All Statuses</option>
+                            <option value="active">Active (46)</option>
+                            <option value="error">Error (8)</option>
+                            <option value="empty">Empty (72)</option>
+                        </select>
+                        <select id="problematic-filter" onchange="filterSources()" class="px-3 py-2 border rounded-lg">
+                            <option value="">All Sources</option>
+                            <option value="frequent_errors">Frequent Errors (>10/24h)</option>
+                            <option value="no_activity">No Activity (0 articles/7d)</option>
+                            <option value="low_health">Low Health (<50%)</option>
+                        </select>
+                        <select id="sort-filter" onchange="filterSources()" class="px-3 py-2 border rounded-lg">
+                            <option value="health_score:asc">Health Score (Low to High)</option>
+                            <option value="health_score:desc">Health Score (High to Low)</option>
+                            <option value="recent_errors:desc">Most Errors</option>
+                            <option value="recent_articles:desc">Most Active</option>
+                            <option value="name:asc">Name (A-Z)</option>
+                        </select>
+                        <input type="number" id="health-threshold" placeholder="Min health score" onchange="filterSources()" class="px-3 py-2 border rounded-lg w-40">
+                    </div>
+
+                    <!-- Sources Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Source</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Health</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Success Rate</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Articles (24h)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Errors (24h)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sources-table" class="bg-white divide-y divide-gray-200">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="pagination" class="mt-4 flex justify-between items-center">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Alerts Tab -->
+                <div id="alerts-tab" class="tab-content hidden">
+                    <div id="alerts-list" class="space-y-4">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Errors Tab -->
+                <div id="errors-tab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Source Errors</h3>
+                            <div id="source-errors" class="space-y-2">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Article Parsing Errors</h3>
+                            <div id="article-errors" class="space-y-2">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Media Download Errors</h3>
+                            <div id="media-errors" class="space-y-2">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DISABLED: Performance Tab - causes crashes
+                <div id="performance-tab" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Performance Timeline</h3>
+                        <canvas id="performance-chart" width="400" height="150"></canvas>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-500">Avg Parse Time</h4>
+                            <p id="avg-parse-time" class="text-2xl font-bold text-gray-900 mt-1">-</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-500">Parse Rate</h4>
+                            <p id="parse-rate" class="text-2xl font-bold text-gray-900 mt-1">-</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-500">Error Rate</h4>
+                            <p id="error-rate" class="text-2xl font-bold text-gray-900 mt-1">-</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-500">Queue Size</h4>
+                            <p id="queue-size" class="text-2xl font-bold text-gray-900 mt-1">-</p>
+                        </div>
+                    </div>
+                </div>
+                -->
+
+                <!-- System Health Tab -->
+                <div id="system-health-tab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Overall Health Gauge -->
+                        <div class="bg-white border rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">Overall System Health</h3>
+                            <div class="flex items-center justify-center mb-4">
+                                <div class="relative w-32 h-32">
+                                    <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                                        <circle id="health-gauge-circle" cx="50" cy="50" r="40" stroke="#10b981" stroke-width="8" fill="none" 
+                                                stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span id="overall-health-score" class="text-2xl font-bold text-gray-900">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <span id="health-status" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                    Healthy
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Component Health -->
+                        <div class="bg-white border rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">Component Health</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <i class="ri-cpu-line text-blue-500 mr-2"></i>
+                                        <span class="font-medium">CPU Usage</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span id="cpu-usage" class="text-sm text-gray-600 mr-2">-%</span>
+                                        <div class="w-16 bg-gray-200 rounded-full h-2">
+                                            <div id="cpu-health-bar" class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <i class="ri-database-line text-green-500 mr-2"></i>
+                                        <span class="font-medium">Memory</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span id="memory-usage" class="text-sm text-gray-600 mr-2">- MB</span>
+                                        <div class="w-16 bg-gray-200 rounded-full h-2">
+                                            <div id="memory-health-bar" class="bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <i class="ri-error-warning-line text-red-500 mr-2"></i>
+                                        <span class="font-medium">Errors (24h)</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span id="error-count-24h" class="text-sm text-gray-600 mr-2">-</span>
+                                        <div class="w-16 bg-gray-200 rounded-full h-2">
+                                            <div id="error-health-bar" class="bg-red-500 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <i class="ri-notification-line text-orange-500 mr-2"></i>
+                                        <span class="font-medium">Active Alerts</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span id="active-alerts-count" class="text-sm text-gray-600 mr-2">-</span>
+                                        <div class="w-16 bg-gray-200 rounded-full h-2">
+                                            <div id="alerts-health-bar" class="bg-orange-500 h-2 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Trends -->
+                    <div class="mt-6 bg-white border rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Health History</h3>
+                        <div class="text-sm text-gray-500 mb-4">Last updated: <span id="health-last-updated">-</span></div>
+                        <div class="h-64 bg-gray-50 rounded flex items-center justify-center">
+                            <p class="text-gray-500">Health trends chart will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logging Tab -->
+                <div id="logging-tab" class="tab-content hidden">
+                    <!-- Log Controls -->
+                    <div class="mb-4 flex flex-wrap gap-3">
+                        <select id="log-level-filter" onchange="filterLogs()" class="px-3 py-2 border rounded-lg">
+                            <option value="">All Levels</option>
+                            <option value="DEBUG">DEBUG</option>
+                            <option value="INFO">INFO</option>
+                            <option value="WARNING">WARNING</option>
+                            <option value="ERROR">ERROR</option>
+                        </select>
+                        <select id="log-component-filter" onchange="filterLogs()" class="px-3 py-2 border rounded-lg">
+                            <option value="">All Components</option>
+                            <option value="crawl_service">Crawler</option>
+                            <option value="unified_crawl_parser">Parser</option>
+                            <option value="database">Database</option>
+                            <option value="api">API</option>
+                            <option value="validation">Validation</option>
+                        </select>
+                        <input type="text" id="log-search" placeholder="Search logs..." onkeyup="searchLogs()" class="px-3 py-2 border rounded-lg flex-1">
+                        <button onclick="clearLogs()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                            <i class="ri-delete-bin-line mr-2"></i>Clear
+                        </button>
+                        <button id="log-pause-btn" onclick="toggleLogPause()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            <i class="ri-pause-line mr-2"></i>Pause
+                        </button>
+                    </div>
+
+                    <!-- Log Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Total Logs</span>
+                                <span id="total-logs" class="font-semibold text-gray-900">0</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Errors</span>
+                                <span id="error-logs" class="font-semibold text-red-600">0</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Warnings</span>
+                                <span id="warning-logs" class="font-semibold text-yellow-600">0</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Current Source</span>
+                                <span id="current-parsing-source" class="font-semibold text-blue-600">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Log Stream -->
+                    <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm text-gray-100 h-96 overflow-y-auto" id="log-stream">
+                        <div class="text-gray-500 text-center py-8">Waiting for logs...</div>
+                    </div>
+                </div>
+                
+                <!-- Memory Details Tab -->
+                <div id="memory-details-tab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- AI News Memory Overview -->
+                        <div class="bg-white border rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">AI News Memory Usage</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Total AI News Memory</span>
+                                    <span id="total-ainews-memory" class="font-semibold text-blue-600">-</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">AI News Processes Count</span>
+                                    <span id="ainews-process-count" class="font-semibold text-gray-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">System Memory Usage</span>
+                                    <span id="system-memory-usage" class="font-semibold text-gray-600">-</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t">
+                                    <span class="text-sm text-gray-600">Memory Alert Level</span>
+                                    <span id="memory-alert-level" class="font-semibold">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Memory Overview -->
+                        <div class="bg-white border rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">System Memory Overview</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Total System Memory</span>
+                                    <span id="total-system-memory" class="font-semibold text-gray-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Used Memory</span>
+                                    <span id="used-system-memory" class="font-semibold text-gray-900">-</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Available Memory</span>
+                                    <span id="available-system-memory" class="font-semibold text-green-600">-</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Usage Percentage</span>
+                                    <span id="system-memory-percent" class="font-semibold text-gray-900">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI News Processes List -->
+                    <div class="mt-6 bg-white border rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">AI News Processes</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">PID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Memory (MB)</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CPU %</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Command</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ainews-processes-tbody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Top Memory Consumers -->
+                    <div class="mt-6 bg-white border rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Top Memory Consumers (All Processes)</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">PID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Memory (MB)</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CPU %</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">AI News</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-memory-consumers-tbody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Source Details Modal -->
+    <div id="source-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-lg font-medium text-gray-900">Source Details</h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="ri-close-line text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="mt-4">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/monitoring.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "batch_range": "1-3",
+  "total_processed": 3,
+  "successful": 0,
+  "partial": 0,
+  "failed": 3,
+  "skipped": 0,
+  "success_rate": "0.0%",
+  "session_duration": "0:00:21.360343",
+  "results": [
+    {
+      "source_id": "anthropic",
+      "status": "failed",
+      "attempts": 3,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 201\n    except Exception as e:\n    ^^^^^^\nSyntaxError: invalid syntax\n"
+        }
+      },
+      "issues_found": [
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector",
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector"
+      ],
+      "fixes_applied": [
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk",
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk"
+      ],
+      "notes": "Failed after 3 attempts"
+    },
+    {
+      "source_id": "google_ai",
+      "status": "failed",
+      "attempts": 3,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 201\n    except Exception as e:\n    ^^^^^^\nSyntaxError: invalid syntax\n"
+        }
+      },
+      "issues_found": [
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector",
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector"
+      ],
+      "fixes_applied": [
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk",
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk"
+      ],
+      "notes": "Failed after 3 attempts"
+    },
+    {
+      "source_id": "google_research",
+      "status": "failed",
+      "attempts": 3,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 201\n    except Exception as e:\n    ^^^^^^\nSyntaxError: invalid syntax\n"
+        }
+      },
+      "issues_found": [
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector",
+        "missing_article_selector",
+        "missing_title_selector",
+        "missing_content_selector"
+      ],
+      "fixes_applied": [
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk",
+        "auto_fix_failed: Traceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/auto_fix_sources.py\", line 198, in <module>\n    fix_sources()\n    ~~~~~~~~~~~^^\n  File \"/Users/skynet/Desk"
+      ],
+      "notes": "Failed after 3 attempts"
+    }
+  ]
+}

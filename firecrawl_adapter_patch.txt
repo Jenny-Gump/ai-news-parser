@@ -1,0 +1,34 @@
+
+# Добавить в начало файла:
+from problematic_sources_config import get_source_config
+
+# Обновить метод convert_mapping_to_firecrawl:
+def convert_mapping_to_firecrawl(self, source_id: str) -> dict:
+    """Конвертирует маппинг в формат Firecrawl с учетом проблемных источников"""
+    
+    # Получаем базовую конфигурацию
+    config = self._get_base_config(source_id)
+    
+    # Применяем специальные настройки для проблемных источников
+    special_config = get_source_config(source_id)
+    if special_config:
+        if 'timeout' in special_config:
+            config['timeout'] = special_config['timeout'] * 1000  # в миллисекунды
+        if 'wait_for' in special_config:
+            config['waitFor'] = special_config['wait_for']
+        if 'user_agent_rotation' in special_config:
+            config['headers'] = {
+                'User-Agent': self._get_random_user_agent()
+            }
+    
+    return config
+
+def _get_random_user_agent(self) -> str:
+    """Возвращает случайный User-Agent"""
+    agents = [
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
+    ]
+    import random
+    return random.choice(agents)

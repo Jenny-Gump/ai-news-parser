@@ -1,0 +1,1629 @@
+{
+  "sources": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "id": "google_ai",
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/"
+    },
+    {
+      "id": "google_research",
+      "name": "Google Research Blog",
+      "url": "https://research.google/blog/"
+    },
+    {
+      "id": "google_deepmind",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/"
+    },
+    {
+      "id": "microsoft_ai",
+      "name": "Microsoft AI Blog",
+      "url": "https://blogs.microsoft.com/ai/"
+    },
+    {
+      "id": "meta_ai",
+      "name": "Meta AI",
+      "url": "https://ai.meta.com/"
+    },
+    {
+      "id": "hugging_face",
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog"
+    },
+    {
+      "id": "google_cloud_ai",
+      "name": "Google Cloud AI & ML Blog",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning"
+    },
+    {
+      "id": "azure_openai",
+      "name": "Azure OpenAI Blog",
+      "url": "https://azure.microsoft.com/en-us/blog/product/azure-openai/"
+    },
+    {
+      "id": "amazon_aws_ai",
+      "name": "Amazon AWS AI",
+      "url": "https://aws.amazon.com/ai/"
+    },
+    {
+      "id": "databricks_ai",
+      "name": "Databricks AI Blog",
+      "url": "https://www.databricks.com/blog/category/engineering/ai"
+    },
+    {
+      "id": "mistral_ai",
+      "name": "Mistral AI News",
+      "url": "https://mistral.ai/news"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere Blog",
+      "url": "https://txt.cohere.com"
+    },
+    {
+      "id": "ai21_labs",
+      "name": "AI21 Labs Blog",
+      "url": "https://www.ai21.com/blog"
+    },
+    {
+      "id": "scale_ai",
+      "name": "Scale AI Blog",
+      "url": "https://scale.com/blog"
+    },
+    {
+      "id": "together_ai",
+      "name": "Together AI Blog",
+      "url": "https://www.together.ai/blog"
+    },
+    {
+      "id": "stability_ai",
+      "name": "Stability AI News",
+      "url": "https://stability.ai/news"
+    },
+    {
+      "id": "runwayml",
+      "name": "RunwayML Blog",
+      "url": "https://runwayml.com/blog/"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs Blog",
+      "url": "https://elevenlabs.io/blog"
+    },
+    {
+      "id": "manus",
+      "name": "Manus Blog",
+      "url": "https://manus.im/blog"
+    },
+    {
+      "id": "frame_ai",
+      "name": "Frame AI Blog",
+      "url": "https://frame.ai/blog/"
+    },
+    {
+      "id": "uizard",
+      "name": "Uizard Blog",
+      "url": "https://uizard.io/blog/"
+    },
+    {
+      "id": "mind_foundry",
+      "name": "Mind Foundry Blog",
+      "url": "https://www.mindfoundry.ai/blog"
+    },
+    {
+      "id": "audioscenic",
+      "name": "Audioscenic News",
+      "url": "https://www.audioscenic.com/news"
+    },
+    {
+      "id": "nscale",
+      "name": "Nscale Blog",
+      "url": "https://www.nscale.com/blog"
+    },
+    {
+      "id": "alphasense",
+      "name": "AlphaSense Blog",
+      "url": "https://www.alpha-sense.com/blog/"
+    },
+    {
+      "id": "instabase",
+      "name": "Instabase Blog",
+      "url": "https://instabase.com/blog/"
+    },
+    {
+      "id": "snappr",
+      "name": "Snappr Blog",
+      "url": "https://www.snappr.com/blog"
+    },
+    {
+      "id": "appzen",
+      "name": "AppZen Blog",
+      "url": "https://www.appzen.com/blog"
+    },
+    {
+      "id": "soundhound",
+      "name": "SoundHound Voice AI Blog",
+      "url": "https://www.soundhound.com/voice-ai-blog/"
+    },
+    {
+      "id": "b12",
+      "name": "B12 Blog",
+      "url": "https://www.b12.io/blog/"
+    },
+    {
+      "id": "c3_ai",
+      "name": "C3.ai Blog",
+      "url": "https://c3.ai/blog/"
+    },
+    {
+      "id": "standard_bots",
+      "name": "Standard Bots Blog",
+      "url": "https://standardbots.com/blog"
+    },
+    {
+      "id": "abb_robotics",
+      "name": "ABB Robotics News",
+      "url": "https://new.abb.com/products/robotics/news-and-media"
+    },
+    {
+      "id": "fanuc_america",
+      "name": "FANUC America News",
+      "url": "https://www.fanucamerica.com/news-resources/articles/all"
+    },
+    {
+      "id": "kuka",
+      "name": "KUKA News",
+      "url": "https://www.kuka.com/en-us/company/press/news"
+    },
+    {
+      "id": "kinova",
+      "name": "Kinova Press",
+      "url": "https://www.kinovarobotics.com/press"
+    },
+    {
+      "id": "doosan_robotics",
+      "name": "Doosan Robotics News",
+      "url": "https://www.doosanrobotics.com/en/about/promotion/news/"
+    },
+    {
+      "id": "graymatter_robotics",
+      "name": "GrayMatter Robotics Blog",
+      "url": "https://graymatter-robotics.com/blogs/"
+    },
+    {
+      "id": "inorbit",
+      "name": "InOrbit Blog",
+      "url": "https://www.inorbit.ai/blog"
+    },
+    {
+      "id": "waymo",
+      "name": "Waymo Blog",
+      "url": "https://waymo.com/blog/"
+    },
+    {
+      "id": "wayve",
+      "name": "Wayve Blog",
+      "url": "https://wayve.ai/thinking/"
+    },
+    {
+      "id": "temenos",
+      "name": "Temenos Blog",
+      "url": "https://www.temenos.com/blogs/"
+    },
+    {
+      "id": "highradius",
+      "name": "HighRadius Blog",
+      "url": "https://www.highradius.com/resources/blogs/"
+    },
+    {
+      "id": "lendbuzz",
+      "name": "Lendbuzz News",
+      "url": "https://www.lendbuzz.com/news"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor Blog",
+      "url": "https://cursor.com/blog"
+    },
+    {
+      "id": "speak",
+      "name": "Speak Blog",
+      "url": "https://www.speak.com/blog"
+    },
+    {
+      "id": "openevidence",
+      "name": "OpenEvidence Announcements",
+      "url": "https://www.openevidence.com/announcements"
+    },
+    {
+      "id": "writer",
+      "name": "Writer Engineering Blog",
+      "url": "https://writer.com/engineering/"
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe Blog",
+      "url": "https://crusoe.ai/blog/"
+    },
+    {
+      "id": "lambda",
+      "name": "Lambda Deep Learning Blog",
+      "url": "https://lambda.ai/blog"
+    },
+    {
+      "id": "tempus",
+      "name": "Tempus Tech Blog",
+      "url": "https://www.tempus.com/tech-blog/"
+    },
+    {
+      "id": "pathai",
+      "name": "PathAI News",
+      "url": "https://www.pathai.com/news/"
+    },
+    {
+      "id": "augmedix",
+      "name": "Augmedix Resources",
+      "url": "https://www.augmedix.com/resources"
+    },
+    {
+      "id": "vectra_ai",
+      "name": "Vectra AI Blog",
+      "url": "https://www.vectra.ai/blog"
+    },
+    {
+      "id": "palo_alto_networks",
+      "name": "Palo Alto Networks Blog",
+      "url": "https://www.paloaltonetworks.com/blog/"
+    },
+    {
+      "id": "protect_ai",
+      "name": "Protect AI Blog",
+      "url": "https://protectai.com/blog"
+    },
+    {
+      "id": "clarifai",
+      "name": "Clarifai Blog",
+      "url": "https://www.clarifai.com/blog"
+    },
+    {
+      "id": "landingai",
+      "name": "LandingAI Blog",
+      "url": "https://landing.ai/category/blog"
+    },
+    {
+      "id": "viso_ai",
+      "name": "Viso.ai Blog",
+      "url": "https://viso.ai/blog/"
+    },
+    {
+      "id": "checkr",
+      "name": "Checkr Blog",
+      "url": "https://checkr.com/blog"
+    },
+    {
+      "id": "sendbird",
+      "name": "Sendbird Blog",
+      "url": "https://sendbird.com/blog"
+    },
+    {
+      "id": "humanloop",
+      "name": "Humanloop Blog",
+      "url": "https://humanloop.com/blog"
+    },
+    {
+      "id": "podium",
+      "name": "Podium Blog",
+      "url": "https://www.podium.com/blog/"
+    },
+    {
+      "id": "ridecell",
+      "name": "Ridecell Blog",
+      "url": "https://ridecell.com/blog/"
+    },
+    {
+      "id": "veryfi",
+      "name": "Veryfi Blog",
+      "url": "https://www.veryfi.com/blog/"
+    },
+    {
+      "id": "rasa",
+      "name": "Rasa Blog",
+      "url": "https://blog.rasa.com/"
+    },
+    {
+      "id": "monkeylearn",
+      "name": "MonkeyLearn Blog",
+      "url": "https://monkeylearn.com/blog/"
+    },
+    {
+      "id": "lexalytics",
+      "name": "Lexalytics Blog",
+      "url": "https://www.lexalytics.com/blog"
+    },
+    {
+      "id": "aylien",
+      "name": "Aylien Blog",
+      "url": "https://blog.aylien.com/"
+    },
+    {
+      "id": "textrazor",
+      "name": "TextRazor Blog",
+      "url": "https://www.textrazor.com/blog"
+    },
+    {
+      "id": "rosette",
+      "name": "Rosette Blog",
+      "url": "https://www.babelstreet.com/rosette/blog"
+    },
+    {
+      "id": "indico",
+      "name": "Indico Blog",
+      "url": "https://indico.io/blog/"
+    },
+    {
+      "id": "lexical_labs",
+      "name": "Lexical Labs Blog",
+      "url": "https://www.lexicallabs.com/blog/"
+    },
+    {
+      "id": "primer_ai",
+      "name": "Primer AI Blog",
+      "url": "https://primer.ai/blog/"
+    },
+    {
+      "id": "kensho",
+      "name": "Kensho Blog",
+      "url": "https://www.kensho.com/blog/"
+    },
+    {
+      "id": "datarobot",
+      "name": "DataRobot Blog",
+      "url": "https://www.datarobot.com/blog/"
+    },
+    {
+      "id": "h2o_ai",
+      "name": "H2O.ai Blog",
+      "url": "https://www.h2o.ai/blog/"
+    },
+    {
+      "id": "palantir",
+      "name": "Palantir Blog",
+      "url": "https://blog.palantir.com/"
+    },
+    {
+      "id": "tableau_ai",
+      "name": "Tableau AI Blog",
+      "url": "https://www.tableau.com/about/blog/ai"
+    },
+    {
+      "id": "alteryx",
+      "name": "Alteryx Blog",
+      "url": "https://www.alteryx.com/blog"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks Blog",
+      "url": "https://www.databricks.com/blog"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake Blog",
+      "url": "https://www.snowflake.com/blog/"
+    },
+    {
+      "id": "looker",
+      "name": "Looker Blog",
+      "url": "https://cloud.google.com/blog/products/data-analytics"
+    },
+    {
+      "id": "sisense",
+      "name": "Sisense Blog",
+      "url": "https://www.sisense.com/blog/"
+    },
+    {
+      "id": "qlik",
+      "name": "Qlik Blog",
+      "url": "https://www.qlik.com/blog"
+    },
+    {
+      "id": "domo",
+      "name": "Domo Blog",
+      "url": "https://www.domo.com/blog"
+    },
+    {
+      "id": "thoughtspot",
+      "name": "ThoughtSpot Blog",
+      "url": "https://www.thoughtspot.com/blog"
+    },
+    {
+      "id": "uipath",
+      "name": "UiPath Blog",
+      "url": "https://www.uipath.com/blog"
+    },
+    {
+      "id": "automation_anywhere",
+      "name": "Automation Anywhere Blog",
+      "url": "https://www.automationanywhere.com/company/blog"
+    },
+    {
+      "id": "blue_prism",
+      "name": "Blue Prism Blog",
+      "url": "https://www.blueprism.com/resources/blog/"
+    },
+    {
+      "id": "workfusion",
+      "name": "WorkFusion Blog",
+      "url": "https://www.workfusion.com/blog/"
+    },
+    {
+      "id": "kofax",
+      "name": "Kofax Blog",
+      "url": "https://www.tungsten-automation.com/blog"
+    },
+    {
+      "id": "pega",
+      "name": "Pega Blog",
+      "url": "https://www.pega.com/insights"
+    },
+    {
+      "id": "nintex",
+      "name": "Nintex Blog",
+      "url": "https://www.nintex.com/blog/"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier Blog",
+      "url": "https://zapier.com/blog/"
+    },
+    {
+      "id": "power_automate",
+      "name": "Microsoft Power Automate Blog",
+      "url": "https://powerautomate.microsoft.com/en-us/blog/"
+    },
+    {
+      "id": "bardeen_ai",
+      "name": "Bardeen AI Blog",
+      "url": "https://www.bardeen.ai/blog"
+    },
+    {
+      "id": "kognitos",
+      "name": "Kognitos Blog",
+      "url": "https://www.kognitos.com/blog/"
+    },
+    {
+      "id": "nvidia_edge_ai",
+      "name": "NVIDIA Edge AI Blog",
+      "url": "https://blogs.nvidia.com/blog/category/edge-ai/"
+    },
+    {
+      "id": "intel_ai",
+      "name": "Intel AI Blog",
+      "url": "https://www.intel.com/content/www/us/en/artificial-intelligence/blog.html"
+    },
+    {
+      "id": "qualcomm_ai",
+      "name": "Qualcomm AI Blog",
+      "url": "https://www.qualcomm.com/news/onq/blog"
+    },
+    {
+      "id": "arm_ai",
+      "name": "ARM AI Blog",
+      "url": "https://www.arm.com/blogs/blueprint/ai"
+    },
+    {
+      "id": "xilinx",
+      "name": "Xilinx Blog",
+      "url": "https://www.amd.com/en/corporate/xilinx-blog.html"
+    },
+    {
+      "id": "sima_ai",
+      "name": "SiMa.ai Blog",
+      "url": "https://sima.ai/blog/"
+    },
+    {
+      "id": "hailo",
+      "name": "Hailo Blog",
+      "url": "https://hailo.ai/blog/"
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Blog",
+      "url": "https://www.mythic-ai.com/blog/"
+    },
+    {
+      "id": "brainchip",
+      "name": "BrainChip Blog",
+      "url": "https://brainchip.com/news-events/blog/"
+    },
+    {
+      "id": "syntiant",
+      "name": "Syntiant Blog",
+      "url": "https://www.syntiant.com/blog"
+    },
+    {
+      "id": "dialogflow",
+      "name": "Dialogflow Blog",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/dialogflow"
+    },
+    {
+      "id": "amazon_lex",
+      "name": "Amazon Lex Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-lex/"
+    },
+    {
+      "id": "bot_framework",
+      "name": "Microsoft Bot Framework Blog",
+      "url": "https://blog.botframework.com/"
+    },
+    {
+      "id": "rasa_conversational_ai",
+      "name": "Rasa Blog",
+      "url": "https://blog.rasa.com/"
+    },
+    {
+      "id": "liveperson",
+      "name": "LivePerson Blog",
+      "url": "https://www.liveperson.com/resources/blog/"
+    },
+    {
+      "id": "ada",
+      "name": "Ada Blog",
+      "url": "https://www.ada.cx/blog"
+    },
+    {
+      "id": "drift",
+      "name": "Drift Blog",
+      "url": "https://www.drift.com/blog/"
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom Blog",
+      "url": "https://www.intercom.com/blog/"
+    },
+    {
+      "id": "zendesk_ai",
+      "name": "Zendesk AI Blog",
+      "url": "https://www.zendesk.com/blog/ai/"
+    },
+    {
+      "id": "freshworks_ai",
+      "name": "Freshworks AI Blog",
+      "url": "https://www.freshworks.com/resources/blog/ai/"
+    },
+    {
+      "id": "techcrunch_ai",
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/"
+    },
+    {
+      "id": "venturebeat_ai",
+      "name": "VentureBeat AI",
+      "url": "https://venturebeat.com/ai/"
+    },
+    {
+      "id": "the_verge_ai",
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence"
+    },
+    {
+      "id": "wired_ai",
+      "name": "Wired AI",
+      "url": "https://www.wired.com/tag/artificial-intelligence/"
+    },
+    {
+      "id": "mit_technology_review_ai",
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/"
+    },
+    {
+      "id": "the_information_ai",
+      "name": "The Information AI",
+      "url": "https://www.theinformation.com/tech-topics/artificial-intelligence"
+    },
+    {
+      "id": "ai_business",
+      "name": "AI Business",
+      "url": "https://aibusiness.com/"
+    },
+    {
+      "id": "the_decoder",
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/"
+    },
+    {
+      "id": "the_guardian_ai",
+      "name": "The Guardian AI",
+      "url": "https://www.theguardian.com/technology/artificialintelligenceai"
+    },
+    {
+      "id": "forbes_ai",
+      "name": "Forbes AI",
+      "url": "https://www.forbes.com/ai/"
+    },
+    {
+      "id": "zdnet_ai",
+      "name": "ZDNet AI",
+      "url": "https://www.zdnet.com/topic/artificial-intelligence/"
+    },
+    {
+      "id": "ars_technica_ai",
+      "name": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/"
+    },
+    {
+      "id": "coursera_ai",
+      "name": "Coursera AI Blog",
+      "url": "https://blog.coursera.org/tag/artificial-intelligence/"
+    },
+    {
+      "id": "khan_academy_ai",
+      "name": "Khan Academy AI Blog",
+      "url": "https://blog.khanacademy.org/tag/ai/"
+    },
+    {
+      "id": "duolingo_ai",
+      "name": "Duolingo AI Blog",
+      "url": "https://blog.duolingo.com/tag/ai/"
+    },
+    {
+      "id": "grammarly_ai",
+      "name": "Grammarly AI Blog",
+      "url": "https://www.grammarly.com/blog/ai/"
+    },
+    {
+      "id": "turnitin",
+      "name": "Turnitin Blog",
+      "url": "https://www.turnitin.com/blog"
+    },
+    {
+      "id": "pearson_ai",
+      "name": "Pearson AI Blog",
+      "url": "https://www.pearson.com/en-us/insights/ai-in-education.html"
+    },
+    {
+      "id": "mcgraw_hill_ai",
+      "name": "McGraw Hill AI Blog",
+      "url": "https://www.mheducation.com/ideas/ai-education.html"
+    },
+    {
+      "id": "century_tech",
+      "name": "Century Tech Blog",
+      "url": "https://www.century.tech/blog/"
+    },
+    {
+      "id": "squirrel_ai",
+      "name": "Squirrel AI Blog",
+      "url": "https://www.squirrelai.com/blog/"
+    },
+    {
+      "id": "cognii",
+      "name": "Cognii Blog",
+      "url": "https://www.cognii.com/blog/"
+    },
+    {
+      "id": "shopify_ai",
+      "name": "Shopify AI Blog",
+      "url": "https://www.shopify.com/blog/ai"
+    },
+    {
+      "id": "amazon_ai",
+      "name": "Amazon AI Blog",
+      "url": "https://www.amazon.science/blog"
+    },
+    {
+      "id": "ebay_ai",
+      "name": "eBay AI Blog",
+      "url": "https://tech.ebayinc.com/engineering/ai/"
+    },
+    {
+      "id": "alibaba_ai",
+      "name": "Alibaba AI Blog",
+      "url": "https://www.alibabacloud.com/blog/ai"
+    },
+    {
+      "id": "target_tech",
+      "name": "Target Tech Blog",
+      "url": "https://tech.target.com/blog/ai"
+    },
+    {
+      "id": "sephora_ai",
+      "name": "Sephora AI Blog",
+      "url": "https://www.sephora.com/beauty/ai-beauty-tech"
+    },
+    {
+      "id": "nike_ai",
+      "name": "Nike AI Blog",
+      "url": "https://www.nike.com/help/a/nike-ai"
+    },
+    {
+      "id": "adidas_ai",
+      "name": "Adidas AI Blog",
+      "url": "https://www.adidas-group.com/en/sustainability/managing-sustainability/general-approach/artificial-intelligence/"
+    },
+    {
+      "id": "netflix_tech",
+      "name": "Netflix Tech Blog",
+      "url": "https://netflixtechblog.com/tagged/machine-learning"
+    },
+    {
+      "id": "spotify_engineering",
+      "name": "Spotify Engineering Blog",
+      "url": "https://engineering.atspotify.com/category/machine-learning/"
+    },
+    {
+      "id": "youtube_ai",
+      "name": "YouTube AI Blog",
+      "url": "https://blog.youtube/inside-youtube/ai-and-youtube/"
+    },
+    {
+      "id": "tiktok_engineering",
+      "name": "TikTok Engineering Blog",
+      "url": "https://www.tiktok.com/business/en/blog/ai-machine-learning"
+    },
+    {
+      "id": "disney_ai",
+      "name": "Disney AI Blog",
+      "url": "https://www.disneyresearch.com/publications/ai/"
+    },
+    {
+      "id": "warner_bros_ai",
+      "name": "Warner Bros AI Blog",
+      "url": "https://www.warnerbros.com/company/corporate-responsibility/ai"
+    },
+    {
+      "id": "sony_ai",
+      "name": "Sony AI Blog",
+      "url": "https://ai.sony/blog/"
+    },
+    {
+      "id": "adobe_ai",
+      "name": "Adobe AI Blog",
+      "url": "https://blog.adobe.com/en/topics/artificial-intelligence"
+    },
+    {
+      "id": "canva_ai",
+      "name": "Canva AI Blog",
+      "url": "https://www.canva.com/newsroom/news/ai/"
+    },
+    {
+      "id": "figma_ai",
+      "name": "Figma AI Blog",
+      "url": "https://www.figma.com/blog/tag/ai/"
+    },
+    {
+      "id": "tesla_ai",
+      "name": "Tesla AI Blog",
+      "url": "https://www.tesla.com/AI"
+    },
+    {
+      "id": "uber_ai",
+      "name": "Uber AI Blog",
+      "url": "https://www.uber.com/blog/ai/"
+    },
+    {
+      "id": "lyft_engineering",
+      "name": "Lyft Engineering Blog",
+      "url": "https://eng.lyft.com/tagged/machine-learning"
+    },
+    {
+      "id": "fedex_ai",
+      "name": "FedEx AI Blog",
+      "url": "https://www.fedex.com/en-us/innovation/ai.html"
+    },
+    {
+      "id": "ups_ai",
+      "name": "UPS AI Blog",
+      "url": "https://www.ups.com/us/en/services/technology/artificial-intelligence.page"
+    },
+    {
+      "id": "dhl_ai",
+      "name": "DHL AI Blog",
+      "url": "https://www.dhl.com/global-en/home/insights-and-innovation/insights/artificial-intelligence.html"
+    },
+    {
+      "id": "maersk_ai",
+      "name": "Maersk AI Blog",
+      "url": "https://www.maersk.com/news/articles/2024/ai-in-logistics"
+    },
+    {
+      "id": "boeing_ai",
+      "name": "Boeing AI Blog",
+      "url": "https://www.boeing.com/innovation/artificial-intelligence"
+    },
+    {
+      "id": "airbus_ai",
+      "name": "Airbus AI Blog",
+      "url": "https://www.airbus.com/en/innovation/disruptive-concepts/artificial-intelligence"
+    },
+    {
+      "id": "ford_ai",
+      "name": "Ford AI Blog",
+      "url": "https://media.ford.com/content/fordmedia/fna/us/en/news/2024/ai.html"
+    },
+    {
+      "id": "google_deepmind_climate",
+      "name": "Google DeepMind Climate Blog",
+      "url": "https://deepmind.google/discover/blog/climate/"
+    },
+    {
+      "id": "microsoft_ai_for_good",
+      "name": "Microsoft AI for Good Blog",
+      "url": "https://www.microsoft.com/en-us/ai/ai-for-good-blog"
+    },
+    {
+      "id": "ibm_ai_for_climate",
+      "name": "IBM AI for Climate Blog",
+      "url": "https://www.ibm.com/blogs/research/category/ai-for-climate/"
+    },
+    {
+      "id": "tesla_energy_ai",
+      "name": "Tesla Energy AI Blog",
+      "url": "https://www.tesla.com/energy"
+    },
+    {
+      "id": "shell_ai",
+      "name": "Shell AI Blog",
+      "url": "https://www.shell.com/energy-and-innovation/digitalisation/artificial-intelligence.html"
+    },
+    {
+      "id": "bp_ai",
+      "name": "BP AI Blog",
+      "url": "https://www.bp.com/en/global/corporate/news-and-insights/press-releases/2024/ai-energy.html"
+    },
+    {
+      "id": "siemens_ai",
+      "name": "Siemens AI Blog",
+      "url": "https://new.siemens.com/global/en/company/stories/industry/artificial-intelligence.html"
+    },
+    {
+      "id": "ge_ai",
+      "name": "GE AI Blog",
+      "url": "https://www.ge.com/news/taxonomy/term/artificial-intelligence"
+    },
+    {
+      "id": "schneider_electric_ai",
+      "name": "Schneider Electric AI Blog",
+      "url": "https://www.se.com/ww/en/insights/artificial-intelligence/"
+    },
+    {
+      "id": "honeywell_ai",
+      "name": "Honeywell AI Blog",
+      "url": "https://www.honeywell.com/us/en/news/2024/ai-industrial"
+    },
+    {
+      "id": "zillow_ai",
+      "name": "Zillow AI Blog",
+      "url": "https://www.zillow.com/tech/ai/"
+    },
+    {
+      "id": "redfin_ai",
+      "name": "Redfin AI Blog",
+      "url": "https://www.redfin.com/news/ai-real-estate/"
+    },
+    {
+      "id": "compass_ai",
+      "name": "Compass AI Blog",
+      "url": "https://www.compass.com/about/press/ai-real-estate/"
+    },
+    {
+      "id": "autodesk_ai",
+      "name": "Autodesk AI Blog",
+      "url": "https://www.autodesk.com/industry/architecture-engineering-construction/ai"
+    },
+    {
+      "id": "bentley_systems_ai",
+      "name": "Bentley Systems AI Blog",
+      "url": "https://www.bentley.com/company/news/ai-infrastructure/"
+    },
+    {
+      "id": "trimble_ai",
+      "name": "Trimble AI Blog",
+      "url": "https://www.trimble.com/en/insights/ai-construction"
+    },
+    {
+      "id": "procore_ai",
+      "name": "Procore AI Blog",
+      "url": "https://blog.procore.com/tag/ai/"
+    },
+    {
+      "id": "plangrid_ai",
+      "name": "PlanGrid AI Blog",
+      "url": "https://www.plangrid.com/blog/ai-construction/"
+    },
+    {
+      "id": "buildingconnected_ai",
+      "name": "BuildingConnected AI Blog",
+      "url": "https://www.buildingconnected.com/blog/ai/"
+    },
+    {
+      "id": "katerra_ai",
+      "name": "Katerra AI Blog",
+      "url": "https://www.katerra.com/news/ai-construction/"
+    },
+    {
+      "id": "john_deere_ai",
+      "name": "John Deere AI Blog",
+      "url": "https://www.deere.com/en/technology-products/precision-ag-technology/artificial-intelligence/"
+    },
+    {
+      "id": "bayer_ai",
+      "name": "Bayer AI Blog",
+      "url": "https://www.bayer.com/en/agriculture/digital-farming/artificial-intelligence"
+    },
+    {
+      "id": "syngenta_ai",
+      "name": "Syngenta AI Blog",
+      "url": "https://www.syngenta.com/en/innovation-agriculture/digital-agriculture/artificial-intelligence"
+    },
+    {
+      "id": "corteva_ai",
+      "name": "Corteva AI Blog",
+      "url": "https://www.corteva.com/resources/artificial-intelligence-agriculture.html"
+    },
+    {
+      "id": "cargill_ai",
+      "name": "Cargill AI Blog",
+      "url": "https://www.cargill.com/story/artificial-intelligence-agriculture"
+    },
+    {
+      "id": "tyson_foods_ai",
+      "name": "Tyson Foods AI Blog",
+      "url": "https://www.tysonfoods.com/news/news-releases/2024/ai-food-production"
+    },
+    {
+      "id": "nestle_ai",
+      "name": "Nestle AI Blog",
+      "url": "https://www.nestle.com/innovation/artificial-intelligence"
+    },
+    {
+      "id": "unilever_ai",
+      "name": "Unilever AI Blog",
+      "url": "https://www.unilever.com/news/news-and-features/Feature-article/2024/ai-sustainability/"
+    },
+    {
+      "id": "pepsico_ai",
+      "name": "PepsiCo AI Blog",
+      "url": "https://www.pepsico.com/news/stories/ai-innovation"
+    },
+    {
+      "id": "coca_cola_ai",
+      "name": "Coca-Cola AI Blog",
+      "url": "https://www.coca-colacompany.com/news/ai-innovation"
+    },
+    {
+      "id": "nike_training_ai",
+      "name": "Nike Training AI Blog",
+      "url": "https://www.nike.com/help/a/nike-training-ai"
+    },
+    {
+      "id": "adidas_sports_ai",
+      "name": "Adidas AI Blog",
+      "url": "https://www.adidas.com/us/blog/ai-sports-performance"
+    },
+    {
+      "id": "under_armour_ai",
+      "name": "Under Armour AI Blog",
+      "url": "https://about.underarmour.com/news/2024/ai-fitness-technology"
+    },
+    {
+      "id": "peloton_ai",
+      "name": "Peloton AI Blog",
+      "url": "https://blog.onepeloton.com/ai-fitness/"
+    },
+    {
+      "id": "strava_ai",
+      "name": "Strava AI Blog",
+      "url": "https://blog.strava.com/tag/ai/"
+    },
+    {
+      "id": "garmin_ai",
+      "name": "Garmin AI Blog",
+      "url": "https://www.garmin.com/en-US/blog/fitness/ai-sports-technology/"
+    },
+    {
+      "id": "fitbit_ai",
+      "name": "Fitbit AI Blog",
+      "url": "https://blog.fitbit.com/ai-health-insights/"
+    },
+    {
+      "id": "myfitnesspal_ai",
+      "name": "MyFitnessPal AI Blog",
+      "url": "https://blog.myfitnesspal.com/ai-nutrition/"
+    },
+    {
+      "id": "zwift_ai",
+      "name": "Zwift AI Blog",
+      "url": "https://www.zwift.com/news/ai-cycling-training"
+    },
+    {
+      "id": "trainerroad_ai",
+      "name": "TrainerRoad AI Blog",
+      "url": "https://www.trainerroad.com/blog/ai-training/"
+    },
+    {
+      "id": "booking_ai",
+      "name": "Booking.com AI Blog",
+      "url": "https://blog.booking.com/ai-travel-technology/"
+    },
+    {
+      "id": "expedia_ai",
+      "name": "Expedia AI Blog",
+      "url": "https://www.expediagroup.com/home/stories/ai-travel/"
+    },
+    {
+      "id": "hilton_ai",
+      "name": "Hilton AI Blog",
+      "url": "https://newsroom.hilton.com/corporate/news/ai-hospitality"
+    },
+    {
+      "id": "tripadvisor_ai",
+      "name": "TripAdvisor AI Blog",
+      "url": "https://www.tripadvisor.com/blog/ai-travel-recommendations/"
+    },
+    {
+      "id": "kayak_ai",
+      "name": "Kayak AI Blog",
+      "url": "https://www.kayak.com/news/ai-travel-planning/"
+    },
+    {
+      "id": "skyscanner_ai",
+      "name": "Skyscanner AI Blog",
+      "url": "https://www.skyscanner.net/news/ai-flight-search/"
+    },
+    {
+      "id": "opentable_ai",
+      "name": "OpenTable AI Blog",
+      "url": "https://blog.opentable.com/ai-restaurant-technology/"
+    },
+    {
+      "id": "uber_eats_ai",
+      "name": "Uber Eats AI Blog",
+      "url": "https://www.uber.com/blog/ai-food-delivery/"
+    },
+    {
+      "id": "unity_ai",
+      "name": "Unity AI Blog",
+      "url": "https://blog.unity.com/engine-platform/ai"
+    },
+    {
+      "id": "unreal_engine_ai",
+      "name": "Unreal Engine AI Blog",
+      "url": "https://www.unrealengine.com/en-US/blog/ai-game-development"
+    },
+    {
+      "id": "nvidia_gameworks_ai",
+      "name": "NVIDIA GameWorks AI Blog",
+      "url": "https://developer.nvidia.com/blog/ai-gaming/"
+    },
+    {
+      "id": "electronic_arts_ai",
+      "name": "Electronic Arts AI Blog",
+      "url": "https://www.ea.com/news/ai-game-development"
+    },
+    {
+      "id": "activision_blizzard_ai",
+      "name": "Activision Blizzard AI Blog",
+      "url": "https://www.activisionblizzard.com/newsroom/2024/ai-gaming"
+    },
+    {
+      "id": "ubisoft_ai",
+      "name": "Ubisoft AI Blog",
+      "url": "https://www.ubisoft.com/en-us/company/how-we-make-games/artificial-intelligence"
+    },
+    {
+      "id": "epic_games_ai",
+      "name": "Epic Games AI Blog",
+      "url": "https://www.epicgames.com/site/en-US/news/ai-game-development"
+    },
+    {
+      "id": "riot_games_ai",
+      "name": "Riot Games AI Blog",
+      "url": "https://technology.riotgames.com/tags/ai"
+    },
+    {
+      "id": "valve_ai",
+      "name": "Valve AI Blog",
+      "url": "https://www.valvesoftware.com/en/news/ai-gaming"
+    },
+    {
+      "id": "steam_ai",
+      "name": "Steam AI Blog",
+      "url": "https://store.steampowered.com/news/ai-gaming/"
+    },
+    {
+      "id": "lexisnexis_ai",
+      "name": "LexisNexis AI Blog",
+      "url": "https://www.lexisnexis.com/en-us/insights/legal-ai.page"
+    },
+    {
+      "id": "thomson_reuters_ai",
+      "name": "Thomson Reuters AI Blog",
+      "url": "https://www.thomsonreuters.com/en/artificial-intelligence.html"
+    },
+    {
+      "id": "westlaw_ai",
+      "name": "Westlaw AI Blog",
+      "url": "https://legal.thomsonreuters.com/en/insights/articles/ai-legal-research"
+    },
+    {
+      "id": "harvey_ai",
+      "name": "Harvey AI Blog",
+      "url": "https://harvey.ai/blog/"
+    },
+    {
+      "id": "donotpay_ai",
+      "name": "DoNotPay AI Blog",
+      "url": "https://donotpay.com/learn/ai-legal-assistance/"
+    },
+    {
+      "id": "kira_systems",
+      "name": "Kira Systems Blog",
+      "url": "https://kirasystems.com/blog/"
+    },
+    {
+      "id": "ebrevia",
+      "name": "eBrevia Blog",
+      "url": "https://ebrevia.com/blog/"
+    },
+    {
+      "id": "ross_intelligence",
+      "name": "ROSS Intelligence Blog",
+      "url": "https://blog.rossintelligence.com/"
+    },
+    {
+      "id": "lex_machina",
+      "name": "Lex Machina Blog",
+      "url": "https://lexmachina.com/blog/"
+    },
+    {
+      "id": "premonition_ai",
+      "name": "Premonition AI Blog",
+      "url": "https://premonition.ai/blog/"
+    },
+    {
+      "id": "linkedin_ai",
+      "name": "LinkedIn AI Blog",
+      "url": "https://engineering.linkedin.com/blog/topic/artificial-intelligence"
+    },
+    {
+      "id": "indeed_ai",
+      "name": "Indeed AI Blog",
+      "url": "https://www.indeed.com/lead/ai-hiring-tools"
+    },
+    {
+      "id": "glassdoor_ai",
+      "name": "Glassdoor AI Blog",
+      "url": "https://www.glassdoor.com/blog/ai-recruiting/"
+    },
+    {
+      "id": "ziprecruiter_ai",
+      "name": "ZipRecruiter AI Blog",
+      "url": "https://www.ziprecruiter.com/blog/ai-recruiting/"
+    },
+    {
+      "id": "monster_ai",
+      "name": "Monster AI Blog",
+      "url": "https://www.monster.com/career-advice/ai-recruiting"
+    },
+    {
+      "id": "careerbuilder_ai",
+      "name": "CareerBuilder AI Blog",
+      "url": "https://www.careerbuilder.com/advice/ai-recruiting"
+    },
+    {
+      "id": "workday_ai",
+      "name": "Workday AI Blog",
+      "url": "https://blog.workday.com/en-us/artificial-intelligence.html"
+    },
+    {
+      "id": "bamboohr_ai",
+      "name": "BambooHR AI Blog",
+      "url": "https://www.bamboohr.com/blog/ai-hr/"
+    },
+    {
+      "id": "adp_ai",
+      "name": "ADP AI Blog",
+      "url": "https://www.adp.com/spark/articles/2024/ai-human-resources.aspx"
+    },
+    {
+      "id": "cornerstone_ondemand_ai",
+      "name": "Cornerstone OnDemand AI Blog",
+      "url": "https://www.cornerstoneondemand.com/resources/articles/ai-talent-management/"
+    },
+    {
+      "id": "google_ads_ai",
+      "name": "Google Ads AI Blog",
+      "url": "https://blog.google/products/ads/ai-advertising/"
+    },
+    {
+      "id": "facebook_ai",
+      "name": "Facebook AI Blog",
+      "url": "https://ai.meta.com/blog/advertising/"
+    },
+    {
+      "id": "adobe_marketing_ai",
+      "name": "Adobe Marketing AI Blog",
+      "url": "https://blog.adobe.com/en/topics/digital-marketing/ai"
+    },
+    {
+      "id": "salesforce_marketing_ai",
+      "name": "Salesforce AI Blog",
+      "url": "https://www.salesforce.com/resources/articles/ai-marketing/"
+    },
+    {
+      "id": "hubspot_ai",
+      "name": "HubSpot AI Blog",
+      "url": "https://blog.hubspot.com/marketing/ai"
+    },
+    {
+      "id": "mailchimp_ai",
+      "name": "Mailchimp AI Blog",
+      "url": "https://mailchimp.com/resources/ai-email-marketing/"
+    },
+    {
+      "id": "hootsuite_ai",
+      "name": "Hootsuite AI Blog",
+      "url": "https://blog.hootsuite.com/ai-social-media/"
+    },
+    {
+      "id": "buffer_ai",
+      "name": "Buffer AI Blog",
+      "url": "https://buffer.com/resources/ai-social-media/"
+    },
+    {
+      "id": "sprout_social_ai",
+      "name": "Sprout Social AI Blog",
+      "url": "https://sproutsocial.com/insights/ai-social-media/"
+    },
+    {
+      "id": "marketo_ai",
+      "name": "Marketo AI Blog",
+      "url": "https://blog.marketo.com/tag/artificial-intelligence/"
+    },
+    {
+      "id": "techstars_ai",
+      "name": "Techstars AI Blog",
+      "url": "https://www.techstars.com/blog/ai-startups"
+    },
+    {
+      "id": "500_startups_ai",
+      "name": "500 Startups AI Blog",
+      "url": "https://500.co/blog/ai-startups/"
+    },
+    {
+      "id": "plug_and_play_ai",
+      "name": "Plug and Play AI Blog",
+      "url": "https://www.plugandplaytechcenter.com/resources/ai-innovation/"
+    },
+    {
+      "id": "angellist_ai",
+      "name": "AngelList AI Blog",
+      "url": "https://angel.co/blog/ai-startups"
+    },
+    {
+      "id": "crunchbase_ai",
+      "name": "Crunchbase AI Blog",
+      "url": "https://news.crunchbase.com/ai/"
+    },
+    {
+      "id": "pitchbook_ai",
+      "name": "PitchBook AI Blog",
+      "url": "https://pitchbook.com/blog/ai-venture-capital"
+    },
+    {
+      "id": "cb_insights_ai",
+      "name": "CB Insights AI Blog",
+      "url": "https://www.cbinsights.com/research/artificial-intelligence/"
+    },
+    {
+      "id": "dealroom_ai",
+      "name": "Dealroom AI Blog",
+      "url": "https://dealroom.co/blog/ai-startups"
+    },
+    {
+      "id": "startupblink_ai",
+      "name": "StartupBlink AI Blog",
+      "url": "https://www.startupblink.com/blog/ai-ecosystem/"
+    },
+    {
+      "id": "founder_collective_ai",
+      "name": "Founder Collective AI Blog",
+      "url": "https://foundercollective.com/blog/ai-investing/"
+    },
+    {
+      "id": "tencent_ai",
+      "name": "Tencent AI Blog",
+      "url": "https://ai.tencent.com/ailab/en/news/"
+    },
+    {
+      "id": "bytedance_ai",
+      "name": "ByteDance AI Blog",
+      "url": "https://www.bytedance.com/en/ai-lab"
+    },
+    {
+      "id": "sensetime",
+      "name": "SenseTime Blog",
+      "url": "https://www.sensetime.com/en/news-detail/40001234"
+    },
+    {
+      "id": "megvii",
+      "name": "Megvii Blog",
+      "url": "https://en.megvii.com/news"
+    },
+    {
+      "id": "iflytek",
+      "name": "iFlytek Blog",
+      "url": "https://www.iflytek.com/en/news/"
+    },
+    {
+      "id": "yandex_ai",
+      "name": "Yandex AI Blog",
+      "url": "https://yandex.com/company/blog/ai/"
+    },
+    {
+      "id": "mail_ru_ai",
+      "name": "Mail.ru AI Blog",
+      "url": "https://corp.mail.ru/en/press/releases/ai/"
+    },
+    {
+      "id": "sberbank_ai",
+      "name": "Sberbank AI Blog",
+      "url": "https://www.sberbank.com/news-and-media/ai-news"
+    },
+    {
+      "id": "jd_ai",
+      "name": "JD.com AI Blog",
+      "url": "https://corporate.jd.com/ourBusiness/ai"
+    },
+    {
+      "id": "alibaba_damo_academy",
+      "name": "Alibaba DAMO Academy Blog",
+      "url": "https://damo.alibaba.com/news/"
+    },
+    {
+      "id": "samsung_ai",
+      "name": "Samsung AI Blog",
+      "url": "https://research.samsung.com/artificial-intelligence"
+    },
+    {
+      "id": "lg_ai",
+      "name": "LG AI Blog",
+      "url": "https://www.lg.com/global/business/ai-research"
+    },
+    {
+      "id": "sony_ai_research",
+      "name": "Sony AI Blog",
+      "url": "https://ai.sony/blog/"
+    },
+    {
+      "id": "rakuten_ai",
+      "name": "Rakuten AI Blog",
+      "url": "https://rakuten.ai/blog/"
+    },
+    {
+      "id": "line_ai",
+      "name": "Line AI Blog",
+      "url": "https://engineering.linecorp.com/en/blog/tag/ai/"
+    },
+    {
+      "id": "naver_ai",
+      "name": "Naver AI Blog",
+      "url": "https://naver-career.gitbook.io/en/ai-research"
+    },
+    {
+      "id": "accenture_ai",
+      "name": "Accenture AI Blog",
+      "url": "https://www.accenture.com/us-en/insights/artificial-intelligence"
+    },
+    {
+      "id": "deloitte_ai",
+      "name": "Deloitte AI Blog",
+      "url": "https://www2.deloitte.com/us/en/insights/focus/cognitive-technologies.html"
+    },
+    {
+      "id": "mckinsey_ai",
+      "name": "McKinsey AI Blog",
+      "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights"
+    },
+    {
+      "id": "pwc_ai",
+      "name": "PwC AI Blog",
+      "url": "https://www.pwc.com/us/en/tech-effect/ai-analytics.html"
+    },
+    {
+      "id": "ey_ai",
+      "name": "EY AI Blog",
+      "url": "https://www.ey.com/en_us/artificial-intelligence"
+    },
+    {
+      "id": "kpmg_ai",
+      "name": "KPMG AI Blog",
+      "url": "https://kpmg.com/us/en/articles/2024/ai-business-transformation.html"
+    },
+    {
+      "id": "bcg_ai",
+      "name": "BCG AI Blog",
+      "url": "https://www.bcg.com/capabilities/artificial-intelligence"
+    },
+    {
+      "id": "bain_ai",
+      "name": "Bain AI Blog",
+      "url": "https://www.bain.com/insights/topics/artificial-intelligence/"
+    },
+    {
+      "id": "capgemini_ai",
+      "name": "Capgemini AI Blog",
+      "url": "https://www.capgemini.com/insights/artificial-intelligence/"
+    },
+    {
+      "id": "cognizant_ai",
+      "name": "Cognizant AI Blog",
+      "url": "https://www.cognizant.com/us/en/insights/artificial-intelligence"
+    },
+    {
+      "id": "infosys_ai",
+      "name": "Infosys AI Blog",
+      "url": "https://www.infosys.com/navigate-your-future/research/artificial-intelligence.html"
+    },
+    {
+      "id": "tcs_ai",
+      "name": "TCS AI Blog",
+      "url": "https://www.tcs.com/insights/topics/artificial-intelligence"
+    },
+    {
+      "id": "wipro_ai",
+      "name": "Wipro AI Blog",
+      "url": "https://www.wipro.com/artificial-intelligence/"
+    },
+    {
+      "id": "hcl_ai",
+      "name": "HCL AI Blog",
+      "url": "https://www.hcltech.com/insights/artificial-intelligence"
+    },
+    {
+      "id": "tech_mahindra_ai",
+      "name": "Tech Mahindra AI Blog",
+      "url": "https://www.techmahindra.com/en-in/insights/artificial-intelligence/"
+    },
+    {
+      "id": "arxiv_cs_ai",
+      "name": "ArXiv CS.AI",
+      "url": "https://arxiv.org/list/cs.AI/recent"
+    },
+    {
+      "id": "arxiv_cs_lg",
+      "name": "ArXiv CS.LG",
+      "url": "https://arxiv.org/list/cs.LG/recent"
+    },
+    {
+      "id": "papers_with_code",
+      "name": "Papers with Code",
+      "url": "https://paperswithcode.com/"
+    },
+    {
+      "id": "semantic_scholar_ai",
+      "name": "Semantic Scholar AI",
+      "url": "https://www.semanticscholar.org/"
+    },
+    {
+      "id": "google_scholar",
+      "name": "Google Scholar",
+      "url": "https://scholar.google.com/"
+    },
+    {
+      "id": "mit_news_ai",
+      "name": "MIT News AI",
+      "url": "https://news.mit.edu/topic/artificial-intelligence2"
+    },
+    {
+      "id": "stanford_ai_lab",
+      "name": "Stanford AI Lab",
+      "url": "https://ai.stanford.edu/"
+    },
+    {
+      "id": "berkeley_ai_research",
+      "name": "Berkeley AI Research",
+      "url": "https://bair.berkeley.edu/blog/"
+    },
+    {
+      "id": "hacker_news",
+      "name": "Y Combinator Hacker News",
+      "url": "https://news.ycombinator.com/"
+    },
+    {
+      "id": "towards_data_science",
+      "name": "Towards Data Science",
+      "url": "https://towardsdatascience.com/"
+    },
+    {
+      "id": "distill",
+      "name": "Distill",
+      "url": "https://distill.pub/"
+    },
+    {
+      "id": "the_gradient",
+      "name": "The Gradient",
+      "url": "https://thegradient.pub/"
+    },
+    {
+      "id": "machine_learning_mastery",
+      "name": "Machine Learning Mastery",
+      "url": "https://machinelearningmastery.com/blog/"
+    },
+    {
+      "id": "pytorch_blog",
+      "name": "PyTorch Blog",
+      "url": "https://pytorch.org/blog/"
+    },
+    {
+      "id": "tensorflow_blog",
+      "name": "TensorFlow Blog",
+      "url": "https://blog.tensorflow.org/"
+    },
+    {
+      "id": "weights_and_biases",
+      "name": "Weights & Biases Blog",
+      "url": "https://wandb.ai/site/articles"
+    },
+    {
+      "id": "neptune_ai",
+      "name": "Neptune AI Blog",
+      "url": "https://neptune.ai/blog"
+    },
+    {
+      "id": "partnership_on_ai",
+      "name": "Partnership on AI",
+      "url": "https://www.partnershiponai.org/"
+    },
+    {
+      "id": "future_of_life_institute",
+      "name": "Future of Life Institute",
+      "url": "https://futureoflife.org/blog/"
+    },
+    {
+      "id": "ai_safety_research",
+      "name": "AI Safety Research",
+      "url": "https://aisafety.com/"
+    },
+    {
+      "id": "sber_ai",
+      "name": "Сбер AI",
+      "url": "https://sberbank.ai/news"
+    },
+    {
+      "id": "yandex_research",
+      "name": "Яндекс Research",
+      "url": "https://research.yandex.com/"
+    },
+    {
+      "id": "baidu_research",
+      "name": "Baidu Research",
+      "url": "https://research.baidu.com/"
+    },
+    {
+      "id": "alibaba_damo",
+      "name": "Alibaba DAMO Academy",
+      "url": "https://damo.alibaba.com/"
+    },
+    {
+      "id": "the_batch",
+      "name": "The Batch by Andrew Ng",
+      "url": "https://www.deeplearning.ai/the-batch/"
+    },
+    {
+      "id": "lex_fridman_podcast",
+      "name": "Lex Fridman Podcast",
+      "url": "https://lexfridman.com/podcast/"
+    }
+  ]
+}

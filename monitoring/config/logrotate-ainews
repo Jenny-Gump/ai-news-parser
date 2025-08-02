@@ -1,0 +1,104 @@
+# AI News Monitoring System Log Rotation Configuration
+# Place this file in /etc/logrotate.d/ainews-monitoring
+
+# Main monitoring logs
+/var/log/ainews/monitoring.log {
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    postrotate
+        # Signal the monitoring service to reopen log files
+        /bin/systemctl reload ainews-monitoring.service > /dev/null 2>&1 || true
+    endscript
+}
+
+# Error logs
+/var/log/ainews/errors.log {
+    daily
+    missingok
+    rotate 60
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 100M
+    postrotate
+        /bin/systemctl reload ainews-monitoring.service > /dev/null 2>&1 || true
+    endscript
+}
+
+# API logs
+/var/log/ainews/api.log {
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 50M
+}
+
+# Parser logs
+/var/log/ainews/parsing.log {
+    weekly
+    missingok
+    rotate 12
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 500M
+}
+
+# Database logs
+/var/log/ainews/database.log {
+    weekly
+    missingok
+    rotate 8
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 100M
+}
+
+# Validation logs
+/var/log/ainews/validation.log {
+    weekly
+    missingok
+    rotate 4
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 50M
+}
+
+# Metrics logs
+/var/log/ainews/metrics.log {
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0644 ainews ainews
+    maxsize 100M
+}
+
+# Development/temp logs - more aggressive rotation
+/opt/ai-news-parser/monitoring/logs/*.log {
+    daily
+    missingok
+    rotate 7
+    compress
+    delaycompress
+    notifempty
+    maxsize 10M
+    # Don't create new files for development logs
+}

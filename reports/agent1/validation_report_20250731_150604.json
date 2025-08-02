@@ -1,0 +1,33 @@
+{
+  "batch_range": "1-1",
+  "total_processed": 1,
+  "successful": 0,
+  "partial": 0,
+  "failed": 1,
+  "skipped": 0,
+  "success_rate": "0.0%",
+  "session_duration": "0:00:00.354159",
+  "results": [
+    {
+      "source_id": "anthropic",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "2025-07-31 15:06:03 \u001b[32mINFO    \u001b[0m [ai_news_parser.main] Centralized logger initialized: ai_news_parser.main\nTraceback (most recent call last):\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 620, in <module>\n    main()\n    ~~~~^^\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 316, in main\n    logger.info(\n    ~~~~~~~~~~~^\n        \"AI News Parser started\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        command=' '.join(sys.argv),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        args=vars(args)\n        ^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/centralized_logging/logger.py\", line 204, in info\n    self.logger.info(message, extra=extra)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/logging/__init__.py\", line 1522, in info\n    self._log(INFO, msg, args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/logging/__init__.py\", line 1665, in _log\n    record = self.makeRecord(self.name, level, fn, lno, msg, args,\n                             exc_info, func, extra, sinfo)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.4/Frameworks/Python.framework/Versions/3.13/lib/python3.13/logging/__init__.py\", line 1639, in makeRecord\n    raise KeyError(\"Attempt to overwrite %r in LogRecord\" % key)\nKeyError: \"Attempt to overwrite 'args' in LogRecord\"\n"
+        }
+      },
+      "issues_found": [],
+      "fixes_applied": [],
+      "notes": ""
+    }
+  ]
+}

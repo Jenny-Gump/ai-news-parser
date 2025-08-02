@@ -1,0 +1,58 @@
+{
+  "validation_date": "2025-08-01T12:23:47.096476Z",
+  "total_tested": 5,
+  "successful": 5,
+  "failed": 0,
+  "results": [
+    {
+      "source_id": "adidas_ai",
+      "source_name": "Adidas AI Blog",
+      "url": "https://www.adidas-group.com/en/sustainability/managing-sustainability/general-approach/artificial-intelligence/",
+      "base_depth": 5,
+      "max_depth": 8,
+      "success": true,
+      "error": null,
+      "crawl_id": "0f78f470-47cc-4308-b857-962a92bd6497"
+    },
+    {
+      "source_id": "adobe_marketing_ai",
+      "source_name": "Adobe Marketing AI Blog",
+      "url": "https://blog.adobe.com/en/topics/digital-marketing/ai",
+      "base_depth": 4,
+      "max_depth": 7,
+      "success": true,
+      "error": null,
+      "crawl_id": "e79b1881-8b36-4575-b0b8-8105ffa0bcc6"
+    },
+    {
+      "source_id": "adp_ai",
+      "source_name": "ADP AI Blog",
+      "url": "https://www.adp.com/spark/articles/2024/ai-human-resources.aspx",
+      "base_depth": 4,
+      "max_depth": 7,
+      "success": true,
+      "error": null,
+      "crawl_id": "5439bbd8-68f2-41c8-abe3-fb1d6051c105"
+    },
+    {
+      "source_id": "airbus_ai",
+      "source_name": "Airbus AI Blog",
+      "url": "https://www.airbus.com/en/innovation/disruptive-concepts/artificial-intelligence",
+      "base_depth": 4,
+      "max_depth": 7,
+      "success": true,
+      "error": null,
+      "crawl_id": "6d7b9e8e-49ad-4881-8448-339f31e99f96"
+    },
+    {
+      "source_id": "amazon_lex",
+      "source_name": "Amazon Lex Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-lex/",
+      "base_depth": 5,
+      "max_depth": 8,
+      "success": true,
+      "error": null,
+      "crawl_id": "6685c5e1-9eba-4c25-96e9-9979819b4c67"
+    }
+  ]
+}

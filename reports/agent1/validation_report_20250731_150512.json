@@ -1,0 +1,54 @@
+{
+  "batch_range": "1-2",
+  "total_processed": 2,
+  "successful": 0,
+  "partial": 0,
+  "failed": 2,
+  "skipped": 0,
+  "success_rate": "0.0%",
+  "session_duration": "0:00:00.521911",
+  "results": [
+    {
+      "source_id": "anthropic",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 201\n    except Exception as e:\n    ^^^^^^\nSyntaxError: invalid syntax\n"
+        }
+      },
+      "issues_found": [],
+      "fixes_applied": [],
+      "notes": ""
+    },
+    {
+      "source_id": "google_ai",
+      "status": "failed",
+      "attempts": 1,
+      "final_result": {
+        "articles_found": 0,
+        "articles_saved": 0,
+        "content_quality": "none",
+        "relevance": "none",
+        "error": "Return code: 1",
+        "test_details": {
+          "method": "main.py",
+          "error": "Return code: 1",
+          "stdout": "",
+          "stderr": "  File \"/Users/skynet/Desktop/AI DEV/ainews/ai-news-parser/main.py\", line 201\n    except Exception as e:\n    ^^^^^^\nSyntaxError: invalid syntax\n"
+        }
+      },
+      "issues_found": [],
+      "fixes_applied": [],
+      "notes": ""
+    }
+  ]
+}

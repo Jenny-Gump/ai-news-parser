@@ -1,0 +1,122 @@
+{
+  "success": 15,
+  "failed_429": 0,
+  "failed_404": 5,
+  "failed_other": 2,
+  "details": [
+    {
+      "source_id": "microsoft_ai",
+      "url": "https://blogs.microsoft.com/ai/",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "microsoft_ai_for_good",
+      "url": "https://www.microsoft.com/en-us/ai/ai-for-good-blog",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "mind_foundry",
+      "url": "https://www.mindfoundry.ai/blog",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "mistral_ai",
+      "url": "https://mistral.ai/news",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "mit_news_ai",
+      "url": "https://news.mit.edu/topic/artificial-intelligence2",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "mit_technology_review_ai",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "monkeylearn",
+      "url": "https://monkeylearn.com/blog/",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "monster_ai",
+      "url": "https://www.monster.com/career-advice/ai-recruiting",
+      "status": 404,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "myfitnesspal_ai",
+      "url": "https://blog.myfitnesspal.com/ai-nutrition/",
+      "status": 404,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "neptune_ai",
+      "url": "https://neptune.ai/blog",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nestle_ai",
+      "url": "https://www.nestle.com/innovation/artificial-intelligence",
+      "status": 404,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "netflix_tech",
+      "url": "https://netflixtechblog.com/tagged/machine-learning",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nike_ai",
+      "url": "https://www.nike.com/help/a/nike-ai",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nike_training_ai",
+      "url": "https://www.nike.com/help/a/nike-training-ai",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nintex",
+      "url": "https://www.nintex.com/blog/",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nscale",
+      "url": "https://www.nscale.com/blog",
+      "status": 200,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nvidia_edge_ai",
+      "url": "https://blogs.nvidia.com/blog/category/edge-ai/",
+      "status": 404,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "nvidia_gameworks_ai",
+      "url": "https://developer.nvidia.com/blog/ai-gaming/",
+      "status": 404,
+      "test_type": "scrape"
+    },
+    {
+      "source_id": "stability_ai",
+      "url": "https://stability.ai/news",
+      "status": 200,
+      "test_type": "scrape"
+    }
+  ]
+}

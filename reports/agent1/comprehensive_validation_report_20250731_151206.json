@@ -1,0 +1,1266 @@
+{
+  "validation_type": "comprehensive",
+  "batch_range": "1-50",
+  "total_processed": 50,
+  "working": 3,
+  "potential": 0,
+  "partially_working": 0,
+  "problematic": 47,
+  "not_working": 0,
+  "success_rate": "6.0%",
+  "working_rate": "6.0%",
+  "session_duration": "0:01:08.911215",
+  "validation_timestamp": "2025-07-31T15:12:06.579787",
+  "results": [
+    {
+      "source_id": "anthropic",
+      "source_name": "Anthropic News",
+      "source_url": "https://www.anthropic.com/news",
+      "validation_timestamp": "2025-07-31T15:10:57.668554",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_ai",
+      "source_name": "Google AI Blog",
+      "source_url": "https://blog.google/technology/ai/",
+      "validation_timestamp": "2025-07-31T15:10:59.980939",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_research",
+      "source_name": "Google Research Blog",
+      "source_url": "https://research.google/blog/",
+      "validation_timestamp": "2025-07-31T15:11:00.595295",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_deepmind",
+      "source_name": "Google DeepMind Blog",
+      "source_url": "https://deepmind.google/discover/blog/",
+      "validation_timestamp": "2025-07-31T15:11:01.529342",
+      "status": "working",
+      "existing_articles": {
+        "count": 1,
+        "quality_assessment": {
+          "quality": "good",
+          "relevance": "high",
+          "avg_length": 6675,
+          "has_ai_content": true,
+          "recency_score": 1.0
+        },
+        "sample_titles": [
+          "Blog - Google DeepMind"
+        ]
+      },
+      "mapping_check": {},
+      "firecrawl_test": {},
+      "recommendations": [
+        "Source appears to be working well"
+      ]
+    },
+    {
+      "source_id": "openai",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/news/",
+      "validation_timestamp": "2025-07-31T15:11:01.533536",
+      "status": "working",
+      "existing_articles": {
+        "count": 1,
+        "quality_assessment": {
+          "quality": "good",
+          "relevance": "high",
+          "avg_length": 3354,
+          "has_ai_content": true,
+          "recency_score": 1.0
+        },
+        "sample_titles": [
+          "OpenAI Research | OpenAI"
+        ]
+      },
+      "mapping_check": {},
+      "firecrawl_test": {},
+      "recommendations": [
+        "Source appears to be working well"
+      ]
+    },
+    {
+      "source_id": "microsoft_ai",
+      "source_name": "Microsoft AI Blog",
+      "source_url": "https://blogs.microsoft.com/ai/",
+      "validation_timestamp": "2025-07-31T15:11:01.536243",
+      "status": "working",
+      "existing_articles": {
+        "count": 1,
+        "quality_assessment": {
+          "quality": "good",
+          "relevance": "high",
+          "avg_length": 13182,
+          "has_ai_content": true,
+          "recency_score": 1.0
+        },
+        "sample_titles": [
+          "Microsoft Build 2025: The age of AI agents and building the open agentic web - The Official Microsof"
+        ]
+      },
+      "mapping_check": {},
+      "firecrawl_test": {},
+      "recommendations": [
+        "Source appears to be working well"
+      ]
+    },
+    {
+      "source_id": "meta_ai",
+      "source_name": "Meta AI",
+      "source_url": "https://ai.meta.com/",
+      "validation_timestamp": "2025-07-31T15:11:01.537624",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 403: {\"success\":false,\"error\":\"This website is no longer supported, please reach out to help@firecrawl.com for more info on how to activate it on your account.\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 403: {\"success\":false,\"error\":\"This website is no longer supported, please reach out to help@firecrawl.com for more info on how to activate it on your account.\"}"
+      ]
+    },
+    {
+      "source_id": "hugging_face",
+      "source_name": "Hugging Face Blog",
+      "source_url": "https://huggingface.co/blog",
+      "validation_timestamp": "2025-07-31T15:11:01.918470",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 502: \n<html><head>\n<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<title>502 Server Error</title>\n</head>\n<body text=#000000 bgcolor=#ffffff>\n<h1>Error: Server Error</h1>\n<h2>The server"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 502: \n<html><head>\n<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<title>502 Server Error</title>\n</head>\n<body text=#000000 bgcolor=#ffffff>\n<h1>Error: Server Error</h1>\n<h2>The server"
+      ]
+    },
+    {
+      "source_id": "google_cloud_ai",
+      "source_name": "Google Cloud AI & ML Blog",
+      "source_url": "https://cloud.google.com/blog/products/ai-machine-learning",
+      "validation_timestamp": "2025-07-31T15:11:11.292509",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "azure_openai",
+      "source_name": "Azure OpenAI Blog",
+      "source_url": "https://azure.microsoft.com/en-us/blog/product/azure-openai/",
+      "validation_timestamp": "2025-07-31T15:11:11.988369",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "amazon_aws_ai",
+      "source_name": "Amazon AWS AI",
+      "source_url": "https://aws.amazon.com/ai/",
+      "validation_timestamp": "2025-07-31T15:11:12.694962",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "databricks_ai",
+      "source_name": "Databricks AI Blog",
+      "source_url": "https://www.databricks.com/blog/category/engineering/ai",
+      "validation_timestamp": "2025-07-31T15:11:13.482165",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, r"
+      ]
+    },
+    {
+      "source_id": "mistral_ai",
+      "source_name": "Mistral AI News",
+      "source_url": "https://mistral.ai/news",
+      "validation_timestamp": "2025-07-31T15:11:13.848835",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, r"
+      ]
+    },
+    {
+      "source_id": "cohere",
+      "source_name": "Cohere Blog",
+      "source_url": "https://txt.cohere.com",
+      "validation_timestamp": "2025-07-31T15:11:14.252723",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, r"
+      ]
+    },
+    {
+      "source_id": "ai21_labs",
+      "source_name": "AI21 Labs Blog",
+      "source_url": "https://www.ai21.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:15.297803",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, r"
+      ]
+    },
+    {
+      "source_id": "scale_ai",
+      "source_name": "Scale AI Blog",
+      "source_url": "https://scale.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:16.135218",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, re"
+      ]
+    },
+    {
+      "source_id": "together_ai",
+      "source_name": "Together AI Blog",
+      "source_url": "https://www.together.ai/blog",
+      "validation_timestamp": "2025-07-31T15:11:21.018868",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, re"
+      ]
+    },
+    {
+      "source_id": "stability_ai",
+      "source_name": "Stability AI News",
+      "source_url": "https://stability.ai/news",
+      "validation_timestamp": "2025-07-31T15:11:21.618060",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 3s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 3s, re"
+      ]
+    },
+    {
+      "source_id": "runwayml",
+      "source_name": "RunwayML Blog",
+      "source_url": "https://runwayml.com/blog/",
+      "validation_timestamp": "2025-07-31T15:11:22.516557",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 2s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 2s, re"
+      ]
+    },
+    {
+      "source_id": "elevenlabs",
+      "source_name": "ElevenLabs Blog",
+      "source_url": "https://elevenlabs.io/blog",
+      "validation_timestamp": "2025-07-31T15:11:22.895953",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 2s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 2s, re"
+      ]
+    },
+    {
+      "source_id": "manus",
+      "source_name": "Manus Blog",
+      "source_url": "https://manus.im/blog",
+      "validation_timestamp": "2025-07-31T15:11:23.403819",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      ]
+    },
+    {
+      "source_id": "frame_ai",
+      "source_name": "Frame AI Blog",
+      "source_url": "https://frame.ai/blog/",
+      "validation_timestamp": "2025-07-31T15:11:23.857957",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      ]
+    },
+    {
+      "source_id": "uizard",
+      "source_name": "Uizard Blog",
+      "source_url": "https://uizard.io/blog/",
+      "validation_timestamp": "2025-07-31T15:11:24.257394",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      ]
+    },
+    {
+      "source_id": "mind_foundry",
+      "source_name": "Mind Foundry Blog",
+      "source_url": "https://www.mindfoundry.ai/blog",
+      "validation_timestamp": "2025-07-31T15:11:24.627175",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, re"
+      ]
+    },
+    {
+      "source_id": "audioscenic",
+      "source_name": "Audioscenic News",
+      "source_url": "https://www.audioscenic.com/news",
+      "validation_timestamp": "2025-07-31T15:11:25.043330",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "nscale",
+      "source_name": "Nscale Blog",
+      "source_url": "https://www.nscale.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:25.895101",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "alphasense",
+      "source_name": "AlphaSense Blog",
+      "source_url": "https://www.alpha-sense.com/blog/",
+      "validation_timestamp": "2025-07-31T15:11:26.342009",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "instabase",
+      "source_name": "Instabase Blog",
+      "source_url": "https://instabase.com/blog/",
+      "validation_timestamp": "2025-07-31T15:11:27.444762",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "snappr",
+      "source_name": "Snappr Blog",
+      "source_url": "https://www.snappr.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:28.346735",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "appzen",
+      "source_name": "AppZen Blog",
+      "source_url": "https://www.appzen.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:30.075968",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "soundhound",
+      "source_name": "SoundHound Voice AI Blog",
+      "source_url": "https://www.soundhound.com/voice-ai-blog/",
+      "validation_timestamp": "2025-07-31T15:11:30.557142",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "b12",
+      "source_name": "B12 Blog",
+      "source_url": "https://www.b12.io/blog/",
+      "validation_timestamp": "2025-07-31T15:11:31.022681",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "c3_ai",
+      "source_name": "C3.ai Blog",
+      "source_url": "https://c3.ai/blog/",
+      "validation_timestamp": "2025-07-31T15:11:36.247733",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "standard_bots",
+      "source_name": "Standard Bots Blog",
+      "source_url": "https://standardbots.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:37.294076",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "abb_robotics",
+      "source_name": "ABB Robotics News",
+      "source_url": "https://new.abb.com/products/robotics/news-and-media",
+      "validation_timestamp": "2025-07-31T15:11:38.373530",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, r"
+      ]
+    },
+    {
+      "source_id": "fanuc_america",
+      "source_name": "FANUC America News",
+      "source_url": "https://www.fanucamerica.com/news-resources/articles/all",
+      "validation_timestamp": "2025-07-31T15:11:43.272662",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, r"
+      ]
+    },
+    {
+      "source_id": "kuka",
+      "source_name": "KUKA News",
+      "source_url": "https://www.kuka.com/en-us/company/press/news",
+      "validation_timestamp": "2025-07-31T15:11:43.963330",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 37s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 37s, r"
+      ]
+    },
+    {
+      "source_id": "kinova",
+      "source_name": "Kinova Press",
+      "source_url": "https://www.kinovarobotics.com/press",
+      "validation_timestamp": "2025-07-31T15:11:49.255192",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 32s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 32s, r"
+      ]
+    },
+    {
+      "source_id": "doosan_robotics",
+      "source_name": "Doosan Robotics News",
+      "source_url": "https://www.doosanrobotics.com/en/about/promotion/news/",
+      "validation_timestamp": "2025-07-31T15:11:54.104227",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 31s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 31s, r"
+      ]
+    },
+    {
+      "source_id": "graymatter_robotics",
+      "source_name": "GrayMatter Robotics Blog",
+      "source_url": "https://graymatter-robotics.com/blogs/",
+      "validation_timestamp": "2025-07-31T15:11:54.502200",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 31s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 31s, r"
+      ]
+    },
+    {
+      "source_id": "inorbit",
+      "source_name": "InOrbit Blog",
+      "source_url": "https://www.inorbit.ai/blog",
+      "validation_timestamp": "2025-07-31T15:11:55.458154",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, r"
+      ]
+    },
+    {
+      "source_id": "waymo",
+      "source_name": "Waymo Blog",
+      "source_url": "https://waymo.com/blog/",
+      "validation_timestamp": "2025-07-31T15:11:56.040692",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, r"
+      ]
+    },
+    {
+      "source_id": "wayve",
+      "source_name": "Wayve Blog",
+      "source_url": "https://wayve.ai/thinking/",
+      "validation_timestamp": "2025-07-31T15:11:56.525140",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, r"
+      ]
+    },
+    {
+      "source_id": "temenos",
+      "source_name": "Temenos Blog",
+      "source_url": "https://www.temenos.com/blogs/",
+      "validation_timestamp": "2025-07-31T15:11:57.231592",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 28s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 28s, r"
+      ]
+    },
+    {
+      "source_id": "highradius",
+      "source_name": "HighRadius Blog",
+      "source_url": "https://www.highradius.com/resources/blogs/",
+      "validation_timestamp": "2025-07-31T15:11:57.694492",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 28s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 28s, r"
+      ]
+    },
+    {
+      "source_id": "lendbuzz",
+      "source_name": "Lendbuzz News",
+      "source_url": "https://www.lendbuzz.com/news",
+      "validation_timestamp": "2025-07-31T15:11:58.151777",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, r"
+      ]
+    },
+    {
+      "source_id": "cursor",
+      "source_name": "Cursor Blog",
+      "source_url": "https://cursor.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:58.557272",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, r"
+      ]
+    },
+    {
+      "source_id": "speak",
+      "source_name": "Speak Blog",
+      "source_url": "https://www.speak.com/blog",
+      "validation_timestamp": "2025-07-31T15:11:59.711697",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 26s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 26s, r"
+      ]
+    },
+    {
+      "source_id": "openevidence",
+      "source_name": "OpenEvidence Announcements",
+      "source_url": "https://www.openevidence.com/announcements",
+      "validation_timestamp": "2025-07-31T15:12:00.517553",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 25, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 20s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 25, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 20s, r"
+      ]
+    },
+    {
+      "source_id": "writer",
+      "source_name": "Writer Engineering Blog",
+      "source_url": "https://writer.com/engineering/",
+      "validation_timestamp": "2025-07-31T15:12:05.956798",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 26, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 19s, r"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 429: {\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 26, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 19s, r"
+      ]
+    }
+  ]
+}

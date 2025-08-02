@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'oklch(var(--background))',
+                        foreground: 'oklch(var(--foreground))',
+                        card: 'oklch(var(--card))',
+                        'card-foreground': 'oklch(var(--card-foreground))',
+                        primary: 'oklch(var(--primary))',
+                        'primary-foreground': 'oklch(var(--primary-foreground))',
+                        secondary: 'oklch(var(--secondary))',
+                        'secondary-foreground': 'oklch(var(--secondary-foreground))',
+                        muted: 'oklch(var(--muted))',
+                        'muted-foreground': 'oklch(var(--muted-foreground))',
+                        accent: 'oklch(var(--accent))',
+                        'accent-foreground': 'oklch(var(--accent-foreground))',
+                        destructive: 'oklch(var(--destructive))',
+                        'destructive-foreground': 'oklch(var(--destructive-foreground))',
+                        border: 'oklch(var(--border))',
+                        input: 'oklch(var(--input))',
+                        ring: 'oklch(var(--ring))'
+                    },
+                    borderRadius: {
+                        DEFAULT: 'var(--radius)',
+                        sm: 'calc(var(--radius) - 0.125rem)',
+                        md: 'calc(var(--radius) - 0.0625rem)',
+                        lg: 'var(--radius)',
+                        xl: 'calc(var(--radius) + 0.125rem)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --background: 0.9659 0.0080 286.2495;
+            --foreground: 0.2621 0.0095 248.1897;
+            --card: 0.9843 0.0024 238.4651;
+            --card-foreground: 0.2621 0.0095 248.1897;
+            --primary: 0.6872 0.1242 179.0797;
+            --primary-foreground: 0.9843 0.0024 238.4651;
+            --secondary: 0.9388 0.0025 228.7854;
+            --secondary-foreground: 0.2621 0.0095 248.1897;
+            --muted: 0.9388 0.0025 228.7854;
+            --muted-foreground: 0.4961 0.0060 239.8949;
+            --accent: 0.9388 0.0025 228.7854;
+            --accent-foreground: 0.2621 0.0095 248.1897;
+            --destructive: 0.6763 0.1777 33.4552;
+            --destructive-foreground: 0.9843 0.0024 238.4651;
+            --border: 0.9388 0.0025 228.7854;
+            --input: 0.9388 0.0025 228.7854;
+            --ring: 0.6872 0.1242 179.0797;
+            --radius: 0.4rem;
+        }
+
+        .dark {
+            --background: 0.2077 0.0398 265.7549;
+            --foreground: 0.9288 0.0126 255.5078;
+            --card: 0.2077 0.0398 265.7549;
+            --card-foreground: 0.9288 0.0126 255.5078;
+            --primary: 0.6872 0.1242 179.0797;
+            --primary-foreground: 0.1551 0.0209 229.8235;
+            --secondary: 0.3061 0.0396 263.7216;
+            --secondary-foreground: 0.9288 0.0126 255.5078;
+            --muted: 0.3061 0.0396 263.7216;
+            --muted-foreground: 0.7216 0.0115 256.8412;
+            --accent: 0.3061 0.0396 263.7216;
+            --accent-foreground: 0.9288 0.0126 255.5078;
+            --destructive: 0.6372 0.1687 27.3292;
+            --destructive-foreground: 0.9288 0.0126 255.5078;
+            --border: 0.3061 0.0396 263.7216;
+            --input: 0.3061 0.0396 263.7216;
+            --ring: 0.6872 0.1242 179.0797;
+        }
+
+        /* Component Classes */
+        .card {
+            background-color: oklch(var(--card));
+            color: oklch(var(--card-foreground));
+            border: 1px solid oklch(var(--border));
+            border-radius: var(--radius);
+        }
+
+        .btn-primary {
+            background-color: oklch(var(--primary));
+            color: oklch(var(--primary-foreground));
+            border-radius: var(--radius);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background-color: oklch(calc(var(--primary) - 0.05));
+        }
+
+        .btn-secondary {
+            background-color: oklch(var(--secondary));
+            color: oklch(var(--secondary-foreground));
+            border-radius: var(--radius);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-secondary:hover {
+            background-color: oklch(calc(var(--secondary) - 0.05));
+        }
+
+        .btn-destructive {
+            background-color: oklch(var(--destructive));
+            color: oklch(var(--destructive-foreground));
+            border-radius: var(--radius);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-destructive:hover {
+            background-color: oklch(calc(var(--destructive) - 0.05));
+        }
+
+        .tab-active {
+            background-color: oklch(var(--primary));
+            color: oklch(var(--primary-foreground));
+        }
+
+        .tab-inactive {
+            background-color: transparent;
+            color: oklch(var(--muted-foreground));
+        }
+
+        .tab-inactive:hover {
+            background-color: oklch(var(--muted));
+            color: oklch(var(--muted-foreground));
+        }
+
+        .status-connected {
+            color: oklch(0.6872 0.1242 179.0797);
+        }
+
+        .status-error {
+            color: oklch(var(--destructive));
+        }
+
+        .status-connecting {
+            color: oklch(var(--muted-foreground));
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-slow {
+            animation: pulse 2s infinite;
+        }
+
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+            min-width: 320px;
+            max-width: 480px;
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .notification-success {
+            background-color: oklch(0.8784 0.0706 161.1102);
+            color: oklch(0.1843 0.0433 161.6216);
+            border-left: 4px solid oklch(0.6872 0.1242 179.0797);
+        }
+
+        .notification-error {
+            background-color: oklch(0.9372 0.0561 34.5612);
+            color: oklch(0.4318 0.1133 33.7302);
+            border-left: 4px solid oklch(var(--destructive));
+        }
+
+        .notification-warning {
+            background-color: oklch(0.9574 0.0681 75.3513);
+            color: oklch(0.4755 0.1220 78.2145);
+            border-left: 4px solid oklch(0.7451 0.1294 89.1022);
+        }
+    </style>
+</head>
+<body class="min-h-screen" style="background-color: oklch(var(--background)); color: oklch(var(--foreground));">
+    <!-- Header -->
+    <header class="card border-0 border-b rounded-none sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo and Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 rounded-lg" style="background-color: oklch(var(--primary));">
+                        <i class="ri-dashboard-3-line text-xl" style="color: oklch(var(--primary-foreground));"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold" style="color: oklch(var(--foreground));">AI News Control Center</h1>
+                        <p class="text-sm" style="color: oklch(var(--muted-foreground));">Monitoring & Control Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- Status and Controls -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full status-connecting pulse-slow" id="connection-indicator"></div>
+                        <span class="text-sm font-medium status-connecting" id="connection-status">Connecting...</span>
+                    </div>
+                    <div class="text-sm" style="color: oklch(var(--muted-foreground));">
+                        Last update: <span id="last-update">--:--</span>
+                    </div>
+                    <button onclick="refreshDashboard()" class="btn-secondary px-3 py-2 text-sm flex items-center space-x-2" aria-label="Refresh Dashboard">
+                        <i class="ri-refresh-line"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Notification Container -->
+        <div id="notification-container" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Navigation Tabs -->
+        <nav class="card p-1 mb-6" role="tablist" aria-label="Dashboard sections">
+            <div class="flex space-x-1">
+                <button 
+                    onclick="switchTab('control')" 
+                    class="tab-button tab-active px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="control-tab"
+                    id="control-tab-button"
+                >
+                    <i class="ri-play-circle-line text-lg"></i>
+                    <span>Control</span>
+                </button>
+                <button 
+                    onclick="switchTab('articles')" 
+                    class="tab-button tab-inactive px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="articles-tab"
+                    id="articles-tab-button"
+                >
+                    <i class="ri-article-line text-lg"></i>
+                    <span>Articles</span>
+                </button>
+                <button 
+                    onclick="switchTab('memory')" 
+                    class="tab-button tab-inactive px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="memory-tab"
+                    id="memory-tab-button"
+                >
+                    <i class="ri-cpu-line text-lg"></i>
+                    <span>Memory</span>
+                </button>
+                <button 
+                    onclick="switchTab('rss')" 
+                    class="tab-button tab-inactive px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="rss-tab"
+                    id="rss-tab-button"
+                >
+                    <i class="ri-rss-line text-lg"></i>
+                    <span>RSS Feeds</span>
+                </button>
+                <button 
+                    onclick="switchTab('errors')" 
+                    class="tab-button tab-inactive px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="errors-tab"
+                    id="errors-tab-button"
+                >
+                    <i class="ri-error-warning-line text-lg"></i>
+                    <span>Errors</span>
+                </button>
+                <button 
+                    onclick="switchTab('logs')" 
+                    class="tab-button tab-inactive px-4 py-2 text-sm font-medium rounded-md flex items-center space-x-2 transition-all duration-200"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="logs-tab"
+                    id="logs-tab-button"
+                >
+                    <i class="ri-file-text-line text-lg"></i>
+                    <span>Logs</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Tab Content Container -->
+        <div id="tab-content" class="fade-in">
+            <!-- Control Tab -->
+            <div id="control-tab" class="tab-content" role="tabpanel" aria-labelledby="control-tab-button">
+                <div class="space-y-6">
+                    <!-- Control Panel -->
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-lg font-semibold" style="color: oklch(var(--foreground));">Parser Control</h2>
+                                <p class="text-sm" style="color: oklch(var(--muted-foreground));">Start, stop, and configure the AI news parsing system</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">Status:</div>
+                                <span id="parser-status" class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">Unknown</span>
+                            </div>
+                        </div>
+
+                        <!-- Control Buttons -->
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <button id="start-parser" class="btn-primary px-4 py-2 flex items-center space-x-2" onclick="startParser()">
+                                <i class="ri-play-line"></i>
+                                <span>Start Parser</span>
+                            </button>
+                            <button id="stop-parser" class="btn-destructive px-4 py-2 flex items-center space-x-2" onclick="stopParser()">
+                                <i class="ri-stop-line"></i>
+                                <span>Stop Parser</span>
+                            </button>
+                            <button id="pause-parser" class="btn-secondary px-4 py-2 flex items-center space-x-2" onclick="pauseParser()">
+                                <i class="ri-pause-line"></i>
+                                <span>Pause Parser</span>
+                            </button>
+                            <button id="restart-parser" class="btn-secondary px-4 py-2 flex items-center space-x-2" onclick="restartParser()">
+                                <i class="ri-restart-line"></i>
+                                <span>Restart</span>
+                            </button>
+                        </div>
+
+                        <!-- Configuration -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="crawl-days" class="block text-sm font-medium mb-2" style="color: oklch(var(--foreground));">Days Back to Crawl</label>
+                                <input type="number" id="crawl-days" min="1" max="30" value="7" class="w-full px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                            </div>
+                            <div>
+                                <label for="max-memory" class="block text-sm font-medium mb-2" style="color: oklch(var(--foreground));">Max Memory (GB)</label>
+                                <input type="number" id="max-memory" min="1" max="32" value="8" step="0.5" class="w-full px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parsing Pipeline Status -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4" style="color: oklch(var(--foreground));">Parsing Pipeline Status</h3>
+                        
+                        <!-- Pipeline Visualization -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium" style="color: oklch(var(--muted-foreground));">Pipeline Progress</span>
+                                <span class="text-sm" style="color: oklch(var(--muted-foreground));" id="pipeline-eta">ETA: -</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <!-- Fetching Stage -->
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 rounded-full" id="fetch-indicator" style="background-color: #6b7280;"></div>
+                                        <span class="text-sm font-medium">Fetching</span>
+                                        <span class="text-xs" style="color: oklch(var(--muted-foreground));" id="fetch-count">0</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-500 h-2 rounded-full transition-all duration-300" id="fetch-progress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Arrow -->
+                                <div class="text-gray-400">
+                                    <i class="ri-arrow-right-line"></i>
+                                </div>
+                                
+                                <!-- Parsing Stage -->
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 rounded-full" id="parse-indicator" style="background-color: #6b7280;"></div>
+                                        <span class="text-sm font-medium">Parsing</span>
+                                        <span class="text-xs" style="color: oklch(var(--muted-foreground));" id="parse-count">0</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-yellow-500 h-2 rounded-full transition-all duration-300" id="parse-progress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Arrow -->
+                                <div class="text-gray-400">
+                                    <i class="ri-arrow-right-line"></i>
+                                </div>
+                                
+                                <!-- Storing Stage -->
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 rounded-full" id="store-indicator" style="background-color: #6b7280;"></div>
+                                        <span class="text-sm font-medium">Storing</span>
+                                        <span class="text-xs" style="color: oklch(var(--muted-foreground));" id="store-count">0</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full transition-all duration-300" id="store-progress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Current Activity Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold" style="color: oklch(var(--primary));" id="current-source">-</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">Current Source</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold" style="color: oklch(var(--foreground));" id="articles-processed">0</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">Articles Processed</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold" style="color: oklch(var(--foreground));" id="processing-rate">-</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">Articles/min</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold" style="color: oklch(var(--primary));" id="success-rate">-%</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">Success Rate</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Overall Progress Bar -->
+                        <div class="mt-6">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span style="color: oklch(var(--muted-foreground));">Overall Progress</span>
+                                <span style="color: oklch(var(--muted-foreground));" id="overall-progress-text">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all duration-500" id="overall-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Last Parsed Management -->
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold" style="color: oklch(var(--foreground));">Last Parsed Management</h3>
+                            <div class="flex space-x-2">
+                                <button class="btn-secondary px-3 py-2 text-sm flex items-center space-x-2" onclick="showBulkUpdateModal()">
+                                    <i class="ri-calendar-line"></i>
+                                    <span>Bulk Update</span>
+                                </button>
+                                <button class="btn-secondary px-3 py-2 text-sm flex items-center space-x-2" onclick="refreshLastParsed()">
+                                    <i class="ri-refresh-line"></i>
+                                    <span>Refresh</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-sm mb-4" style="color: oklch(var(--muted-foreground));">
+                            Manage last parsed timestamps for each source. Parser will only fetch articles newer than this timestamp.
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="mb-4 p-3 rounded-lg" style="background-color: oklch(var(--muted));">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setAllLastParsed('24h')" class="btn-secondary px-3 py-1 text-sm">Set All to 24h ago</button>
+                                <button onclick="setAllLastParsed('7d')" class="btn-secondary px-3 py-1 text-sm">Set All to 7d ago</button>
+                                <button onclick="setAllLastParsed('30d')" class="btn-secondary px-3 py-1 text-sm">Set All to 30d ago</button>
+                                <button onclick="resetAllLastParsed()" class="btn-destructive px-3 py-1 text-sm">Reset All</button>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead style="background-color: oklch(var(--muted));">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Source</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Last Parsed</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Age</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="last-parsed-table-body" class="divide-y" style="border-color: oklch(var(--border));">
+                                    <tr>
+                                        <td colspan="4" class="px-4 py-8 text-center text-sm" style="color: oklch(var(--muted-foreground));">Loading sources...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Articles Tab -->
+            <div id="articles-tab" class="tab-content hidden" role="tabpanel" aria-labelledby="articles-tab-button">
+                <div class="space-y-6">
+                    <!-- Search and Filters -->
+                    <div class="card p-4">
+                        <div class="flex flex-wrap gap-3">
+                            <input 
+                                type="text" 
+                                id="article-search" 
+                                placeholder="Search articles..." 
+                                class="flex-1 min-w-64 px-3 py-2 rounded-md" 
+                                style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                            <select id="source-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="">All Sources</option>
+                            </select>
+                            <select id="date-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="24h">Last 24 hours</option>
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d">Last 30 days</option>
+                                <option value="all">All time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Articles Table -->
+                    <div class="card p-0 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead style="background-color: oklch(var(--muted));">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Title</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Source</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Date</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="articles-table-body" class="divide-y" style="border-color: oklch(var(--border));">
+                                    <tr>
+                                        <td colspan="4" class="px-4 py-8 text-center text-sm" style="color: oklch(var(--muted-foreground));">Loading articles...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Tab -->
+            <div id="memory-tab" class="tab-content hidden" role="tabpanel" aria-labelledby="memory-tab-button">
+                <div class="space-y-6">
+                    <!-- System Resources Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="card p-6 text-center">
+                            <div class="text-2xl font-bold" style="color: oklch(var(--primary));" id="cpu-usage">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">CPU Usage</div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div id="cpu-progress" class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-2xl font-bold" style="color: oklch(var(--primary));" id="memory-usage">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Memory Usage</div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div id="memory-progress" class="bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-2xl font-bold" style="color: oklch(var(--foreground));" id="total-processes">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Total Processes</div>
+                            <div class="text-xs mt-1" style="color: oklch(var(--muted-foreground));" id="ai-news-processes">- AI News</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-2xl font-bold" style="color: oklch(var(--primary));" id="disk-usage">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Disk Usage</div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div id="disk-progress" class="bg-orange-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource Trend Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="card p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold" style="color: oklch(var(--foreground));">CPU & Memory Trends</h3>
+                                <div class="flex space-x-2">
+                                    <button onclick="changeResourceTimeRange('1h')" class="btn-secondary px-3 py-1 text-sm resource-time-btn" data-range="1h">1H</button>
+                                    <button onclick="changeResourceTimeRange('6h')" class="btn-primary px-3 py-1 text-sm resource-time-btn" data-range="6h">6H</button>
+                                    <button onclick="changeResourceTimeRange('24h')" class="btn-secondary px-3 py-1 text-sm resource-time-btn" data-range="24h">24H</button>
+                                </div>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="resource-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold" style="color: oklch(var(--foreground));">Process Memory Usage</h3>
+                                <button onclick="refreshProcessChart()" class="btn-secondary px-3 py-1 text-sm">
+                                    <i class="ri-refresh-line"></i>
+                                </button>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="process-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource Alerts -->
+                    <div class="card p-6" id="resource-alerts" style="display: none;">
+                        <div class="flex items-center space-x-3">
+                            <i class="ri-alert-line text-xl text-red-500"></i>
+                            <div>
+                                <h3 class="font-semibold text-red-600">Resource Alerts</h3>
+                                <div id="alert-messages" class="text-sm text-red-600"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Process Manager -->
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold" style="color: oklch(var(--foreground));">Process Manager</h3>
+                            <button class="btn-destructive px-4 py-2 text-sm flex items-center space-x-2" onclick="killAllAINewsProcesses()">
+                                <i class="ri-close-circle-line"></i>
+                                <span>Kill All AI News Processes</span>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead style="background-color: oklch(var(--muted));">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">PID</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Name</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Memory</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">CPU</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium" style="color: oklch(var(--muted-foreground));">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="processes-table-body" class="divide-y" style="border-color: oklch(var(--border));">
+                                    <tr>
+                                        <td colspan="5" class="px-4 py-8 text-center text-sm" style="color: oklch(var(--muted-foreground));">Loading processes...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RSS Tab -->
+            <div id="rss-tab" class="tab-content hidden" role="tabpanel" aria-labelledby="rss-tab-button">
+                <div class="space-y-6">
+                    <!-- RSS Summary -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--primary));" id="total-rss-feeds">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Total RSS Feeds</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--primary));" id="healthy-rss-feeds">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Healthy Feeds</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--destructive));" id="error-rss-feeds">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Error Feeds</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--primary));" id="avg-fetch-time">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Avg Fetch Time (ms)</div>
+                        </div>
+                    </div>
+
+                    <!-- RSS Feeds List -->
+                    <div class="card">
+                        <div class="p-6 border-b" style="border-color: oklch(var(--border));">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold">RSS Feed Status</h3>
+                                <button onclick="refreshRSSFeeds()" class="btn-secondary px-3 py-2 text-sm" aria-label="Refresh RSS feeds">
+                                    <i class="ri-refresh-line"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b" style="border-color: oklch(var(--border));">
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Source</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Status</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Articles</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Fetch Time</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Pipeline Efficiency</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Last Check</th>
+                                            <th class="text-left py-3 px-4 font-medium" style="color: oklch(var(--muted-foreground));">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rss-feeds-table">
+                                        <tr>
+                                            <td colspan="7" class="text-center py-8" style="color: oklch(var(--muted-foreground));">
+                                                Loading RSS feeds...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Errors Tab -->
+            <div id="errors-tab" class="tab-content hidden" role="tabpanel" aria-labelledby="errors-tab-button">
+                <div class="space-y-6">
+                    <!-- Error Summary -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--destructive));" id="total-errors">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Total Errors (24h)</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--foreground));" id="error-sources-count">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Sources with Errors</div>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <div class="text-3xl font-bold" style="color: oklch(var(--foreground));" id="last-error-time">-</div>
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));">Last Error</div>
+                        </div>
+                    </div>
+
+                    <!-- Error List -->
+                    <!-- Error Filters -->
+                    <div class="card p-4">
+                        <div class="flex flex-wrap gap-3">
+                            <select id="error-type-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="">All Error Types</option>
+                                <option value="ERROR">ERROR</option>
+                                <option value="CRITICAL">CRITICAL</option>
+                                <option value="WARNING">WARNING</option>
+                            </select>
+                            <select id="error-source-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="">All Sources</option>
+                            </select>
+                            <select id="error-time-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="24h">Last 24 hours</option>
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d">Last 30 days</option>
+                            </select>
+                            <button onclick="refreshErrorFilters()" class="btn-secondary px-3 py-2 text-sm">
+                                <i class="ri-refresh-line"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error List -->
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold" style="color: oklch(var(--foreground));">Recent Errors</h3>
+                            <div class="flex space-x-2">
+                                <button class="btn-secondary px-4 py-2 text-sm flex items-center space-x-2" onclick="exportErrorsAsText()">
+                                    <i class="ri-download-line"></i>
+                                    <span>Export as Text</span>
+                                </button>
+                                <button class="btn-primary px-4 py-2 text-sm flex items-center space-x-2" onclick="copyAllErrorsForDebug()">
+                                    <i class="ri-file-copy-line"></i>
+                                    <span>Copy All for Debug</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="errors-list" class="space-y-3">
+                            <div class="text-center py-8 text-sm" style="color: oklch(var(--muted-foreground));">Loading errors...</div>
+                        </div>
+                        <div id="errors-pagination" class="mt-4 flex justify-between items-center" style="display: none;">
+                            <div class="text-sm" style="color: oklch(var(--muted-foreground));" id="errors-info">Showing 0 of 0 errors</div>
+                            <div class="flex space-x-2">
+                                <button onclick="loadErrorsPage('prev')" class="btn-secondary px-3 py-1 text-sm" id="prev-errors">Previous</button>
+                                <button onclick="loadErrorsPage('next')" class="btn-secondary px-3 py-1 text-sm" id="next-errors">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="logs-tab" class="tab-content hidden" role="tabpanel" aria-labelledby="logs-tab-button">
+                <div class="space-y-6">
+                    <!-- Log Controls -->
+                    <div class="card p-4">
+                        <div class="flex flex-wrap gap-3">
+                            <select id="log-level-filter" class="px-3 py-2 rounded-md" style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                                <option value="">All Levels</option>
+                                <option value="DEBUG">DEBUG</option>
+                                <option value="INFO">INFO</option>
+                                <option value="WARNING">WARNING</option>
+                                <option value="ERROR">ERROR</option>
+                            </select>
+                            <input 
+                                type="text" 
+                                id="log-search" 
+                                placeholder="Search logs..." 
+                                class="flex-1 min-w-64 px-3 py-2 rounded-md" 
+                                style="background-color: oklch(var(--input)); border: 1px solid oklch(var(--border)); color: oklch(var(--foreground));">
+                            <button class="btn-secondary px-4 py-2 text-sm flex items-center space-x-2" onclick="clearLogs()">
+                                <i class="ri-delete-bin-line"></i>
+                                <span>Clear</span>
+                            </button>
+                            <button id="log-pause-btn" class="btn-primary px-4 py-2 text-sm flex items-center space-x-2" onclick="toggleLogPause()">
+                                <i class="ri-pause-line"></i>
+                                <span>Pause</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Log Stream -->
+                    <div class="card p-0 overflow-hidden">
+                        <div 
+                            id="log-stream" 
+                            class="h-96 overflow-y-auto p-4 font-mono text-sm"
+                            style="background-color: oklch(0.1451 0.0209 229.8235); color: oklch(0.9288 0.0126 255.5078);"
+                        >
+                            <div class="text-center py-8" style="color: oklch(var(--muted-foreground));">Waiting for logs...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Global variables
+        let currentTab = 'control';
+        let logsPaused = false;
+        let refreshInterval;
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+                selectedTab.classList.add('fade-in');
+            }
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('tab-active');
+                button.classList.add('tab-inactive');
+                button.setAttribute('aria-selected', 'false');
+            });
+
+            const selectedButton = document.getElementById(tabName + '-tab-button');
+            if (selectedButton) {
+                selectedButton.classList.remove('tab-inactive');
+                selectedButton.classList.add('tab-active');
+                selectedButton.setAttribute('aria-selected', 'true');
+            }
+
+            currentTab = tabName;
+            
+            // Load tab-specific data
+            loadTabData(tabName);
+        }
+
+        // Load data for specific tab
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'control':
+                    loadControlData();
+                    break;
+                case 'articles':
+                    loadArticlesData();
+                    break;
+                case 'memory':
+                    loadMemoryData();
+                    break;
+                case 'rss':
+                    loadRSSData();
+                    break;
+                case 'errors':
+                    loadErrorsData();
+                    break;
+                case 'logs':
+                    loadLogsData();
+                    break;
+            }
+        }
+
+        // Placeholder functions for data loading
+        function loadControlData() {
+            console.log('Loading control data...');
+            refreshLastParsed();
+        }
+
+        function loadArticlesData() {
+            console.log('Loading articles data...');
+        }
+
+        function loadMemoryData() {
+            console.log('Loading memory data...');
+        }
+
+        function loadErrorsData() {
+            console.log('Loading errors data...');
+        }
+
+        function loadLogsData() {
+            console.log('Loading logs data...');
+        }
+
+        // Control functions
+        function startParser() {
+            showNotification('Starting AI News Parser...', 'success');
+        }
+
+        function stopParser() {
+            showNotification('Stopping AI News Parser...', 'warning');
+        }
+
+        function pauseParser() {
+            showNotification('Pausing AI News Parser...', 'warning');
+        }
+
+        function restartParser() {
+            showNotification('Restarting AI News Parser...', 'success');
+        }
+
+        function killAllAINewsProcesses() {
+            if (confirm('Are you sure you want to kill all AI News processes? This will stop all parsing activity.')) {
+                showNotification('Killing all AI News processes...', 'warning');
+            }
+        }
+
+        function copyErrorsForDebug() {
+            // Implementation for copying errors to clipboard
+            showNotification('Errors copied to clipboard for debugging', 'success');
+        }
+        
+        // Last Parsed Management Functions
+        async function refreshLastParsed() {
+            try {
+                console.log('Refreshing last parsed data...');
+                const response = await fetch('/api/monitoring/sources/last-parsed');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Last parsed data received:', data);
+                
+                const tbody = document.getElementById('last-parsed-table-body');
+                if (data.sources && data.sources.length > 0) {
+                    tbody.innerHTML = data.sources.map(source => `
+                        <tr class="border-b" style="border-color: oklch(var(--border));">
+                            <td class="py-3 px-4">
+                                <div class="font-medium">${source.source_name || source.source_id}</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">${source.source_id}</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="text-sm" id="last-parsed-${source.source_id}">
+                                    ${source.last_parsed ? new Date(source.last_parsed).toLocaleString() : 'Never'}
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <span class="px-2 py-1 text-xs rounded-full ${getLastParsedAgeClass(source.last_parsed)}">
+                                    ${getLastParsedAgeText(source.last_parsed)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <button onclick="editLastParsed('${source.source_id}', '${source.last_parsed || ''}')" 
+                                        class="btn-secondary px-2 py-1 text-xs mr-2">
+                                    <i class="ri-edit-line"></i> Edit
+                                </button>
+                                <button onclick="resetLastParsed('${source.source_id}')" 
+                                        class="btn-destructive px-2 py-1 text-xs">
+                                    <i class="ri-refresh-line"></i> Reset
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center py-8" style="color: oklch(var(--muted-foreground));">
+                                No sources found
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading last parsed data:', error);
+                const tbody = document.getElementById('last-parsed-table-body');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-8 text-red-500">
+                            Error loading sources: ${error.message}
+                            <br><button onclick="refreshLastParsed()" class="btn-secondary px-3 py-2 text-sm mt-2">
+                                <i class="ri-refresh-line"></i> Retry
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                showNotification('Failed to load last parsed data: ' + error.message, 'error');
+            }
+        }
+        
+        function getLastParsedAgeText(lastParsed) {
+            if (!lastParsed) return 'Never';
+            const now = new Date();
+            const parsed = new Date(lastParsed);
+            const diffHours = (now - parsed) / (1000 * 60 * 60);
+            
+            if (diffHours < 24) {
+                return `${Math.round(diffHours)}h ago`;
+            } else if (diffHours < 168) { // 7 days
+                return `${Math.round(diffHours / 24)}d ago`;
+            } else {
+                return `${Math.round(diffHours / 168)}w ago`;
+            }
+        }
+        
+        function getLastParsedAgeClass(lastParsed) {
+            if (!lastParsed) return 'bg-gray-100 text-gray-800';
+            const now = new Date();
+            const parsed = new Date(lastParsed);
+            const diffHours = (now - parsed) / (1000 * 60 * 60);
+            
+            if (diffHours < 24) {
+                return 'bg-green-100 text-green-800';
+            } else if (diffHours < 168) { // 7 days
+                return 'bg-yellow-100 text-yellow-800';
+            } else {
+                return 'bg-red-100 text-red-800';
+            }
+        }
+        
+        async function editLastParsed(sourceId, currentValue) {
+            const newValue = prompt('Enter new last parsed timestamp (ISO format):', currentValue || new Date().toISOString());
+            if (newValue && newValue !== currentValue) {
+                try {
+                    await axios.put(`/api/monitoring/sources/${sourceId}/last-parsed?last_parsed=${encodeURIComponent(newValue)}`);
+                    showNotification(`Updated last parsed for ${sourceId}`, 'success');
+                    refreshLastParsed();
+                } catch (error) {
+                    console.error('Error updating last parsed:', error);
+                    showNotification('Failed to update last parsed', 'error');
+                }
+            }
+        }
+        
+        async function resetLastParsed(sourceId) {
+            if (confirm('Are you sure you want to reset last parsed timestamp? This will cause the parser to fetch all articles again.')) {
+                try {
+                    // Set to a very old date to effectively reset
+                    const resetDate = '2020-01-01T00:00:00Z';
+                    await axios.put(`/api/monitoring/sources/${sourceId}/last-parsed?last_parsed=${encodeURIComponent(resetDate)}`);
+                    showNotification(`Reset last parsed for ${sourceId}`, 'success');
+                    refreshLastParsed();
+                } catch (error) {
+                    console.error('Error resetting last parsed:', error);
+                    showNotification('Failed to reset last parsed', 'error');
+                }
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('log-stream').innerHTML = '<div class="text-center py-8" style="color: oklch(var(--muted-foreground));">Logs cleared</div>';
+        }
+
+        function toggleLogPause() {
+            logsPaused = !logsPaused;
+            const btn = document.getElementById('log-pause-btn');
+            const icon = btn.querySelector('i');
+            const text = btn.querySelector('span');
+            
+            if (logsPaused) {
+                icon.className = 'ri-play-line';
+                text.textContent = 'Resume';
+            } else {
+                icon.className = 'ri-pause-line';
+                text.textContent = 'Pause';
+            }
+        }
+
+        // RSS Functions
+        async function loadRSSData() {
+            try {
+                const response = await axios.get('/api/rss/feeds');
+                const data = response.data;
+                
+                // Update summary
+                document.getElementById('total-rss-feeds').textContent = data.total_feeds || 0;
+                document.getElementById('healthy-rss-feeds').textContent = data.healthy_feeds || 0;
+                document.getElementById('error-rss-feeds').textContent = data.error_feeds || 0;
+                
+                // Get status for fetch time
+                const statusResponse = await axios.get('/api/rss/status');
+                const statusData = statusResponse.data;
+                document.getElementById('avg-fetch-time').textContent = Math.round(statusData.avg_fetch_time_ms || 0);
+                
+                // Update table
+                const tbody = document.getElementById('rss-feeds-table');
+                if (data.feeds && data.feeds.length > 0) {
+                    tbody.innerHTML = data.feeds.map(feed => `
+                        <tr class="border-b" style="border-color: oklch(var(--border));">
+                            <td class="py-3 px-4">
+                                <div class="font-medium">${feed.source_name}</div>
+                                <div class="text-sm" style="color: oklch(var(--muted-foreground));">${feed.source_id}</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusBadgeClass(feed.status)}">
+                                    ${feed.status}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="text-sm">${feed.articles_in_feed} total</div>
+                                <div class="text-xs" style="color: oklch(var(--muted-foreground));">${feed.new_articles_found} new</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="text-sm">${Math.round(feed.fetch_time_ms)}ms</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="text-sm">${Math.round(feed.pipeline_efficiency)}%</div>
+                                <div class="text-xs" style="color: oklch(var(--muted-foreground));">${feed.scrape_successes}/${feed.scrape_attempts}</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="text-sm">${formatTimestamp(feed.last_check)}</div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <button onclick="checkRSSFeed('${feed.source_id}')" class="btn-secondary px-2 py-1 text-xs">
+                                    <i class="ri-refresh-line"></i> Check
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center py-8" style="color: oklch(var(--muted-foreground));">
+                                No RSS feeds found
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Error loading RSS data:', error);
+                showNotification('Failed to load RSS data', 'error');
+            }
+        }
+        
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'healthy': return 'bg-green-100 text-green-800';
+                case 'error': return 'bg-red-100 text-red-800';
+                case 'timeout': return 'bg-yellow-100 text-yellow-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+        
+        function formatTimestamp(timestamp) {
+            if (!timestamp) return 'Never';
+            const date = new Date(timestamp);
+            return date.toLocaleString();
+        }
+        
+        async function refreshRSSFeeds() {
+            showNotification('Refreshing RSS feeds...', 'success');
+            await loadRSSData();
+        }
+        
+        async function checkRSSFeed(sourceId) {
+            try {
+                showNotification(`Checking RSS feed for ${sourceId}...`, 'success');
+                await axios.post(`/api/rss/feed/${sourceId}/check`);
+                // Refresh after a short delay
+                setTimeout(() => refreshRSSFeeds(), 2000);
+            } catch (error) {
+                console.error('Error checking RSS feed:', error);
+                showNotification('Failed to check RSS feed', 'error');
+            }
+        }
+
+        function refreshDashboard() {
+            showNotification('Refreshing dashboard...', 'success');
+            loadTabData(currentTab);
+            updateConnectionStatus();
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success', duration = 3000) {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            const icon = type === 'success' ? 'ri-check-line' : 
+                        type === 'error' ? 'ri-error-warning-line' : 
+                        'ri-information-line';
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="${icon} text-lg"></i>
+                    <span class="font-medium">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-auto">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(notification);
+
+            // Auto remove after duration
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, duration);
+        }
+
+        // Connection status
+        function updateConnectionStatus() {
+            const indicator = document.getElementById('connection-indicator');
+            const status = document.getElementById('connection-status');
+            const lastUpdate = document.getElementById('last-update');
+
+            // Simulate connection check
+            const isConnected = true; // This should be replaced with actual API call
+
+            if (isConnected) {
+                indicator.className = 'w-2 h-2 rounded-full status-connected';
+                status.className = 'text-sm font-medium status-connected';
+                status.textContent = 'Connected';
+                lastUpdate.textContent = new Date().toLocaleTimeString();
+            } else {
+                indicator.className = 'w-2 h-2 rounded-full status-error';
+                status.className = 'text-sm font-medium status-error';
+                status.textContent = 'Disconnected';
+            }
+        }
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            updateConnectionStatus();
+            switchTab('control');
+            
+            // Set up refresh interval
+            refreshInterval = setInterval(() => {
+                if (!logsPaused) {
+                    loadTabData(currentTab);
+                }
+            }, 5000);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+
+    <!-- Complete integrated monitoring.js -->
+    <script src="/static/monitoring.js"></script>
+</body>
+</html>

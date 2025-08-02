@@ -1,0 +1,254 @@
+{
+  "sources": [
+    {
+      "id": "abb_robotics",
+      "name": "ABB Robotics News",
+      "url": "https://new.abb.com/products/robotics/news-and-media"
+    },
+    {
+      "id": "accenture_ai",
+      "name": "Accenture AI Insights",
+      "url": "https://www.accenture.com/"
+    },
+    {
+      "id": "ada",
+      "name": "Ada Blog",
+      "url": "https://www.ada.cx/blog"
+    },
+    {
+      "id": "adobe_ai",
+      "name": "Adobe AI Blog",
+      "url": "https://blog.adobe.com/en/topics/artificial-intelligence"
+    },
+    {
+      "id": "adobe_marketing_ai",
+      "name": "Adobe Marketing AI Blog",
+      "url": "https://blog.adobe.com/en/topics/digital-marketing/ai"
+    },
+    {
+      "id": "adp_ai",
+      "name": "ADP AI Blog",
+      "url": "https://www.adp.com/spark/articles/2024/ai-human-resources.aspx"
+    },
+    {
+      "id": "ai21_labs",
+      "name": "AI21 Labs Blog",
+      "url": "https://www.ai21.com/blog"
+    },
+    {
+      "id": "ai_business",
+      "name": "AI Business",
+      "url": "https://aibusiness.com/"
+    },
+    {
+      "id": "ai_safety_research",
+      "name": "AI Safety Research",
+      "url": "https://aisafety.com/"
+    },
+    {
+      "id": "airbus_ai",
+      "name": "Airbus AI Blog",
+      "url": "https://www.airbus.com/en/innovation/disruptive-concepts/artificial-intelligence"
+    },
+    {
+      "id": "alibaba_ai",
+      "name": "Alibaba AI Blog",
+      "url": "https://www.alibabacloud.com/blog/ai"
+    },
+    {
+      "id": "alibaba_damo",
+      "name": "Alibaba DAMO Academy",
+      "url": "https://damo.alibaba.com/labs/ai/"
+    },
+    {
+      "id": "alibaba_damo_academy",
+      "name": "Alibaba DAMO Academy Blog",
+      "url": "https://damo.alibaba.com/news/"
+    },
+    {
+      "id": "alphasense",
+      "name": "AlphaSense Blog",
+      "url": "https://www.alpha-sense.com/blog/"
+    },
+    {
+      "id": "alteryx",
+      "name": "Alteryx Blog",
+      "url": "https://www.alteryx.com/blog"
+    },
+    {
+      "id": "amazon_ai",
+      "name": "Amazon AI Blog",
+      "url": "https://www.amazon.science/blog"
+    },
+    {
+      "id": "amazon_aws_ai",
+      "name": "Amazon AWS AI",
+      "url": "https://aws.amazon.com/ai/"
+    },
+    {
+      "id": "amazon_lex",
+      "name": "Amazon Lex Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-lex/"
+    },
+    {
+      "id": "angellist_ai",
+      "name": "AngelList AI Blog",
+      "url": "https://angel.co/blog/ai-startups"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "id": "appzen",
+      "name": "AppZen Blog",
+      "url": "https://www.appzen.com/blog"
+    },
+    {
+      "id": "arm_ai",
+      "name": "ARM AI Blog",
+      "url": "https://www.arm.com/blogs/blueprint/ai"
+    },
+    {
+      "id": "ars_technica_ai",
+      "name": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/"
+    },
+    {
+      "id": "arxiv_cs_ai",
+      "name": "ArXiv CS.AI",
+      "url": "https://arxiv.org/list/cs.AI/recent"
+    },
+    {
+      "id": "arxiv_cs_lg",
+      "name": "ArXiv CS.LG",
+      "url": "https://arxiv.org/list/cs.LG/recent"
+    },
+    {
+      "id": "audioscenic",
+      "name": "Audioscenic News",
+      "url": "https://www.audioscenic.com/news"
+    },
+    {
+      "id": "augmedix",
+      "name": "Augmedix Resources",
+      "url": "https://www.augmedix.com/resources"
+    },
+    {
+      "id": "autodesk_ai",
+      "name": "Autodesk AI Blog",
+      "url": "https://www.autodesk.com/industry/architecture-engineering-construction/ai"
+    },
+    {
+      "id": "automation_anywhere",
+      "name": "Automation Anywhere Blog",
+      "url": "https://www.automationanywhere.com/company/blog"
+    },
+    {
+      "id": "aylien",
+      "name": "Aylien Blog",
+      "url": "https://blog.aylien.com/"
+    },
+    {
+      "id": "azure_openai",
+      "name": "Azure OpenAI Blog",
+      "url": "https://azure.microsoft.com/en-us/blog/product/azure-openai/"
+    },
+    {
+      "id": "b12",
+      "name": "B12 Blog",
+      "url": "https://www.b12.io/blog/"
+    },
+    {
+      "id": "baidu_research",
+      "name": "Baidu Research",
+      "url": "https://research.baidu.com/"
+    },
+    {
+      "id": "bain_ai",
+      "name": "Bain AI Blog",
+      "url": "https://www.bain.com/insights/topics/artificial-intelligence/"
+    },
+    {
+      "id": "bamboohr_ai",
+      "name": "BambooHR AI Blog",
+      "url": "https://www.bamboohr.com/blog/ai-hr/"
+    },
+    {
+      "id": "bardeen_ai",
+      "name": "Bardeen AI Blog",
+      "url": "https://www.bardeen.ai/blog"
+    },
+    {
+      "id": "bayer_ai",
+      "name": "Bayer AI Blog",
+      "url": "https://www.bayer.com/en/agriculture/digital-farming/artificial-intelligence"
+    },
+    {
+      "id": "bcg_ai",
+      "name": "BCG AI Blog",
+      "url": "https://www.bcg.com/capabilities/artificial-intelligence"
+    },
+    {
+      "id": "bentley_systems_ai",
+      "name": "Bentley Systems AI Blog",
+      "url": "https://www.bentley.com/company/news/ai-infrastructure/"
+    },
+    {
+      "id": "berkeley_ai_research",
+      "name": "Berkeley AI Research",
+      "url": "https://bair.berkeley.edu/blog/"
+    },
+    {
+      "id": "blue_prism",
+      "name": "Blue Prism Blog",
+      "url": "https://www.blueprism.com/resources/blog/"
+    },
+    {
+      "id": "boeing_ai",
+      "name": "Boeing AI Blog",
+      "url": "https://www.boeing.com/innovation/artificial-intelligence"
+    },
+    {
+      "id": "booking_ai",
+      "name": "Booking.com AI Blog",
+      "url": "https://blog.booking.com/ai-travel-technology/"
+    },
+    {
+      "id": "bot_framework",
+      "name": "Microsoft Bot Framework Blog",
+      "url": "https://blog.botframework.com/"
+    },
+    {
+      "id": "bp_ai",
+      "name": "BP AI Blog",
+      "url": "https://www.bp.com/en/global/corporate/news-and-insights/press-releases/2024/ai-energy.html"
+    },
+    {
+      "id": "brainchip",
+      "name": "BrainChip Blog",
+      "url": "https://brainchip.com/news-events/blog/"
+    },
+    {
+      "id": "buffer_ai",
+      "name": "Buffer AI Blog",
+      "url": "https://buffer.com/resources/ai-social-media/"
+    },
+    {
+      "id": "buildingconnected_ai",
+      "name": "BuildingConnected AI Blog",
+      "url": "https://www.buildingconnected.com/blog/ai/"
+    },
+    {
+      "id": "bytedance_ai",
+      "name": "ByteDance AI Blog",
+      "url": "https://www.bytedance.com/en/ai-lab"
+    },
+    {
+      "id": "c3_ai",
+      "name": "C3.ai Blog",
+      "url": "https://c3.ai/blog/"
+    }
+  ]
+}

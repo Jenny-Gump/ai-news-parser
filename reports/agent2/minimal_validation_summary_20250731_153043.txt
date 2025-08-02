@@ -1,0 +1,27 @@
+
+AI News Sources Minimal Validation Report (Sources 163-167)
+Generated: 2025-07-31 15:30:43
+
+*** NOTE: This is a BASIC validation checking only mappings and URLs ***
+*** Full scraping test is needed to verify actual functionality ***
+
+=== SUMMARY ===
+Total Sources Validated: 5
+Potential Success (has mapping + valid URL): 5 (100.0%)
+Failed Basic Checks: 0
+
+=== CONFIGURATION STATUS ===
+- Sources with mapping files: 5 (100.0%)
+- Sources with valid URLs: 5 (100.0%)
+
+=== COMMON ISSUES ===
+
+=== RECOMMENDATIONS ===
+- Run full web scraping validation to test actual article extraction
+- Apply auto-fix tools to improve source configurations
+
+=== NEXT STEPS ===
+1. Create missing mapping files for 0 sources
+2. Fix invalid URLs for 0 sources  
+3. Run full scraping validation to test actual functionality
+4. Apply auto-fixes where possible

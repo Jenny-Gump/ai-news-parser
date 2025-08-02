@@ -1,0 +1,60 @@
+================================================================================
+CRAWL ERROR ANALYSIS REPORT
+================================================================================
+
+Run Time: 2025-08-01 14:48:39.205834
+
+OVERALL STATISTICS:
+  Total sources: 323
+  Sources processed: 4
+  Sources successful: 3
+  Sources failed: 1
+  Success rate: 0.9%
+
+ARTICLE STATISTICS:
+  Total articles found: 76
+  Fresh articles (within date): 0
+  Articles filtered by date: 76
+
+ERROR CATEGORIES:
+  Crawl Start Failed: 400 - Bad Request: 3
+
+1. CRAWL START FAILURES (400 Bad Request):
+
+  Error: Bad Request
+  Affected sources (3):
+    - adidas_ai
+    - adidas_ai
+    - adidas_ai
+
+2. SOURCES WITH ZERO ITEMS (Crawl returned 0):
+
+3. SOURCES WITH SINGLE ITEM (Probably only crawled main page):
+  Total: 4 sources
+    - abb_robotics (took 5.8s)
+    - abb_robotics (took 5.7s)
+    - abb_robotics (took 5.9s)
+    - abb_robotics (took 11.1s)
+
+4. SOURCES WITH ZERO FRESH ARTICLES (All filtered by date):
+  Total: 1 sources
+    - accenture_ai
+
+5. FIRECRAWL 502 ERRORS:
+
+6. OTHER EXCEPTIONS:
+
+7. PROBLEM SUMMARY:
+  ✅ Successful crawls: 3 (75.0%)
+  ❌ Failed crawls: 1 (25.0%)
+  ⚠️  Zero fresh articles: 1 (25.0%)
+  🔍 Single item only: 4 sources
+  💥 502 errors: 0 sources
+
+8. SPECIFIC SOURCE CHECKS:
+  abb_robotics: ✅ SUCCESS
+  adidas_ai: ❌ FAILED
+  adobe_ai: ⚠️ NOT PROCESSED
+  accenture_ai: ✅ SUCCESS
+
+================================================================================

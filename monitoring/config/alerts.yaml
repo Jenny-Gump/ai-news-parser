@@ -1,0 +1,402 @@
+# Alert Configuration
+# Defines alert rules, thresholds, and notification channels
+
+# Alert Thresholds
+thresholds:
+  # Source-level thresholds
+  source:
+    # Error rate threshold (percentage)
+    error_rate_critical: 80
+    error_rate_warning: 50
+    
+    # Consecutive failures before alert
+    consecutive_failures_critical: 10
+    consecutive_failures_warning: 5
+    
+    # Low article count (24h)
+    low_article_count_warning: 0
+    low_article_count_hours: 24
+    
+    # Parse time thresholds (milliseconds)
+    parse_time_critical: 60000  # 1 minute
+    parse_time_warning: 30000   # 30 seconds
+    
+    # Health score thresholds
+    health_score_critical: 20
+    health_score_warning: 50
+
+  # System-level thresholds
+  system:
+    # Active sources percentage
+    active_sources_critical: 30  # Less than 30% active
+    active_sources_warning: 50   # Less than 50% active
+    
+    # Error sources count
+    error_sources_critical: 50   # More than 50 sources in error
+    error_sources_warning: 25    # More than 25 sources in error
+    
+    # Parse rate (articles per minute)
+    parse_rate_critical: 0.1     # Less than 0.1 articles/min
+    parse_rate_warning: 0.5      # Less than 0.5 articles/min
+    
+    # Database size (MB)
+    database_size_critical: 5000  # 5GB
+    database_size_warning: 3000   # 3GB
+
+  # Performance thresholds
+  performance:
+    # CPU usage percentage
+    cpu_critical: 90
+    cpu_warning: 75
+    
+    # Memory usage (MB)
+    memory_critical: 4000  # 4GB
+    memory_warning: 3000   # 3GB
+    
+    # Disk usage percentage
+    disk_critical: 90
+    disk_warning: 80
+    
+    # Queue size
+    queue_size_critical: 1000
+    queue_size_warning: 500
+
+  # RSS-specific thresholds
+  rss:
+    # Feed status thresholds
+    healthy_feeds_critical: 10  # Less than 10 healthy feeds
+    healthy_feeds_warning: 15   # Less than 15 healthy feeds
+    
+    # Feed fetch time thresholds (milliseconds)
+    fetch_time_critical: 30000  # 30 seconds
+    fetch_time_warning: 15000   # 15 seconds
+    
+    # Feed timeout/error count
+    error_feeds_critical: 10    # More than 10 feeds in error
+    error_feeds_warning: 5      # More than 5 feeds in error
+    
+    # Pipeline efficiency thresholds (percentage)
+    pipeline_efficiency_critical: 30  # Less than 30% efficiency
+    pipeline_efficiency_warning: 50   # Less than 50% efficiency
+    
+    # Feed staleness (hours since last article)
+    feed_stale_critical: 48     # 48 hours no new articles
+    feed_stale_warning: 24      # 24 hours no new articles
+
+# Alert Rules
+rules:
+  # Source-specific rules
+  - id: source_high_error_rate
+    name: "High Error Rate"
+    description: "Source has high error rate"
+    condition: "error_rate > threshold"
+    level_mapping:
+      critical: "error_rate >= thresholds.source.error_rate_critical"
+      warning: "error_rate >= thresholds.source.error_rate_warning"
+    cooldown_minutes: 60
+    
+  - id: source_consecutive_failures
+    name: "Consecutive Failures"
+    description: "Source has multiple consecutive failures"
+    condition: "consecutive_failures > threshold"
+    level_mapping:
+      critical: "consecutive_failures >= thresholds.source.consecutive_failures_critical"
+      warning: "consecutive_failures >= thresholds.source.consecutive_failures_warning"
+    cooldown_minutes: 120
+    auto_disable: true
+    
+  - id: source_no_articles
+    name: "No Recent Articles"
+    description: "Source has no articles in recent period"
+    condition: "articles_24h == 0 and status == 'active'"
+    level: warning
+    cooldown_minutes: 360
+    
+  - id: source_slow_parsing
+    name: "Slow Parsing"
+    description: "Source parsing is taking too long"
+    condition: "avg_parse_time > threshold"
+    level_mapping:
+      critical: "avg_parse_time >= thresholds.source.parse_time_critical"
+      warning: "avg_parse_time >= thresholds.source.parse_time_warning"
+    cooldown_minutes: 120
+    
+  - id: source_low_health
+    name: "Low Health Score"
+    description: "Source health score is below threshold"
+    condition: "health_score < threshold"
+    level_mapping:
+      critical: "health_score <= thresholds.source.health_score_critical"
+      warning: "health_score <= thresholds.source.health_score_warning"
+    cooldown_minutes: 180
+
+  # System-wide rules
+  - id: system_low_active_sources
+    name: "Low Active Sources"
+    description: "Too few sources are active"
+    condition: "active_sources_percent < threshold"
+    level_mapping:
+      critical: "active_sources_percent < thresholds.system.active_sources_critical"
+      warning: "active_sources_percent < thresholds.system.active_sources_warning"
+    cooldown_minutes: 60
+    
+  - id: system_high_error_count
+    name: "High Error Count"
+    description: "Too many sources in error state"
+    condition: "error_sources > threshold"
+    level_mapping:
+      critical: "error_sources > thresholds.system.error_sources_critical"
+      warning: "error_sources > thresholds.system.error_sources_warning"
+    cooldown_minutes: 30
+    
+  - id: system_low_parse_rate
+    name: "Low Parse Rate"
+    description: "System parsing rate is too low"
+    condition: "parse_rate < threshold"
+    level_mapping:
+      critical: "parse_rate < thresholds.system.parse_rate_critical"
+      warning: "parse_rate < thresholds.system.parse_rate_warning"
+    cooldown_minutes: 30
+    
+  - id: system_database_size
+    name: "Database Size"
+    description: "Database is getting too large"
+    condition: "database_size_mb > threshold"
+    level_mapping:
+      critical: "database_size_mb > thresholds.system.database_size_critical"
+      warning: "database_size_mb > thresholds.system.database_size_warning"
+    cooldown_minutes: 360
+
+  # Performance rules
+  - id: perf_high_cpu
+    name: "High CPU Usage"
+    description: "CPU usage is too high"
+    condition: "cpu_usage > threshold"
+    level_mapping:
+      critical: "cpu_usage > thresholds.performance.cpu_critical"
+      warning: "cpu_usage > thresholds.performance.cpu_warning"
+    cooldown_minutes: 15
+    
+  - id: perf_high_memory
+    name: "High Memory Usage"
+    description: "Memory usage is too high"
+    condition: "memory_usage_mb > threshold"
+    level_mapping:
+      critical: "memory_usage_mb > thresholds.performance.memory_critical"
+      warning: "memory_usage_mb > thresholds.performance.memory_warning"
+    cooldown_minutes: 15
+    
+  - id: perf_high_disk
+    name: "High Disk Usage"
+    description: "Disk usage is too high"
+    condition: "disk_usage_percent > threshold"
+    level_mapping:
+      critical: "disk_usage_percent > thresholds.performance.disk_critical"
+      warning: "disk_usage_percent > thresholds.performance.disk_warning"
+    cooldown_minutes: 60
+    
+  - id: perf_large_queue
+    name: "Large Queue Size"
+    description: "Processing queue is getting too large"
+    condition: "queue_size > threshold"
+    level_mapping:
+      critical: "queue_size > thresholds.performance.queue_size_critical"
+      warning: "queue_size > thresholds.performance.queue_size_warning"
+    cooldown_minutes: 30
+
+  # RSS-specific rules
+  - id: rss_feed_down
+    name: "RSS Feed Down"
+    description: "RSS feed is in error or timeout state"
+    condition: "rss_status in ['error', 'timeout']"
+    level: critical
+    cooldown_minutes: 60
+    auto_actions:
+      - check_feed_again_after_5min
+      
+  - id: rss_feed_stale
+    name: "RSS Feed Stale"
+    description: "RSS feed has no new articles for extended period"
+    condition: "hours_since_last_article > threshold"
+    level_mapping:
+      critical: "hours_since_last_article >= thresholds.rss.feed_stale_critical"
+      warning: "hours_since_last_article >= thresholds.rss.feed_stale_warning"
+    cooldown_minutes: 720  # 12 hours
+    
+  - id: rss_slow_fetch
+    name: "RSS Slow Fetch"
+    description: "RSS feed fetch time is too high"
+    condition: "rss_fetch_time_ms > threshold"
+    level_mapping:
+      critical: "rss_fetch_time_ms >= thresholds.rss.fetch_time_critical"
+      warning: "rss_fetch_time_ms >= thresholds.rss.fetch_time_warning"
+    cooldown_minutes: 120
+    
+  - id: rss_low_pipeline_efficiency
+    name: "Low RSS Pipeline Efficiency"
+    description: "RSS to scraping pipeline efficiency is low"
+    condition: "pipeline_efficiency < threshold"
+    level_mapping:
+      critical: "pipeline_efficiency <= thresholds.rss.pipeline_efficiency_critical"
+      warning: "pipeline_efficiency <= thresholds.rss.pipeline_efficiency_warning"
+    cooldown_minutes: 180
+    
+  - id: rss_system_health
+    name: "RSS System Health"
+    description: "Overall RSS system health is degraded"
+    condition: "healthy_feeds < threshold or error_feeds > threshold"
+    level_mapping:
+      critical: "healthy_feeds < thresholds.rss.healthy_feeds_critical or error_feeds > thresholds.rss.error_feeds_critical"
+      warning: "healthy_feeds < thresholds.rss.healthy_feeds_warning or error_feeds > thresholds.rss.error_feeds_warning"
+    cooldown_minutes: 60
+    
+  - id: rss_parse_failure_spike
+    name: "RSS Parse Failure Spike"
+    description: "Sudden increase in RSS parsing failures"
+    condition: "error_rate_1h > 3 * error_rate_24h and error_rate_1h > 20"
+    level: error
+    cooldown_minutes: 30
+
+# Notification Channels
+channels:
+  # Console output (always enabled)
+  console:
+    enabled: true
+    levels: [warning, error, critical]
+    
+  # Log file
+  log_file:
+    enabled: true
+    path: "logs/alerts.log"
+    levels: [info, warning, error, critical]
+    
+  # Email notifications (disabled by default)
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    use_tls: true
+    username: ""
+    password: ""
+    from_address: "ainews-alerts@example.com"
+    to_addresses: []
+    levels: [error, critical]
+    
+  # Slack notifications (disabled by default)
+  slack:
+    enabled: false
+    webhook_url: ""
+    channel: "#alerts"
+    levels: [error, critical]
+    
+  # Database storage (always enabled)
+  database:
+    enabled: true
+    levels: [info, warning, error, critical]
+
+# Alert Deduplication
+deduplication:
+  # Time window for deduplication (minutes)
+  window_minutes: 60
+  
+  # Fields to consider for deduplication
+  key_fields:
+    - rule_id
+    - source_id
+    - level
+    
+  # Maximum alerts per window
+  max_alerts_per_window: 3
+
+# Maintenance Windows
+maintenance_windows:
+  # Disable alerts during these periods
+  # Format: "HH:MM-HH:MM" in 24h format
+  daily: []
+  # Example: ["02:00-04:00"]  # Maintenance window from 2 AM to 4 AM
+  
+  # Weekly maintenance (day: time_range)
+  weekly: {}
+  # Example: {"sunday": "00:00-06:00"}  # Sunday midnight to 6 AM
+
+# Alert Aggregation
+aggregation:
+  # Enable alert aggregation
+  enabled: true
+  
+  # Aggregation window (minutes)
+  window_minutes: 15
+  
+  # Minimum alerts to trigger aggregation
+  min_alerts: 5
+  
+  # Aggregation rules
+  rules:
+    - pattern: "source_*"
+      group_by: ["rule_id"]
+      summary_template: "{count} sources affected by {rule_name}"
+    
+    - pattern: "perf_*"
+      group_by: ["rule_id"]
+      summary_template: "Performance issue: {rule_name} triggered {count} times"
+    
+    - pattern: "rss_*"
+      group_by: ["rule_id"]
+      summary_template: "RSS issue: {rule_name} triggered for {count} feeds"
+
+# Predictive Alerts
+predictive:
+  # Enable predictive alerting
+  enabled: true
+  
+  # Look-ahead window (hours)
+  lookahead_hours: 6
+  
+  # Minimum data points for prediction
+  min_data_points: 24
+  
+  # Predictions to enable
+  predictions:
+    - type: "source_failure"
+      description: "Predict source failures based on error trends"
+      confidence_threshold: 0.8
+      
+    - type: "disk_space"
+      description: "Predict disk space issues"
+      confidence_threshold: 0.9
+      
+    - type: "performance_degradation"
+      description: "Predict performance issues"
+      confidence_threshold: 0.75
+
+# Alert Actions
+actions:
+  # Auto-recovery actions
+  auto_recovery:
+    enabled: true
+    actions:
+      - trigger: "source_consecutive_failures"
+        action: "disable_source"
+        after_failures: 10
+        
+      - trigger: "perf_high_memory"
+        action: "restart_service"
+        threshold: 90
+        
+      - trigger: "perf_large_queue"
+        action: "increase_workers"
+        threshold: 1000
+  
+  # Escalation rules
+  escalation:
+    enabled: true
+    rules:
+      - from_level: "warning"
+        to_level: "error"
+        after_minutes: 60
+        if_unresolved: true
+        
+      - from_level: "error"
+        to_level: "critical"
+        after_minutes: 120
+        if_unresolved: true

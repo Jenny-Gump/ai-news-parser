@@ -1,0 +1,62 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# Database
+data/*.db
+*.db
+
+# Logs
+logs/*.log
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exports
+*.csv
+exports/
+
+# Media files (local cache)
+media/
+
+# Temporary files
+temp/
+*.tmp
+*.bak
+
+# Test artifacts
+*_test_results.json
+test_*.log
+debug_*.json
+*_response.json
+
+# Archive folder
+archive/
+
+# Reports (generated)
+*_REPORT.md
+*_SUMMARY.md
+*_ANALYSIS.md
+
+# Error exports
+error_exports/

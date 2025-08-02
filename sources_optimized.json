@@ -1,0 +1,214 @@
+{
+  "sources": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/"
+    },
+    {
+      "id": "ai21_labs",
+      "name": "AI21 Labs Blog",
+      "url": "https://www.ai21.com/blog"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere Blog",
+      "url": "https://txt.cohere.com"
+    },
+    {
+      "id": "mistral_ai",
+      "name": "Mistral AI News",
+      "url": "https://mistral.ai/news"
+    },
+    {
+      "id": "stability_ai",
+      "name": "Stability AI News",
+      "url": "https://stability.ai/news"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs Blog",
+      "url": "https://elevenlabs.io/blog"
+    },
+    {
+      "id": "runwayml",
+      "name": "RunwayML Blog",
+      "url": "https://runwayml.com/blog/"
+    },
+    {
+      "id": "together_ai",
+      "name": "Together AI Blog",
+      "url": "https://www.together.ai/blog"
+    },
+    {
+      "id": "google_ai",
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/"
+    },
+    {
+      "id": "google_deepmind",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "id": "google_cloud_ai",
+      "name": "Google Cloud AI & ML Blog",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning"
+    },
+    {
+      "id": "microsoft_ai",
+      "name": "Microsoft AI Blog",
+      "url": "https://blogs.microsoft.com/ai/"
+    },
+    {
+      "id": "meta_ai",
+      "name": "Meta AI",
+      "url": "https://ai.meta.com/"
+    },
+    {
+      "id": "amazon_ai",
+      "name": "Amazon AI Blog",
+      "url": "https://www.amazon.science/blog"
+    },
+    {
+      "id": "amazon_aws_ai",
+      "name": "Amazon AWS AI",
+      "url": "https://aws.amazon.com/ai/"
+    },
+    {
+      "id": "tesla_ai",
+      "name": "Tesla AI Blog",
+      "url": "https://www.tesla.com/AI"
+    },
+    {
+      "id": "nvidia_edge_ai",
+      "name": "NVIDIA Edge AI Blog",
+      "url": "https://blogs.nvidia.com/blog/category/generative-ai/"
+    },
+    {
+      "id": "intel_ai",
+      "name": "Intel AI Blog",
+      "url": "https://www.intel.com/content/www/us/en/artificial-intelligence/blog.html"
+    },
+    {
+      "id": "qualcomm_ai",
+      "name": "Qualcomm AI Blog",
+      "url": "https://www.qualcomm.com/news/onq/blog"
+    },
+    {
+      "id": "hugging_face",
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog"
+    },
+    {
+      "id": "manus",
+      "name": "Manus Blog",
+      "url": "https://manus.im/blog"
+    },
+    {
+      "id": "scale_ai",
+      "name": "Scale AI Blog",
+      "url": "https://scale.com/blog"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks Blog",
+      "url": "https://www.databricks.com/blog"
+    },
+    {
+      "id": "datarobot",
+      "name": "DataRobot Blog",
+      "url": "https://www.datarobot.com/blog/"
+    },
+    {
+      "id": "c3_ai",
+      "name": "C3.ai Blog",
+      "url": "https://c3.ai/blog/"
+    },
+    {
+      "id": "palantir",
+      "name": "Palantir Blog",
+      "url": "https://blog.palantir.com/"
+    },
+    {
+      "id": "techcrunch_ai",
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/"
+    },
+    {
+      "id": "the_verge_ai",
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence"
+    },
+    {
+      "id": "venturebeat_ai",
+      "name": "VentureBeat AI",
+      "url": "https://venturebeat.com/ai/"
+    },
+    {
+      "id": "mit_technology_review_ai",
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/"
+    },
+    {
+      "id": "ars_technica_ai",
+      "name": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/"
+    },
+    {
+      "id": "forbes_ai",
+      "name": "Forbes AI",
+      "url": "https://www.forbes.com/ai/"
+    },
+    {
+      "id": "the_decoder",
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/"
+    },
+    {
+      "id": "the_information_ai",
+      "name": "The Information AI",
+      "url": "https://www.theinformation.com/tech-topics/artificial-intelligence"
+    },
+    {
+      "id": "pytorch_blog",
+      "name": "PyTorch Blog",
+      "url": "https://pytorch.org/blog/"
+    },
+    {
+      "id": "tensorflow_blog",
+      "name": "TensorFlow Blog",
+      "url": "https://blog.tensorflow.org/"
+    },
+    {
+      "id": "distill",
+      "name": "Distill",
+      "url": "https://distill.pub/"
+    },
+    {
+      "id": "papers_with_code",
+      "name": "Papers with Code",
+      "url": "https://paperswithcode.com/"
+    },
+    {
+      "id": "the_batch",
+      "name": "The Batch by Andrew Ng",
+      "url": "https://www.deeplearning.ai/the-batch/"
+    },
+    {
+      "id": "mit_news_ai",
+      "name": "MIT News AI",
+      "url": "https://news.mit.edu/topic/artificial-intelligence2"
+    },
+    {
+      "id": "stanford_ai_lab",
+      "name": "Stanford AI Lab",
+      "url": "https://ai.stanford.edu/"
+    }
+  ]
+}

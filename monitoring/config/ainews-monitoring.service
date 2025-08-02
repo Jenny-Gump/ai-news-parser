@@ -1,0 +1,80 @@
+[Unit]
+Description=AI News Monitoring System v6.1.0
+Documentation=https://github.com/your-org/ai-news-parser/docs/monitoring/
+After=network.target network-online.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/ainews
+
+[Service]
+Type=notify
+User=ainews
+Group=ainews
+WorkingDirectory=/opt/ai-news-parser
+ExecStart=/opt/ai-news-parser/venv/bin/python -m monitoring.app
+ExecStop=/bin/kill -TERM $MAINPID
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Environment variables
+Environment=MONITORING_PORT=8001
+Environment=LOG_LEVEL=INFO
+Environment=ENVIRONMENT=production
+Environment=MEMORY_WARNING_THRESHOLD=7000
+Environment=MEMORY_CRITICAL_THRESHOLD=8500
+Environment=DATABASE_PATH=/var/lib/ainews/ainews.db
+Environment=MONITORING_DB_PATH=/var/lib/ainews/monitoring.db
+Environment=PYTHONPATH=/opt/ai-news-parser
+
+# Security settings
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ainews /var/log/ainews /tmp
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Memory management
+MemoryAccounting=yes
+MemoryMax=2G
+MemoryHigh=1.5G
+
+# CPU management
+CPUAccounting=yes
+CPUQuota=200%
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Health check and watchdog
+WatchdogSec=30
+NotifyAccess=main
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ainews-monitoring
+
+# Kill settings
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
+Alias=ainews-monitoring.service

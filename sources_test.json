@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "abb_robotics",
+      "name": "ABB Robotics News",
+      "url": "https://new.abb.com/products/robotics/news-and-media"
+    },
+    {
+      "id": "accenture_ai",
+      "name": "Accenture AI Insights",
+      "url": "https://www.accenture.com/"
+    },
+    {
+      "id": "ada",
+      "name": "Ada Blog",
+      "url": "https://www.ada.cx/blog"
+    },
+    {
+      "id": "adidas_ai",
+      "name": "Adidas News Archive",
+      "url": "https://www.adidas-group.com/en/media/news-archive/"
+    },
+    {
+      "id": "adidas_sports_ai",
+      "name": "Adidas AI Blog",
+      "url": "https://www.adidas.com/us/blog/ai-sports-performance"
+    }
+  ]
+}

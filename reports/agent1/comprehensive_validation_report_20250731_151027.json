@@ -1,0 +1,141 @@
+{
+  "validation_type": "comprehensive",
+  "batch_range": "1-5",
+  "total_processed": 5,
+  "working": 2,
+  "potential": 0,
+  "partially_working": 0,
+  "problematic": 3,
+  "not_working": 0,
+  "success_rate": "40.0%",
+  "working_rate": "40.0%",
+  "session_duration": "0:00:03.156117",
+  "validation_timestamp": "2025-07-31T15:10:27.651782",
+  "results": [
+    {
+      "source_id": "anthropic",
+      "source_name": "Anthropic News",
+      "source_url": "https://www.anthropic.com/news",
+      "validation_timestamp": "2025-07-31T15:10:24.495673",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_ai",
+      "source_name": "Google AI Blog",
+      "source_url": "https://blog.google/technology/ai/",
+      "validation_timestamp": "2025-07-31T15:10:26.087546",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_research",
+      "source_name": "Google Research Blog",
+      "source_url": "https://research.google/blog/",
+      "validation_timestamp": "2025-07-31T15:10:26.902586",
+      "status": "problematic",
+      "existing_articles": {
+        "count": 0,
+        "quality_assessment": {}
+      },
+      "mapping_check": {
+        "has_mapping": true,
+        "selectors_complete": true,
+        "issues": []
+      },
+      "firecrawl_test": {
+        "method": "firecrawl_direct",
+        "success": false,
+        "links_found": 0,
+        "error": "HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      },
+      "recommendations": [
+        "Firecrawl failed: HTTP 408: {\"success\":false,\"error\":\"Request timed out\"}"
+      ]
+    },
+    {
+      "source_id": "google_deepmind",
+      "source_name": "Google DeepMind Blog",
+      "source_url": "https://deepmind.google/discover/blog/",
+      "validation_timestamp": "2025-07-31T15:10:27.645770",
+      "status": "working",
+      "existing_articles": {
+        "count": 1,
+        "quality_assessment": {
+          "quality": "good",
+          "relevance": "high",
+          "avg_length": 6675,
+          "has_ai_content": true,
+          "recency_score": 1.0
+        },
+        "sample_titles": [
+          "Blog - Google DeepMind"
+        ]
+      },
+      "mapping_check": {},
+      "firecrawl_test": {},
+      "recommendations": [
+        "Source appears to be working well"
+      ]
+    },
+    {
+      "source_id": "openai",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/news/",
+      "validation_timestamp": "2025-07-31T15:10:27.649249",
+      "status": "working",
+      "existing_articles": {
+        "count": 1,
+        "quality_assessment": {
+          "quality": "good",
+          "relevance": "high",
+          "avg_length": 3354,
+          "has_ai_content": true,
+          "recency_score": 1.0
+        },
+        "sample_titles": [
+          "OpenAI Research | OpenAI"
+        ]
+      },
+      "mapping_check": {},
+      "firecrawl_test": {},
+      "recommendations": [
+        "Source appears to be working well"
+      ]
+    }
+  ]
+}

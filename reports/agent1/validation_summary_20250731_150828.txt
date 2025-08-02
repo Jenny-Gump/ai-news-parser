@@ -1,0 +1,13 @@
+AI News Parser - Source Validation Report
+==================================================
+
+Batch Range: 1-1
+Total Processed: 1
+Successful: 0
+Partial Success: 0
+Failed: 1
+Skipped: 0
+Success Rate: 0.0%
+Session Duration: 0:02:00.333681
+
+Generated: 2025-07-31 15:08:28

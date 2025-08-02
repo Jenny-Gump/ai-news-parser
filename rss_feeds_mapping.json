@@ -1,0 +1,11 @@
+{
+  "google_ai": "https://research.google/blog/rss",
+  "hugging_face": "https://huggingface.co/blog/feed.xml",
+  "nvidia_edge_ai": "https://blogs.nvidia.com/rss",
+  "openai": "https://openai.com/blog/rss.xml",
+  "techcrunch_ai": "https://techcrunch.com/category/artificial-intelligence/rss",
+  "wired_ai": "https://www.wired.com/feed/rss",
+  "the_verge_ai": "https://www.theverge.com/rss/index.xml",
+  "ars_technica_ai": "https://arstechnica.com/ai/rss",
+  "amazon_ai": "https://www.amazon.science/tag/artificial-intelligence.rss"
+}

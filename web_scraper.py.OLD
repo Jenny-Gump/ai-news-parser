@@ -1,0 +1,444 @@
+from playwright.async_api import async_playwright
+import asyncio
+from urllib.parse import urljoin
+from datetime import datetime, timedelta, timezone
+from dateutil import parser as date_parser
+import re
+from typing import Optional, List, Dict
+from database import Database
+from app_logging import get_logger
+logger = get_logger(__name__)
+
+class WebScraper:
+    def __init__(self, db: Database):
+        self.db = db
+        self.last_parse_article_ids = []  # Хранит ID статей из последнего парсинга
+        
+    async def scrape_source(self, source_config):
+        """Парсит один источник через Playwright"""
+        metadata_only = source_config.get('metadata_only', False)
+        
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=True)
+            page = await browser.new_page()
+            
+            try:
+                mode = "metadata only" if metadata_only else "full"
+                logger.info(f"Starting to scrape {source_config['name']} at {source_config['web_url']} ({mode} mode)")
+                
+                # Получаем время последнего парсинга для этого источника
+                last_parsed_time = self._get_last_parsed_time(source_config['id'])
+                
+                # Устанавливаем User-Agent для избежания блокировки
+                await page.set_extra_http_headers({
+                    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36'
+                })
+                
+                # Phase 1: быстрый таймаут для metadata only
+                timeout = 15000 if metadata_only else 20000
+                await page.goto(source_config['web_url'], timeout=timeout)
+                
+                # Ждем загрузки страницы
+                await asyncio.sleep(2)
+                
+                # Пробуем найти контейнеры с разными селекторами
+                selectors = source_config.get('selectors', {})
+                container_selector = selectors.get('container') or selectors.get('article')
+                
+                try:
+                    await page.wait_for_selector(container_selector, timeout=5000)
+                    article_containers = await page.locator(container_selector).all()
+                except:
+                    # Пробуем альтернативные селекторы
+                    alternative_selectors = ['article', '.post', '.entry', '.article', '.story', 'main article', '.blog-post']
+                    article_containers = []
+                    
+                    for alt_selector in alternative_selectors:
+                        try:
+                            containers = await page.locator(alt_selector).all()
+                            if len(containers) > 0:
+                                article_containers = containers
+                                logger.info(f"Found articles with alternative selector '{alt_selector}' for {source_config['name']}")
+                                break
+                        except:
+                            continue
+                
+                logger.info(f"Found {len(article_containers)} article containers for {source_config['name']}")
+                
+                # Limit containers to prevent hanging
+                MAX_CONTAINERS = 5
+                article_containers = article_containers[:MAX_CONTAINERS]
+                logger.info(f"Processing {len(article_containers)} containers (max: {MAX_CONTAINERS})")
+                
+                articles = []
+                processed_count = 0
+                saved_count = 0
+                
+                for i, container in enumerate(article_containers):
+                    try:
+                        # Извлекаем заголовок - пробуем разные селекторы
+                        title = ""
+                        title_selectors = [
+                            selectors.get('title'),
+                            'h1', 'h2', 'h3', '.title', '.headline', 'a',
+                            '.wp-block-post-title', '.post-title', '.entry-title'
+                        ]
+                        
+                        for title_selector in title_selectors:
+                            if not title_selector:
+                                continue
+                            try:
+                                # Check if element exists before accessing .first
+                                if await container.locator(title_selector).count() > 0:
+                                    title_element = container.locator(title_selector).first
+                                    title = await title_element.text_content()
+                                    # Очищаем от HTML тегов
+                                    if title:
+                                        title = title.strip()
+                                        # Проверяем, не является ли заголовок HTML кодом
+                                        if title.startswith('<') and title.endswith('>'):
+                                            # Пытаемся извлечь innerText
+                                            title = await title_element.inner_text()
+                                            title = title.strip() if title else ""
+                                    
+                                    if title and len(title) > 10:
+                                        break
+                            except:
+                                continue
+                        
+                        # Извлекаем описание (может отсутствовать)
+                        description = ""
+                        if selectors.get('description'):
+                            try:
+                                # Check if element exists before accessing
+                                if await container.locator(selectors['description']).count() > 0:
+                                    desc_element = container.locator(selectors['description']).first
+                                    description = await desc_element.text_content()
+                                    # Очищаем от HTML тегов
+                                    if description and description.strip().startswith('<'):
+                                        description = await desc_element.inner_text()
+                                        description = description.strip() if description else ""
+                            except:
+                                pass
+                        
+                        # Извлекаем ссылку - пробуем разные селекторы
+                        url = ""
+                        link_selectors = [
+                            selectors.get('link'),
+                            'a', '.read-more', '.permalink'
+                        ]
+                        
+                        for link_selector in link_selectors:
+                            if not link_selector:
+                                continue
+                            try:
+                                # Check if element exists before accessing .first
+                                if await container.locator(link_selector).count() > 0:
+                                    link_element = container.locator(link_selector).first
+                                    url = await link_element.get_attribute('href')
+                                    if url:
+                                        break
+                            except:
+                                continue
+                        
+                        if url and title:
+                            # Проверяем, является ли ссылка относительной
+                            if url.startswith('/') or not url.startswith('http'):
+                                full_url = urljoin(source_config['web_url'], url)
+                            else:
+                                full_url = url
+                                
+                            # Извлекаем дату публикации
+                            published_date = await self._extract_published_date(container, page)
+                            
+                            article = {
+                                'url': full_url,
+                                'title': title.strip(),
+                                'description': description.strip()[:500] if description else '',
+                                'author': None,
+                                'published_date': published_date,
+                                'source_id': source_config['id'],
+                                'source_name': source_config['name'],
+                                'category': source_config.get('category', 'unknown')
+                            }
+                            
+                            processed_count += 1
+                            
+                            # Проверяем, является ли статья новой
+                            if self._is_article_new(article, last_parsed_time):
+                                articles.append(article)
+                                saved_count += 1
+                                logger.debug(f"New article found: {title[:50]}...")
+                            else:
+                                logger.debug(f"Skipping old article: {title[:50]}...")
+                        else:
+                            logger.warning(f"Missing url or title for article {i} in {source_config['name']}")
+                            
+                    except Exception as e:
+                        logger.warning(f"Failed to parse article {i} in {source_config['name']}: {e}")
+                        
+                logger.info(f"Processed {processed_count} entries, found {saved_count} new articles from {source_config['name']}")
+                
+                # Сохраняем статьи и обновляем статус источника
+                actual_saved = 0
+                for article in articles:
+                    # ВСЕГДА ограничиваем 1 статьей на источник в Phase 1
+                    if actual_saved >= 1:
+                        break
+                        
+                    # Генерируем article_id
+                    article['article_id'] = self.db.generate_article_id(article['url'])
+                    article_id = self.db.insert_article(article)
+                    if article_id:
+                        actual_saved += 1
+                        self.last_parse_article_ids.append(article_id)
+                        logger.info(f"Saved article: {article['title'][:50]}... from {source_config['name']}")
+                
+                # Обновляем статус источника
+                if actual_saved > 0:
+                    self.db.update_source_status(source_config['id'], 'active')
+                else:
+                    self.db.update_source_status(source_config['id'], 'empty')
+                
+                return actual_saved
+                
+            except Exception as e:
+                error_msg = str(e)
+                logger.error(f"Failed to scrape {source_config['name']}: {error_msg}")
+                
+                # Обновляем статус источника с ошибкой
+                self.db.update_source_status(source_config['id'], 'error', error_msg)
+                
+                # Определяем тип ошибки для circuit breaker
+                if "timeout" in error_msg.lower():
+                    raise TimeoutError(f"Timeout scraping {source_config['name']}")
+                elif "404" in error_msg or "not found" in error_msg.lower():
+                    raise ValueError(f"Page not found for {source_config['name']}")
+                else:
+                    raise
+                
+            finally:
+                await browser.close()
+    
+    async def _extract_published_date(self, container, page) -> Optional[datetime]:
+        """Извлекает дату публикации из контейнера статьи"""
+        try:
+            # Пробуем различные селекторы для поиска даты
+            date_selectors = [
+                'time[datetime]',
+                'time',
+                '.date',
+                '.published',
+                '.post-date',
+                '.article-date',
+                '.entry-date',
+                '.publish-date',
+                '.published-date',
+                '.article-published',
+                '.posted-on',
+                '.timestamp',
+                '.meta-date',
+                '[class*="date"]',
+                '[class*="time"]',
+                'span.date',
+                'div.date',
+                'p.date'
+            ]
+            
+            date_str = None
+            
+            # Сначала пробуем найти в контейнере
+            for selector in date_selectors:
+                try:
+                    # Check if element exists before accessing .first
+                    if await container.locator(selector).count() > 0:
+                        date_element = container.locator(selector).first
+                        
+                        # Сначала проверяем атрибут datetime
+                        datetime_attr = await date_element.get_attribute('datetime')
+                        if datetime_attr:
+                            date_str = datetime_attr
+                            break
+                        
+                        # Затем берем текстовое содержимое
+                        text = await date_element.text_content()
+                        if text and self._looks_like_date(text):
+                            date_str = text
+                            break
+                except:
+                    continue
+            
+            # Если не нашли в контейнере, пробуем meta теги на странице
+            if not date_str:
+                meta_selectors = [
+                    'meta[property="article:published_time"]',
+                    'meta[name="publish_date"]',
+                    'meta[name="publication_date"]',
+                    'meta[name="article.published"]',
+                    'meta[name="date"]',
+                    'meta[property="datePublished"]',
+                    'meta[itemprop="datePublished"]'
+                ]
+                
+                for selector in meta_selectors:
+                    try:
+                        # Check if element exists before accessing .first
+                        if await page.locator(selector).count() > 0:
+                            meta = await page.locator(selector).first.get_attribute('content')
+                            if meta:
+                                date_str = meta
+                                break
+                    except:
+                        continue
+            
+            # Парсим найденную дату
+            if date_str:
+                return self._parse_date_string(date_str)
+                
+        except Exception as e:
+            logger.debug(f"Error extracting date: {e}")
+        
+        return None
+    
+    def _looks_like_date(self, text: str) -> bool:
+        """Проверяет, похожа ли строка на дату"""
+        if not text or len(text) > 100:
+            return False
+        
+        # Простые паттерны для определения дат
+        date_patterns = [
+            r'\d{1,2}[/-]\d{1,2}[/-]\d{2,4}',  # MM/DD/YYYY или DD-MM-YYYY
+            r'\d{4}[/-]\d{1,2}[/-]\d{1,2}',    # YYYY-MM-DD
+            r'\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)',  # DD Month
+            r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}',  # Month DD
+            r'(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}',  # Full month names
+            r'\d{1,2}\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)',  # Русские даты
+            r'(hours?|minutes?|days?|недел|час|минут)\s+ago',  # Относительные даты
+            r'\d+\s+(hours?|minutes?|days?|weeks?)\s+ago'
+        ]
+        
+        for pattern in date_patterns:
+            if re.search(pattern, text, re.IGNORECASE):
+                return True
+        
+        return False
+    
+    def _parse_date_string(self, date_str: str) -> Optional[datetime]:
+        """Парсит строку даты в datetime объект"""
+        try:
+            # Очищаем строку
+            date_str = date_str.strip()
+            
+            # Обрабатываем относительные даты
+            relative_patterns = [
+                (r'(\d+)\s+minutes?\s+ago', 'minutes'),
+                (r'(\d+)\s+hours?\s+ago', 'hours'),
+                (r'(\d+)\s+days?\s+ago', 'days'),
+                (r'(\d+)\s+weeks?\s+ago', 'weeks')
+            ]
+            
+            for pattern, unit in relative_patterns:
+                match = re.search(pattern, date_str, re.IGNORECASE)
+                if match:
+                    value = int(match.group(1))
+                    now = datetime.now(timezone.utc)
+                    
+                    if unit == 'minutes':
+                        return now - timedelta(minutes=value)
+                    elif unit == 'hours':
+                        return now - timedelta(hours=value)
+                    elif unit == 'days':
+                        return now - timedelta(days=value)
+                    elif unit == 'weeks':
+                        return now - timedelta(weeks=value)
+            
+            # Пробуем стандартный парсер
+            parsed_date = date_parser.parse(date_str)
+            
+            # Убеждаемся, что datetime имеет timezone
+            if parsed_date.tzinfo is None:
+                parsed_date = parsed_date.replace(tzinfo=timezone.utc)
+                
+            return parsed_date
+            
+        except Exception as e:
+            logger.debug(f"Failed to parse date '{date_str}': {e}")
+            return None
+    
+    def _get_last_parsed_time(self, source_id: str) -> Optional[datetime]:
+        """Получает время последнего парсинга источника"""
+        try:
+            sources = self.db.get_sources(active_only=False)
+            for source in sources:
+                if source['source_id'] == source_id:
+                    last_parsed = source.get('last_parsed')
+                    if last_parsed:
+                        if isinstance(last_parsed, str):
+                            return datetime.fromisoformat(last_parsed.replace('Z', '+00:00'))
+                        return last_parsed
+            return None
+        except Exception as e:
+            logger.debug(f"Could not get last parsed time for {source_id}: {e}")
+            return None
+    
+    def _is_article_new(self, article: Dict, last_parsed_time: Optional[datetime]) -> bool:
+        """Проверяет, является ли статья новой с последнего запуска парсера"""
+        if not last_parsed_time:
+            # Если нет времени последнего парсинга, проверяем по URL
+            return not self.db.article_exists(article['url'])
+        
+        # Получаем дату публикации статьи
+        article_date = article.get('published_date')
+        
+        if not article_date:
+            # Если нет даты публикации, проверяем по URL (дедупликация)
+            return not self.db.article_exists(article['url'])
+        
+        # Ensure both datetimes are timezone-aware for comparison
+        if last_parsed_time.tzinfo is None:
+            last_parsed_time = last_parsed_time.replace(tzinfo=timezone.utc)
+        if article_date.tzinfo is None:
+            article_date = article_date.replace(tzinfo=timezone.utc)
+        
+        # Сравниваем дату публикации с временем последнего парсинга
+        # Добавляем небольшой буфер (1 час) для учета часовых поясов
+        buffer_time = last_parsed_time - timedelta(hours=1)
+        
+        return article_date > buffer_time
+                
+    async def scrape_all_sources(self, sources):  # ВСЕГДА 1 статья на источник!
+        """Парсит все источники"""
+        results = {}
+        
+        # Сбрасываем список ID перед новым парсингом
+        self.last_parse_article_ids = []
+        
+        for source in sources:
+            try:
+                articles = await self.scrape_source(source)
+                saved_count = 0
+                for article in articles:
+                    # Генерируем article_id
+                    article['article_id'] = self.db.generate_article_id(article['url'])
+                    article_id = self.db.insert_article(article)
+                    if article_id:
+                        saved_count += 1
+                        # Сохраняем ID новой статьи
+                        self.last_parse_article_ids.append(article_id)
+                        
+                        # ВСЕГДА ограничиваем количество одной статьей
+                        if saved_count >= 1:
+                            logger.info(f"Ограничиваем scraping {source['name']} одной статьей")
+                            break
+                        
+                results[source['id']] = saved_count
+                logger.info(f"Scraped and saved {saved_count} articles from {source['name']}")
+                
+                # Пауза между источниками для вежливого скрейпинга
+                await asyncio.sleep(2)
+                
+            except Exception as e:
+                logger.error(f"Failed to scrape {source['name']}: {e}")
+                results[source['id']] = 0
+                
+        return results
